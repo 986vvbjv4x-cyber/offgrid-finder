@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Off-Grid System Finder (Prototype)</title>
+<title>Off-Grid System Finder</title>
 <style>
   :root{
     --bg:#0f172a; --panel:#1e293b; --panel2:#172033; --line:#334155; --text:#e5e7eb; --muted:#a3b1c6;
@@ -100,6 +100,9 @@
   .rm{background:transparent;color:var(--red);border:1px solid var(--line);padding:2px 7px;font-weight:600}
   .hints{font-size:12.5px;color:var(--muted);margin-top:8px}
   .hints div{margin:2px 0}
+  .legalnotice{background:#1b2438;border:1px solid var(--amber);border-left:4px solid var(--amber);border-radius:8px;padding:10px 12px;margin:0 0 14px;font-size:13px;color:var(--text)}
+  .legalnotice strong{color:var(--amber2)}
+  .badge-asis{white-space:normal}
   .amberbox{background:#3b2a0a;border:2px solid var(--amber);color:#fde68a;border-radius:8px;padding:9px 11px;margin:8px 0 4px;font-size:13px}
   .amberbox strong{color:var(--amber2)}
   .ecogenbox{background:#2a1a1a;border:1px solid var(--orange);color:#fed7aa;border-radius:8px;padding:8px 11px;margin:0 0 8px;font-size:13px}
@@ -111,7 +114,7 @@
 </head>
 <body>
 <header>
-  <h1>Off-Grid System Finder <span class="badge-proto">Prototype</span></h1>
+  <h1>Off-Grid System Finder <span class="badge-proto badge-asis">Informational estimates only — provided AS IS</span></h1>
   <p>Answer 8 questions, or describe your loads in plain English, and compare three cold-climate system tiers side by side: Budget, Mid-Range and Premium. All prices and stock statuses come from research checked on <strong>Dec 19, 2026</strong>. Totals are equipment only, before freight, tax, wire, breakers and labor.</p>
   <p id="recheckNote">Prices and stock statuses are rechecked weekly.</p>
 </header>
@@ -145,6 +148,7 @@
   <!-- ============ RESULTS ============ -->
   <section aria-label="Results">
     <div class="sizing" id="sizing"></div>
+    <div class="legalnotice" id="resultsNotice"><strong>Informational estimates only.</strong> These are sample equipment lists and rough sizing figures, not a system design, quote, or professional electrical, engineering, or installation advice. Totals cover listed equipment only and exclude freight/delivery fees, taxes, wire, breakers, disconnects, conduit, grounding, racking pipe/foundations, permits, inspections, and labor. Prices and stock change—confirm everything with the seller, a licensed electrician or qualified installer, and your local authority (AHJ) before buying or installing. <a href="terms.html">Terms of Use</a></div>
     <div class="tiers" id="tiers"></div>
 
     <div class="callout" id="idleCaveat"></div>
@@ -153,7 +157,7 @@
     <div class="card"><ul class="warnlist" id="warnings"></ul></div>
 
     <div class="foot">
-      Prototype only. Confirm final design, sizing, permits and listings with a qualified installer and your local authority (AHJ). Prices change; re-check before buying. Raw LiFePO4 cells and DIY cell packs are intentionally excluded from this consumer finder.
+      <strong>Disclaimer:</strong> Off-Grid System Finder provides general informational estimates for planning purposes only—not professional electrical, engineering, structural, or installation advice—and creates no engineer–client or installer–client relationship. Off-grid systems involve high-voltage electricity, lithium batteries, generators, fuel, and structural loads that can cause shock, fire, injury, or death if improperly designed or installed. Confirm final design, NEC/UL compliance, permits, and wind/snow loads with a licensed electrician or qualified installer and your local AHJ. Totals are equipment only and exclude freight (LTL/liftgate/residential/hazmat), taxes, balance-of-system hardware, foundations, trenching, generator pad/fuel plumbing, cold-weather kits, permits, engineering, and labor. Third-party prices, stock, and specs may change without notice and are governed by each seller's terms. This site is provided 'as is' without warranties of any kind; to the fullest extent permitted by law, Off-Grid System Finder and its owner are not liable for any loss, damage, injury, or cost arising from its use. All product and company names are trademarks of their respective owners; this site is independent and not affiliated with or endorsed by any listed brand or retailer. · <a href="terms.html">Terms of Use</a>
     </div>
   </section>
 </div>
@@ -544,7 +548,7 @@ function evaluateSystem(intake, catalog){
     warnings.push({ code:"GUARDIAN_WARRANTY", text:"Guardian warranty trade-off: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian. Guardians are still widely used in rural Montana off-grid builds with cold-weather kits and 2-wire start, but buyers should understand this trade-off and ask a Generac dealer about coverage or dealer-confirmed alternatives." });
   }
   if (intake.generator === "existing_generac_2wire") {
-    warnings.push({ code:"TWO_WIRE_WARRANTY_DISCLAIMER", amber:true, text:"Warranty disclaimer: modifying a Generac generator for two-wire start integration may void the manufacturer's warranty, and users should check with Generac or an authorized dealer before proceeding." });
+    warnings.push({ code:"TWO_WIRE_WARRANTY_DISCLAIMER", amber:true, text:"Warranty disclaimer: Modifying a Generac generator for two-wire start, or using a standby generator for off-grid prime power or battery charging, may affect or void the manufacturer's warranty. Check current warranty terms with Generac or an authorized dealer before proceeding, and have wiring done by a qualified person per the manufacturer manuals. This site gives no warranty advice." });
     warnings.push({ code:"TWO_WIRE_GUIDANCE", text:"Two-wire start integration: the Generac 2-Wire Start Kit G0071090 ($25.99, in stock) lets an inverter start and stop the generator with a dry contact. Sol-Ark 12K and Sol-Ark 15K have a two-wire dry-contact GEN start; the EG4 18kPV uses the COM board GEN dry contacts; the EG4 12000XP starts and stops the generator by dry contact based on voltage or SOC. Confirm your Generac model supports the G0071090 kit, and have the wiring done per the manuals." });
     warnings.push({ code:"GUARDIAN_WARRANTY", text:"Existing generator warranty: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian." });
   }
@@ -795,7 +799,7 @@ const GENERATOR_OPTIONS = [
   ["other_existing","Have another generator","Enter the brand/model for generic integration guidance. No generator purchase added."],
   ["none","No generator","No generator in the bill of materials."]
 ];
-const TWO_WIRE_DISCLAIMER = "Warranty disclaimer: modifying a Generac generator for two-wire start integration may void the manufacturer's warranty, and users should check with Generac or an authorized dealer before proceeding.";
+const TWO_WIRE_DISCLAIMER = "Warranty disclaimer: Modifying a Generac generator for two-wire start, or using a standby generator for off-grid prime power or battery charging, may affect or void the manufacturer's warranty. Check current warranty terms with Generac or an authorized dealer before proceeding, and have wiring done by a qualified person per the manufacturer manuals. This site gives no warranty advice.";
 const ECOGEN_NOTICE = "Note: the Generac EcoGen is not recommended because of uncertain availability and dealer discontinuation reports. It is not offered here.";
 
 function generatorSectionHtml(suffix){
