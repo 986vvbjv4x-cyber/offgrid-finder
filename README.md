@@ -1,4 +1,4 @@
-# Off-Grid System Finder: prototype
+# Size My Off-Grid Setup: prototype
 
 Files in this folder:
 - offgrid-finder.html: a single self-contained page (HTML, CSS and vanilla JavaScript in one file, no CDN or external assets). Open it directly in any browser, online or offline.
@@ -74,7 +74,7 @@ The page is static on purpose. To refresh prices:
 Then open the file in Chrome and check the console.
 
 ## Caveats carried from the research
-The 12000XP V2 is on backorder until mid-January 2027. The Generac EcoGen is not recommended (uncertain availability, dealer discontinuation reports). The Pytes V10 usable capacity is inconsistent on its listing. Sol-Ark support for EG4 batteries is a risk. Standard Generac units lose warranty coverage in off-grid prime-power or battery-charging use. Rural Montana deliveries involve LTL freight, liftgate requests, residential surcharges and Class 9 UN3480 hazmat. Prices are from Dec 19, 2026 and exclude freight, tax, wire, breakers and labor.
+The 12000XP V2 is on backorder until mid-January 2027. The Generac EcoGen is not recommended (uncertain availability, dealer discontinuation reports). The Pytes V10 usable capacity is inconsistent on its listing. Sol-Ark support for EG4 batteries is a risk. Standard Generac units lose warranty coverage in off-grid prime-power or battery-charging use. Rural cold-climate deliveries involve LTL freight, liftgate requests, residential surcharges and Class 9 UN3480 hazmat. Prices are from Dec 19, 2026 and exclude freight, tax, wire, breakers and labor.
 
 ## Update: open-ended inverter input
 Question 3 is no longer a fixed brand choice. It is a free-text field (input type="text") with a datalist of suggestions and quick-fill chips: No preference, EG4 12000XP V2, EG4 18kPV, EG4 6000XP, Sol-Ark 15K, Sol-Ark 12K, Victron MultiPlus-II, Outback, SMA, MidNite Rosie, Growatt. Any text is accepted, and blank means no preference. The value is stored as intake.inverter_query. The same field also appears in Describe Your Load mode.
@@ -114,7 +114,7 @@ Tabs at the top of the left panel switch between Guided Intake (the 8 questions)
 - The user types a plain-English description, or clicks Example 1 or Example 2, then clicks "Parse loads".
 - parseLoadDescription(text) matches the text against APPLIANCE_LIBRARY. It checks longer phrases first, so "water heater" does not become "space heater" and "chest freezer" is not double counted. It handles plurals ("two freezers", quantity 2) and reads an explicit wattage in the same clause, such as "1500W" or "1.5 kW". "Occasional" halves the default hours.
 - It also detects:
-  - Climate clues: Montana or sub-zero sets severe cold; winter, freezing, cold or snow sets cold; mild sets mild. The detected zone is applied to intake.climate_zone.
+  - Climate clues: sub-zero, below zero, extreme cold, severe cold, or a negative °F temperature sets severe cold; winter, freezing, cold or snow sets cold; mild sets mild. The detected zone is applied to intake.climate_zone.
   - An inverter brand or model, which is copied into inverter_query.
   - A generator mention: "no generator" sets none, an existing or owned generator sets other_existing, a Generac mention together with "two-wire" sets existing_generac_2wire, and any other mention sets new_generator. Generator mentions never map to the EcoGen.
 - The breakdown table lists Appliance, Watts, Hours/day, Qty and kWh/day, with a Remove button on each row and a "+ Add load" button. Editing watts, hours or quantity updates the row, the total and the three tiers live. kWh/day = watts × hours/day × qty ÷ 1000.
@@ -123,7 +123,7 @@ Tabs at the top of the left panel switch between Guided Intake (the 8 questions)
 - Switching back to Guided Intake restores the guided kWh value. Reset returns to Guided Intake with the sample defaults.
 - The result object (available to testing via window.OffGridFinder.getResult()) includes mode and describe_your_load (text, rows, total kWh/day and detected hints).
 
-Example 1, "well pump, fridge, LED lights, a 1500W space heater, occasional power tools, in Montana winters", parses to 10.07 kWh/day: well pump 2.00, fridge 1.20, LED lights 0.50, space heater 6.00 (1500 W taken from the text), power tools 0.375. Climate is set to severe cold.
+Example 1, "well pump, fridge, LED lights, a 1500W space heater, occasional power tools, in sub-zero winters", parses to 10.07 kWh/day: well pump 2.00, fridge 1.20, LED lights 0.50, space heater 6.00 (1500 W taken from the text), power tools 0.375. Climate is set to severe cold.
 
 ### Appliance library defaults (typical values, editable by the user)
 | Appliance | Watts | Hours/day | Flags |
@@ -165,7 +165,7 @@ Checked live on Dec 19, 2026:
 
 - Generac's own page lists the 7223 at "MSRP Starting At: $4,569.00". Crescent Electric listed it at $4,618.90 but OutOfStock.
 - Cold-weather kit note: G0071010 battery pad heater, G0071020 oil heater, G0071032 breather heater. Fit is listed for units built 2008-2025, so confirm fit for newer builds. Kit prices are not included.
-- Warranty trade-off: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian. Guardians are still widely used in rural Montana off-grid builds with cold-weather kits and 2-wire start, but buyers should understand this trade-off and ask a Generac dealer about coverage or dealer-confirmed alternatives.
+- Warranty trade-off: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian. Guardians are still widely used in rural cold-climate off-grid builds with cold-weather kits and 2-wire start, but buyers should understand this trade-off and ask a Generac dealer about coverage or dealer-confirmed alternatives.
 
 ### The 4 generator options (same in both modes)
 intake.generator now uses new_generator (default), existing_generac_2wire, other_existing or none.
@@ -184,3 +184,16 @@ Budget $26,506.10, Mid-Range $29,701.07, Premium $31,472.11. The earlier EcoGen-
 
 ### Staging
 The updated files are copied to /workspace/offgrid-power-research/deploy/index.html and deploy/README.md.
+
+## Update: Dec 19, 2026 generator scaling, de-localized copy, rename, worked example
+
+- Site name: renamed to "Size My Off-Grid Setup" in the title, header, disclaimer, Terms of Use and this README. The domain offgridestimate.com is unchanged.
+- Location-specific copy was replaced with neutral cold-climate / rural wording (climate option "Severe cold / sub-zero winters", freight note, generator and snow notes, example text, parser climate clue, Terms governing-law clause).
+- New generator selection now scales with the load when "Include a new backup generator" is chosen:
+  - Load band: in Describe Your Load with appliance rows, the summed running watts of the listed loads sets the band (light up to 2,000 W, moderate up to 7,000 W, heavy above 7,000 W), raised to at least the daily-kWh band. In Guided Intake, or for a typed daily kWh total, the band uses daily kWh (light up to 8 kWh/day, moderate up to 30 kWh/day, heavy above 30 kWh/day).
+  - Light: Budget gets the Predator 2500W Super Quiet inverter generator, item 72010, $599.99, Harbor Freight, in-store only (the Predator 2000, items 71343 / 59135, is no longer listed by Harbor Freight). Mid-Range and Premium get the Honda EU2200i (EU2200iTAN4), $1,199.00, Martin's Outdoor, in stock. Both add the EG4 Chargeverter-GC (EG4CV48V100AV3), $1,088.98, Current Connected, limited stock, because these generators are 120V-only and the tier inverters' generator inputs are 120/240V split-phase.
+  - Moderate: Champion 8.5kW home standby 100199, $2,469.00, NoOutage.com (seller price updated Dec 4, 2026), 120/240V, LP/NG, starting rated to -22°F.
+  - Heavy: Generac Guardian 14kW 7223, $4,807.73, plus 2-Wire Start Kit G0071090, $25.99 (unchanged).
+  - The other generator options (existing Generac two-wire, another generator, no generator) and the amber two-wire warranty disclaimer are unchanged.
+- Worked example card near the top: "cabin: fridge, chest freezer, LED lights, Starlink" = 4.10 kWh/day, light band; Budget $18,436.35, Mid-Range $20,905.35, Premium $23,928.37. A "Try this example" button loads it.
+- Default 12.5 kWh/day sample (3,430 W listed running load) is now a moderate load, so its totals are Budget $24,141.38, Mid-Range $27,336.35, Premium $29,107.39 with the Champion 8.5kW.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Off-Grid System Finder</title>
+<title>Size My Off-Grid Setup</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230f172a'/%3E%3Cg stroke='%23f5b942' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 4v6M32 46v5M8 28h6M50 28h6M15 11l4 4M45 11l-4 4M15 45l4-4M45 45l-4-4'/%3E%3C/g%3E%3Ccircle cx='32' cy='28' r='11' fill='%23fcd34d'/%3E%3Cpolygon points='16,50 48,50 53,60 11,60' fill='%232563eb' stroke='%2393c5fd' stroke-width='1.5'/%3E%3C/svg%3E">
 <link rel="icon" href="favicon.ico" sizes="any">
 <style>
@@ -117,6 +117,10 @@
   .metric .v, .sizing .small{overflow-wrap:anywhere}
   .flags li, .warnlist li, .pname, .tier .why, .tier .small{overflow-wrap:anywhere}
   .loadwarn{background:#3b2a0a;border:1px solid var(--amber);border-left:4px solid var(--amber);color:#fde68a;border-radius:8px;padding:8px 11px;margin:8px 0 0;font-size:13px}
+  .workedex{border:1px solid var(--line);border-left:5px solid var(--blue);background:var(--panel);border-radius:10px;padding:12px 14px;margin:0 0 16px;overflow-wrap:anywhere}
+  .workedex h2{margin:0 0 6px;font-size:17px;color:var(--blue)}
+  .workedex p{margin:4px 0}
+  .workedex .toolbar{margin-top:8px}
   .autonomyLbl{display:inline-flex;flex-direction:column;min-width:0;max-width:100%}
   .autonomyLbl label{cursor:pointer}
   .autonomySub{margin-top:1px}
@@ -131,12 +135,20 @@
 </head>
 <body>
 <header>
-  <h1>Off-Grid System Finder <span class="badge-proto badge-asis">Informational estimates only — provided AS IS</span></h1>
+  <h1>Size My Off-Grid Setup <span class="badge-proto badge-asis">Informational estimates only — provided AS IS</span></h1>
   <p>Answer 8 questions, or describe your loads in plain English, and compare three cold-climate system tiers side by side: Budget, Mid-Range and Premium. All prices and stock statuses come from research checked on <strong>Dec 19, 2026</strong>. Totals are equipment only, before freight, tax, wire, breakers and labor.</p>
   <p id="recheckNote">Prices and stock statuses are rechecked weekly.</p>
 </header>
 
 <main>
+<section class="workedex" id="workedExample" aria-label="Worked example">
+  <h2>Worked example</h2>
+  <p>Type <em>“cabin: fridge, chest freezer, LED lights, Starlink”</em> into Describe Your Load. The tool recognizes 4 loads totaling <strong>4.10 kWh/day</strong> and 430 W of running load, a light load.</p>
+  <p>With 3 days of autonomy it sizes heated batteries for each tier and picks a light-load generator: a Predator 2500W plug-in inverter plus EG4 Chargeverter-GC for Budget, and a Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium.</p>
+  <p>Equipment totals: <strong>Budget $18,436.35</strong> · <strong>Mid-Range $20,905.35</strong> · <strong>Premium $23,928.37</strong>. Heavier loads step up to the Champion 8.5kW standby or the Generac 14kW.</p>
+  <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
+</section>
+
 <div class="layout">
   <!-- ============ INTAKE ============ -->
   <section class="card intake" aria-label="Intake questions">
@@ -174,7 +186,7 @@
     <div class="card"><ul class="warnlist" id="warnings"></ul></div>
 
     <div class="foot">
-      <strong>Disclaimer:</strong> Off-Grid System Finder provides general informational estimates for planning purposes only—not professional electrical, engineering, structural, or installation advice—and creates no engineer–client or installer–client relationship. Off-grid systems involve high-voltage electricity, lithium batteries, generators, fuel, and structural loads that can cause shock, fire, injury, or death if improperly designed or installed. Confirm final design, NEC/UL compliance, permits, and wind/snow loads with a licensed electrician or qualified installer and your local AHJ. Totals are equipment only and exclude freight (LTL/liftgate/residential/hazmat), taxes, balance-of-system hardware, foundations, trenching, generator pad/fuel plumbing, cold-weather kits, permits, engineering, and labor. Third-party prices, stock, and specs may change without notice and are governed by each seller's terms. This site is provided 'as is' without warranties of any kind; to the fullest extent permitted by law, Off-Grid System Finder and its owner are not liable for any loss, damage, injury, or cost arising from its use. All product and company names are trademarks of their respective owners; this site is independent and not affiliated with or endorsed by any listed brand or retailer. · <a href="terms.html">Terms of Use</a>
+      <strong>Disclaimer:</strong> Size My Off-Grid Setup provides general informational estimates for planning purposes only—not professional electrical, engineering, structural, or installation advice—and creates no engineer–client or installer–client relationship. Off-grid systems involve high-voltage electricity, lithium batteries, generators, fuel, and structural loads that can cause shock, fire, injury, or death if improperly designed or installed. Confirm final design, NEC/UL compliance, permits, and wind/snow loads with a licensed electrician or qualified installer and your local AHJ. Totals are equipment only and exclude freight (LTL/liftgate/residential/hazmat), taxes, balance-of-system hardware, foundations, trenching, generator pad/fuel plumbing, cold-weather kits, permits, engineering, and labor. Third-party prices, stock, and specs may change without notice and are governed by each seller's terms. This site is provided 'as is' without warranties of any kind; to the fullest extent permitted by law, Size My Off-Grid Setup and its owner are not liable for any loss, damage, injury, or cost arising from its use. All product and company names are trademarks of their respective owners; this site is independent and not affiliated with or endorsed by any listed brand or retailer. · <a href="terms.html">Terms of Use</a>
     </div>
   </section>
 </div>
@@ -267,6 +279,30 @@ const CATALOG = [
     url:"https://www.gensysparts.com/generac-2-wire-start-kit-7109/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19" },
 
+  { id:"predator_2500_72010", cat:"generator", brand:"Predator", model:"Predator 2500W Super Quiet inverter generator (120V, gasoline, recoil start; 2,500 starting / 2,000 running W)", sku:"72010",
+    kw:2.0, seller:"Harbor Freight", price:599.99,
+    url:"https://www.harborfreight.com/2500-watt-super-quiet-inverter-generator-with-co-secure-technology-49-state-compliant-72010.html", affiliate_url:null,
+    stock:"in_store", stock_label:"In-store only (checked Dec 19, 2026)", checked_at:"2026-12-19",
+    alt_note:"Current small Predator inverter. The Predator 2000 (items 71343 / 59135) is no longer listed by Harbor Freight (last price $349.97)." },
+
+  { id:"honda_eu2200i", cat:"generator", brand:"Honda", model:"Honda EU2200i inverter generator (120V, gasoline, recoil start; 2,200 starting / 1,800 running W)", sku:"EU2200iTAN4",
+    kw:1.8, seller:"Martin's Outdoor", price:1199.00,
+    url:"https://martinsoutdoor.com/products/honda-eu2200", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (checked Dec 19, 2026)", checked_at:"2026-12-19",
+    alt_note:"Honda MSRP $1,199. Companion model EU2200iTAN has a 30A outlet for parallel use." },
+
+  { id:"eg4_chargeverter_gc", cat:"generator", brand:"EG4", model:"EG4 Chargeverter-GC 48V 100A battery charger (120/208/240V AC input, charges the battery directly)", sku:"EG4CV48V100AV3",
+    seller:"Current Connected", price:1088.98,
+    url:"https://www.currentconnected.com/product/eg4-chargeverter-v2-48v-100a-battery-charger", affiliate_url:null,
+    stock:"limited", stock_label:"Limited stock, 6 units (checked Dec 19, 2026)", checked_at:"2026-12-19",
+    alt_note:"Signature Solar now lists the newer EG4 Chargeverter Plus (SKU 1510978) at $624.99, out of stock on Dec 19, 2026. A 120V cord for the GC is sold separately (Signature Solar SKU 1511083, $21.99)." },
+
+  { id:"champion_85kw_100199", cat:"generator", brand:"Champion", model:"Champion 8.5kW home standby generator (LP/NG, 120/240V split-phase, 24V start rated to -22°F)", sku:"100199",
+    kw:8.5, seller:"NoOutage.com", price:2469.00,
+    url:"https://www.nooutage.com/100199.htm", affiliate_url:null,
+    stock:"listed", stock_label:"Listed for sale (seller price updated Dec 4, 2026)", checked_at:"2026-12-19",
+    alt_note:"Generator only, no transfer switch. Needs two 12V starting batteries (not included). Larger Champion 12.5kW 100136 is $3,103 at the same seller." },
+
   { id:"solarspace_580_pallet", cat:"panel", brand:"SolarSpace", model:"SolarSpace 580W bifacial pallet (36 panels, 20.88 kW)", sku:"SS8-72HD-580-N",
     watts:580, panels:36, seller:"A1 SolarStore", price:5612.40,
     url:"https://a1solarstore.com/solarspace-580w-solar-panel-144-cell-bifacial-ss8-72hd-580n-wholesale-36-panels-per-pallet.html", affiliate_url:null,
@@ -323,7 +359,7 @@ let INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE);
 const QUESTIONS = [
   { key:"load", title:"Daily winter load" },
   { key:"climate_zone", title:"Climate zone", options:[
-      ["severe_cold","Severe cold / Montana sub-zero","Batteries and generator see long stretches well below 0°F."],
+      ["severe_cold","Severe cold / sub-zero winters","Batteries and generator see long stretches well below 0°F."],
       ["cold","Cold / freezing winters","Regularly below 32°F in winter."],
       ["mild","Mild / mostly above freezing","Equipment space rarely drops below freezing."] ] },
   { key:"inverter_query", title:"Inverter brand / model (type any)", type:"text",
@@ -379,6 +415,32 @@ function chooseBattery(tier, intake, catalog, warnings){
   return "eg4_aw_280";
 }
 
+/* Generator load bands for a new generator.
+   Describe mode with appliance rows: band from the summed running watts of the listed loads
+   (light <= 2,000 W, moderate <= 7,000 W, heavy > 7,000 W), raised to at least the daily-kWh band.
+   Guided mode, or a typed daily kWh total: light <= 8 kWh/day, moderate <= 30 kWh/day, heavy > 30 kWh/day. */
+const GEN_BAND_LABEL = { light:"Light loads", moderate:"Moderate loads", heavy:"Heavy loads" };
+function kwhBand(kwh){ return kwh <= 8 ? "light" : (kwh <= 30 ? "moderate" : "heavy"); }
+function generatorBand(intake){
+  const kwh = Number(intake.winter_kwh_per_day) || 0;
+  const kb = kwhBand(kwh);
+  const peak = Number(intake.peak_load_w);
+  if (intake.peak_load_w != null && peak > 0) {
+    const pb = peak <= 2000 ? "light" : (peak <= 7000 ? "moderate" : "heavy");
+    const order = ["light","moderate","heavy"];
+    const band = order[Math.max(order.indexOf(pb), order.indexOf(kb))];
+    return { band, basis: "listed loads total " + Math.round(peak).toLocaleString("en-US") + " W running" + (band !== pb ? ", raised by " + round1(kwh) + " kWh/day" : "") + " and " + round1(kwh) + " kWh/day" };
+  }
+  return { band: kb, basis: round1(kwh) + " kWh/day" };
+}
+function generatorBandSummary(intake){
+  const b = generatorBand(intake);
+  const pick = b.band === "light" ? "Budget: Predator 2500W inverter (72010) $599.99; Mid-Range and Premium: Honda EU2200i $1,199.00; each plus EG4 Chargeverter-GC $1,088.98 because these are 120V-only"
+    : b.band === "moderate" ? "Champion 8.5kW home standby (100199) $2,469.00, 120/240V split-phase"
+    : "Generac Guardian 14kW (7223) $4,807.73 plus 2-wire start kit G0071090 $25.99";
+  return GEN_BAND_LABEL[b.band] + " (" + b.basis + "): " + pick + ".";
+}
+
 function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   const lines = [];
   const flags = [];
@@ -394,9 +456,20 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   const units = intake.size_to_80pct_target ? Math.max(strictUnits, benchUnits) : benchUnits;
   lines.push(line(batt, units));
 
-  // Generator
+  // Generator (new generator is sized to the load band: light / moderate / heavy)
   let gen = null;
-  if (intake.generator === "new_generator") { gen = byId(catalog, "generac_guardian_14kw_7223"); lines.push(line(gen, 1)); lines.push(line(byId(catalog, "generac_2wire_g0071090"), 1)); }
+  const genBand = generatorBand(intake);
+  if (intake.generator === "new_generator") {
+    if (genBand.band === "light") {
+      gen = byId(catalog, tier === "budget" ? "predator_2500_72010" : "honda_eu2200i");
+      lines.push(line(gen, 1));
+      lines.push(line(byId(catalog, "eg4_chargeverter_gc"), 1));
+    } else if (genBand.band === "moderate") {
+      gen = byId(catalog, "champion_85kw_100199"); lines.push(line(gen, 1));
+    } else {
+      gen = byId(catalog, "generac_guardian_14kw_7223"); lines.push(line(gen, 1)); lines.push(line(byId(catalog, "generac_2wire_g0071090"), 1));
+    }
+  }
   else if (intake.generator === "existing_generac_2wire") { gen = byId(catalog, "generac_2wire_g0071090"); lines.push(line(gen, 1)); }
 
   // Panels
@@ -419,8 +492,10 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   if (batt.indoor_only) flags.push(batt.brand + " " + batt.sku + " is IP20 indoor: needs a dry indoor rack/space.");
   if (inv.id === "solark_15k" && batt.brand === "EG4") flags.push("Sol-Ark + EG4 battery: support risk (see warnings).");
   if (batt.id === "pytes_v10") flags.push("Pytes V10 capacity is inconsistent on the listing; confirm usable kWh before sizing.");
-  if (gen && gen.id === "generac_guardian_14kw_7223") flags.push("Guardian warranty: Generac's standard Guardian warranty excludes off-grid prime-power and battery-charging use. Ask a Generac dealer about coverage before buying. Cold-weather kit (G0071010 / G0071020 / G0071032) recommended for Montana winters; not priced here.");
-  if (intake.install_type === "brightmount" && intake.climate_zone !== "mild") flags.push("BrightMount tilts only 20–40°, a poor snow-shedder in Montana winters; surplus without EG4 warranty.");
+  if (gen && gen.id === "generac_guardian_14kw_7223") flags.push("Guardian warranty: Generac's standard Guardian warranty excludes off-grid prime-power and battery-charging use. Ask a Generac dealer about coverage before buying. Cold-weather kit (G0071010 / G0071020 / G0071032) recommended for sub-zero winters; not priced here.");
+  if (gen && (gen.id === "predator_2500_72010" || gen.id === "honda_eu2200i")) flags.push("Light-load generator: " + gen.model + ", " + money(gen.price) + ". 120V-only plug-in output cannot feed the 240V split-phase GEN input of the tier inverters directly, so the EG4 Chargeverter-GC is included to charge the 48V battery bank from 120V. Manual recoil start (no automatic 2-wire start). Gasoline only: use fresh fuel or propane-compatible alternatives in deep cold, and store it outdoors away from the house.");
+  if (gen && gen.id === "champion_85kw_100199") flags.push("Moderate-load generator: Champion 8.5kW home standby (100199), $2,469.00, 120/240V split-phase, starts on LP/NG, 24V starting system rated -22°F to 104°F with no warming kit per Champion. Two-wire start from an inverter is not a documented factory feature; owners report Champion-supplied wiring instructions, so confirm with Champion. Starting batteries not included. Champion's warranty excludes prime-power use where no utility exists.");
+  if (intake.install_type === "brightmount" && intake.climate_zone !== "mild") flags.push("BrightMount tilts only 20–40°, a poor snow-shedder in snowy winters; surplus without EG4 warranty.");
   if (usable + 1e-9 < derived.nominal_battery_kwh_target * USABLE_FRACTION) {
     flags.push("Usable " + round1(usable) + " kWh is below the " + round1(derived.nominal_battery_kwh_target * USABLE_FRACTION) +
       " kWh needed for " + intake.autonomy_days + " days at 80% depth of discharge (benchmark build kept " + units + " units). Size up to " + strictUnits + " units for full autonomy.");
@@ -519,7 +594,8 @@ function evaluateSystem(intake, catalog){
     nominal_battery_kwh_target: round1(sizingKwh * days / USABLE_FRACTION),
     benchmark_sizing_kwh: sizingKwh * days,
     heated_battery_required: intake.climate_zone !== "mild" || intake.battery_setup !== "unheated_indoor",
-    prices_checked: PRICES_CHECKED
+    prices_checked: PRICES_CHECKED,
+    generator_band: intake.generator === "new_generator" ? generatorBand(intake) : null
   };
 
   const tiers = {};
@@ -569,8 +645,17 @@ function evaluateSystem(intake, catalog){
   warnings.push({ code:"SOLARK_EG4_GENERAL", text:"Sol-Ark + EG4 battery pairing: EG4 says its AllWeather pairs with Sol-Ark, but Sol-Ark's own supported-battery guide reportedly does not list EG4. Treat EG4 batteries on a Sol-Ark as a support risk unless Sol-Ark confirms." });
   warnings.push({ code:"ECOGEN_NOT_RECOMMENDED", text:"Generac EcoGen is not recommended: availability is uncertain and one dealer reports it discontinued. It is excluded from every option and tier." });
   if (intake.generator === "new_generator") {
-    warnings.push({ code:"GUARDIAN_NEW", text:"New generator: Generac Guardian 14kW (7223), $4,807.73, in stock at Service Electric Supply on Dec 19, 2026, plus the Generac 2-Wire Start Kit G0071090 ($25.99, in stock). Add a cold-weather kit for Montana winters: G0071010 battery pad heater, G0071020 oil heater, G0071032 breather heater (fit listed for units built 2008-2025; confirm fit), and use 5W-30 synthetic oil with the kit. Another 14kW option verified in stock: Generac 14kW cellular standby 7258 at Abt, $4,799." });
-    warnings.push({ code:"GUARDIAN_WARRANTY", text:"Guardian warranty trade-off: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian. Guardians are still widely used in rural Montana off-grid builds with cold-weather kits and 2-wire start, but buyers should understand this trade-off and ask a Generac dealer about coverage or dealer-confirmed alternatives." });
+    const gb = generatorBand(intake);
+    warnings.push({ code:"GENERATOR_SIZED", text:"New generator sized to your load. " + generatorBandSummary(intake) + " Bands: light = listed loads up to 2,000 W running or up to 8 kWh/day; moderate = up to 7,000 W or up to 30 kWh/day; heavy = above that. Also check motor starting surge (well pumps) and battery charging when choosing a generator." });
+    if (gb.band === "light") {
+      warnings.push({ code:"LIGHT_GEN_120V", text:"Light-load generator: a 120V-only plug-in inverter generator (Predator 2500W in Budget, Honda EU2200i in Mid-Range and Premium). Sol-Ark 12K/15K GEN terminals support only 120/240V split-phase generators, and the EG4 18kPV and 12000XP generator inputs specify 120/240V (L1/L2/N), so a 120V generator cannot feed those GEN ports directly. The included EG4 Chargeverter-GC (EG4CV48V100AV3) accepts 120V, 208V or 240V and charges the 48V battery bank directly, keeping rough generator power away from the inverter. These generators are manual recoil start, so there is no automatic generator start. The EG4 6000XP manual allows 120V AC input on L1 and N at reduced charging and output." });
+      warnings.push({ code:"LIGHT_GEN_COLD", text:"Cold weather: small gasoline inverter generators can be hard to recoil-start in deep cold. Run the generator outdoors, well away from the house, use fresh stabilized fuel, and follow the manual's cold-weather oil guidance." });
+    } else if (gb.band === "moderate") {
+      warnings.push({ code:"MODERATE_GEN", text:"Moderate-load generator: Champion 8.5kW home standby (100199), $2,469.00 at NoOutage.com (seller price updated Dec 4, 2026), 8.5 kW on LP / 7.5 kW on NG, 120/240V split-phase, under 5% THD. Champion rates its 24V starting system for -22°F to 104°F with no warming kit. Two 12V starting batteries are required and not included. Two-wire start from an inverter is not documented as a factory feature; confirm with Champion. Champion's warranty excludes prime-power use where utility power does not normally exist." });
+    } else {
+      warnings.push({ code:"GUARDIAN_NEW", text:"New generator: Generac Guardian 14kW (7223), $4,807.73, in stock at Service Electric Supply on Dec 19, 2026, plus the Generac 2-Wire Start Kit G0071090 ($25.99, in stock). Add a cold-weather kit for sub-zero winters: G0071010 battery pad heater, G0071020 oil heater, G0071032 breather heater (fit listed for units built 2008-2025; confirm fit), and use 5W-30 synthetic oil with the kit. Another 14kW option verified in stock: Generac 14kW cellular standby 7258 at Abt, $4,799." });
+      warnings.push({ code:"GUARDIAN_WARRANTY", text:"Guardian warranty trade-off: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian. Guardians are still widely used in rural cold-climate off-grid builds with cold-weather kits and 2-wire start, but buyers should understand this trade-off and ask a Generac dealer about coverage or dealer-confirmed alternatives." });
+    }
   }
   if (intake.generator === "existing_generac_2wire") {
     warnings.push({ code:"TWO_WIRE_WARRANTY_DISCLAIMER", amber:true, text:"Warranty disclaimer: Modifying a Generac generator for two-wire start, or using a standby generator for off-grid prime power or battery charging, may affect or void the manufacturer's warranty. Check current warranty terms with Generac or an authorized dealer before proceeding, and have wiring done by a qualified person per the manufacturer manuals. This site gives no warranty advice." });
@@ -582,12 +667,12 @@ function evaluateSystem(intake, catalog){
     warnings.push({ code:"OTHER_GENERATOR", text:"Existing generator" + (other ? " (\"" + other + "\")" : "") + ": check three things before relying on it. (1) 2-wire start: can it be started by a dry contact from the inverter, or does it need a start kit or manual start? (2) Power quality: inverter generator charging prefers low-THD output; check the generator's THD spec. (3) Charge current: make sure the generator can cover house loads plus battery charging, and set the inverter's generator charge current within the generator's rating." });
   }
   if (intake.generator === "none")
-    warnings.push({ code:"NO_GENERATOR", text:"No generator: no generator is included in the bill of materials. In a Montana winter with several cloudy days there is no backup charging source, so winter autonomy depends entirely on the battery bank and any sun. Consider more battery capacity, more solar, or a portable generator sized for battery charging." });
+    warnings.push({ code:"NO_GENERATOR", text:"No generator: no generator is included in the bill of materials. In a cold winter with several cloudy days there is no backup charging source, so winter autonomy depends entirely on the battery bank and any sun. Consider more battery capacity, more solar, or a portable generator sized for battery charging." });
   if (namedTier && namedTier.custom_inverter)
     warnings.push({ code:"VERIFY_COMPATIBILITY_CUSTOM_INVERTER", text:"Verify compatibility: \"" + res.query + "\" is not in the catalog. Confirm 48 V battery closed-loop BMS communications, kW and surge capacity, and 2-wire generator auto-start / dry contact before relying on it. Its price is not included, so the \"Your inverter\" tier total excludes it." });
   if (used.has("eg4_12000xp_v2") || (namedTier && namedTier.inverter === "eg4_12000xp_v2"))
     warnings.push({ code:"BACKORDER_12000XP_V2", text:"EG4 12000XP V2 is on backorder at Off Grid Source, ETA mid-January 2027 (Ape Solar: sold out)." });
-  warnings.push({ code:"FREIGHT_MONTANA", text:"Shipping to rural Montana: pallets, batteries, inverters and generators ship LTL freight. Request liftgate service when ordering if you have no forklift or tractor; residential delivery surcharges may be billed if not specified at checkout; rural addresses may add about 2 business days. Lithium batteries are Class 9 hazmat (UN3480), so confirm the carrier accepts UN3480 with liftgate. A 36-panel SolarSpace pallet is about 2,480 lb of panels; each EG4 WallMount is about 309 lb." });
+  warnings.push({ code:"FREIGHT_RURAL", text:"Shipping to rural areas: pallets, batteries, inverters and generators ship LTL freight. Request liftgate service when ordering if you have no forklift or tractor; residential delivery surcharges may be billed if not specified at checkout; rural addresses may add about 2 business days. Lithium batteries are Class 9 hazmat (UN3480), so confirm the carrier accepts UN3480 with liftgate. A 36-panel SolarSpace pallet is about 2,480 lb of panels; each EG4 WallMount is about 309 lb." });
   warnings.push({ code:"IDLE_DRAW", text:"Inverter idle draw is about 70–90 W, roughly 1.7–2.2 kWh/day (~2 kWh/day) before battery heater parasitic draw." });
   if (intake.climate_zone === "severe_cold")
     warnings.push({ code:"COLD_WEATHER_KIT", text:"Severe cold: generators may need block/battery, oil or breather heaters and 5W-30 synthetic oil. Generac cold-weather kit fit is listed for units built 2008–2025; confirm fit for newer builds." });
@@ -638,9 +723,10 @@ const APPLIANCE_LIBRARY = [
   { id:"dryer", name:"Electric dryer", words:["electric dryer","dryer"], watts:3000, hours:0.75, v240:true }
 ];
 
+const WORKED_EXAMPLE_TEXT = "cabin: fridge, chest freezer, LED lights, Starlink";
 const LOAD_EXAMPLES = [
-  "well pump, fridge, LED lights, a 1500W space heater, occasional power tools, in Montana winters",
-  "Off-grid cabin in Montana: fridge, chest freezer, Starlink, TV, well pump, furnace blower, sub-zero winters, Sol-Ark 15K inverter and a generator"
+  "well pump, fridge, LED lights, a 1500W space heater, occasional power tools, in sub-zero winters",
+  "Off-grid cabin in a cold climate: fridge, chest freezer, Starlink, TV, well pump, furnace blower, sub-zero winters, Sol-Ark 15K inverter and a generator"
 ];
 
 const NUM_WORDS = { one:1, two:2, three:3, four:4, five:5, six:6, pair:2 };
@@ -731,7 +817,7 @@ function parseLoadDescription(text){
 
   // climate clues
   let climate = null, climate_reason = "";
-  if (/sub[\s-]?zero|montana|-\s?\d+\s*°?\s*f|below zero/.test(lower)) { climate = "severe_cold"; climate_reason = "mentions Montana / sub-zero"; }
+  if (/sub[\s-]?zero|-\s?\d+\s*°?\s*f|below zero|extreme cold|severe cold/.test(lower)) { climate = "severe_cold"; climate_reason = "mentions sub-zero / extreme cold"; }
   else if (/freezing|winter|cold|snow/.test(lower)) { climate = "cold"; climate_reason = "mentions winter / freezing / cold"; }
   else if (/mild|temperate/.test(lower)) { climate = "mild"; climate_reason = "mentions mild climate"; }
 
@@ -787,6 +873,7 @@ let LAST_RESULT = null;
 function stockClass(s){ return (s === "in_stock" || s === "purchasable" || s === "available") ? "ok" : (s === "backorder" ? "bad" : "warn"); }
 
 function renderQuestions(){
+  INTAKE_STATE.peak_load_w = describePeakW();
   const host = $("questions");
   host.innerHTML = QUESTIONS.map((q, i) => {
     let body = "";
@@ -822,7 +909,15 @@ function renderQuestions(){
 
 function d_target_note(){ return (LAST_RESULT ? LAST_RESULT.derived.nominal_battery_kwh_target : 46.9); }
 
+// Sum of running watts of the described appliance rows; null in Guided mode or for a typed daily kWh total.
+function describePeakW(){
+  if (MODE !== "describe" || !DESCRIBE.applied || !DESCRIBE.loads.length) return null;
+  if (DESCRIBE.loads.some(l => l.lib_id === "daily_total")) return null;
+  return DESCRIBE.loads.reduce((s, l) => s + (Number(l.watts) || 0) * (Number(l.qty) || 1), 0);
+}
+
 function renderResults(){
+  INTAKE_STATE.peak_load_w = describePeakW();
   const r = evaluateSystem(INTAKE_STATE, CATALOG);
   LAST_RESULT = r;
   const d = r.derived;
@@ -873,10 +968,10 @@ function renderRest(r){
 // developer JSON drawer. AFFILIATES, CATALOG (with affiliate_url), PRICES_CHECKED and
 // evaluateSystem() stay intact in this source for when affiliate links are populated.
 
-function rerender(){ renderQuestions(); renderResults(); renderDescribe(); applyMode(); }
+function rerender(){ INTAKE_STATE.peak_load_w = describePeakW(); renderQuestions(); renderResults(); renderDescribe(); applyMode(); }
 
 const GENERATOR_OPTIONS = [
-  ["new_generator","Need a new off-grid generator","Recommends the Generac Guardian 14kW (7223), in stock, plus the 2-wire start kit G0071090, with a cold-weather kit note."],
+  ["new_generator","Include a new backup generator (sized to your load: plug-in inverter, mid-size, or 14kW standby)","Light loads: 120V plug-in inverter generator plus EG4 Chargeverter-GC. Moderate loads: Champion 8.5kW standby. Heavy loads: Generac Guardian 14kW (7223) plus 2-wire start kit G0071090."],
   ["existing_generac_2wire","Have an existing Generac that needs two-wire start","Adds the G0071090 2-wire start kit ($25.99) and integration guidance."],
   ["other_existing","Have another generator","Enter the brand/model for generic integration guidance. No generator purchase added."],
   ["none","No generator","No generator in the bill of materials."]
@@ -906,7 +1001,7 @@ function generatorSectionHtml(suffix){
         '<li>Charge current: size it to cover house loads plus battery charging, within the generator rating.</li></ul></div>';
     }
     if (v === "new_generator" && sel) {
-      extra = '<div class="geninfo">Recommended: Generac Guardian 14kW (7223), $4,807.73, in stock at Service Electric Supply (checked Dec 19, 2026), plus 2-wire start kit G0071090 ($25.99). Cold-weather kit recommended: G0071010 / G0071020 / G0071032. Guardian warranty excludes off-grid prime-power and battery-charging use.</div>';
+      extra = '<div class="geninfo">Sized to your load. ' + esc(generatorBandSummary(INTAKE_STATE)) + ' Each tier lists its chosen generator in the bill of materials. Standby generators may need a cold-weather kit in sub-zero winters.</div>';
     }
     if (v === "none" && sel) {
       extra = '<div class="geninfo">No generator is added. Winter autonomy then depends on battery capacity and solar production during cloudy stretches.</div>';
@@ -942,6 +1037,7 @@ function describeSecondaryHtml(){
 }
 
 function renderDescribe(){
+  INTAKE_STATE.peak_load_w = describePeakW();
   const host = $("describePanel");
   const rows = DESCRIBE.loads.map((l, i) => '<tr><td><input class="name" type="text" data-li="' + i + '" data-lf="name" value="' + esc(l.name) + '">' +
       (l.v240 || l.surge ? '<div class="note">' + (l.v240 ? "240 V " : "") + (l.surge ? "· startup surge" : "") + '</div>' : "") +
@@ -954,7 +1050,7 @@ function renderDescribe(){
     '<td><button type="button" class="rm" data-rm="' + i + '" aria-label="Remove">✕</button></td></tr>').join("");
   const h = DESCRIBE.hints;
   host.innerHTML = '<div class="q"><div class="qlabel"><span>Describe your loads in plain English</span></div>' +
-    '<textarea class="loadtext" id="loadText" placeholder="e.g., well pump, fridge, LED lights, a 1500W space heater, occasional power tools, in Montana winters">' + esc(DESCRIBE.text) + '</textarea>' +
+    '<textarea class="loadtext" id="loadText" placeholder="e.g., well pump, fridge, LED lights, a 1500W space heater, occasional power tools, in sub-zero winters">' + esc(DESCRIBE.text) + '</textarea>' +
     '<div class="toolbar" style="margin-top:8px"><button type="button" id="parseBtn">Parse loads</button>' +
     LOAD_EXAMPLES.map((x, i) => '<button type="button" class="secondary" data-example="' + i + '">Example ' + (i + 1) + '</button>').join("") + '</div>' +
     '<div class="note">Example 1: “' + esc(LOAD_EXAMPLES[0]) + '”</div>' +
@@ -1113,6 +1209,7 @@ document.addEventListener("click", (e) => {
   if (b.id === "tabGuided" && MODE !== "guided") { MODE = "guided"; INTAKE_STATE.winter_kwh_per_day = GUIDED_KWH; rerender(); }
   if (b.id === "tabDescribe" && MODE !== "describe") { MODE = "describe"; if (DESCRIBE.applied) INTAKE_STATE.winter_kwh_per_day = describeSizingKwh(); rerender(); }
   if (b.id === "parseBtn") applyParsed();
+  if (b.id === "tryWorkedExample") { MODE = "describe"; DESCRIBE.text = WORKED_EXAMPLE_TEXT; const ta = $("loadText"); if (ta) ta.value = DESCRIBE.text; applyParsed(); rerender(); const dp = $("describePanel"); if (dp) dp.scrollIntoView({ behavior: "smooth", block: "start" }); }
   if (b.dataset.example !== undefined) { DESCRIBE.text = LOAD_EXAMPLES[+b.dataset.example]; const ta = $("loadText"); if (ta) ta.value = DESCRIBE.text; applyParsed(); }
   if (b.id === "addLoadBtn") {
     const wasEmpty = !DESCRIBE.loads.length;
