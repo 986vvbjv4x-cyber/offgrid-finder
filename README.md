@@ -7,7 +7,7 @@ Files in this folder:
 ## How it works
 1. The left panel asks 8 intake questions: daily winter kWh (number box plus slider) with days of autonomy, climate zone, inverter brand / model (open-ended text), battery setup, generator backup, budget range, panel type and installation type. You can answer them all on one screen, or tick "Step through one question at a time". Results update on every change. "Reset to sample defaults" returns to 12.5 kWh/day, 3 days, severe cold, blank inverter field (no preference), tier-default batteries, "Need a new off-grid generator" (Generac Guardian 14kW + 2-wire kit), no budget chosen, SolarSpace pallet and IronRidge mount.
 2. evaluateSystem(intake, catalog) runs the rules and builds three tiers side by side: Budget, Mid-Range and Premium. The best match gets a highlight. Each tier lists product name, SKU, quantity, unit price, line total, seller, a stock badge, a Buy link, "Prices checked: Dec 19, 2026", and tier-specific flags.
-3. Below the tiers: the sizing summary, the inverter idle-draw callout, compatibility notes and warnings, and a collapsible "Inspect Data Layer (JSON State & Catalog)" viewer with copy buttons.
+3. Below the tiers: the sizing summary, the inverter idle-draw callout, compatibility notes and warnings. (The collapsible JSON data-layer inspector drawer that used to follow them was removed from the public page on Dec 19, 2026; see below.)
 
 ### Default results (sample inputs)
 | Tier | Build | Equipment total |
@@ -48,8 +48,12 @@ If affiliate links are used, keep rel="noopener noreferrer" and add rel="sponsor
 
 ### Public page: affiliate section removed (Dec 19, 2026)
 - The public page no longer renders the "Verified affiliate programs" section (the five program signup cards) or the FTC affiliate disclosure box. They were removed from the HTML, and renderStatic() no longer writes to them.
-- The underlying data layer is unchanged and ready for use: the AFFILIATES array (all five programs) is still in the code and in the "Inspect Data Layer" JSON viewer, every CATALOG item still has affiliate_url, and the Buy link still uses affiliate_url whenever it is set (affiliate_url || url).
+- The underlying data layer is unchanged and ready for use: the AFFILIATES array (all five programs) is still in the code, every CATALOG item still has affiliate_url, and the Buy link still uses affiliate_url whenever it is set (affiliate_url || url).
 - When affiliate links are populated, restore the affiliate disclosure on the public page (FTC rules require disclosing commission links) and, if wanted, the program cards.
+
+### Public page: JSON data-layer inspector removed (Dec 19, 2026)
+- The public page no longer displays the "Inspect data layer" developer drawer (the collapsible "Inspect Data Layer (JSON State & Catalog)" viewer with the Copy live state and Copy catalog buttons, the live-state JSON and the CATALOG JSON). Its heading, the <details id="jsonViewer"> block, and the script code that filled it and handled its copy buttons were removed.
+- The underlying data and logic remain in the source: the CATALOG array (every item still has affiliate_url), the AFFILIATES array, PRICES_CHECKED and evaluateSystem() are unchanged. The page still exposes window.OffGridFinder (including getResult()) for testing, so the live state can be inspected in the browser's developer console if needed.
 
 ## Live catalog refresh / product feed
 The page is static on purpose. To refresh prices:
@@ -117,7 +121,7 @@ Tabs at the top of the left panel switch between Guided Intake (the 8 questions)
 - The total feeds intake.winter_kwh_per_day in the same evaluateSystem(intake, catalog). The 80%-usable toggle, the +2 kWh/day idle-draw toggle, budget, autonomy and all warnings still apply. Days of autonomy can be changed in this mode too.
 - Surge and 240 V loads found in the description (for example the well pump) add warnings.
 - Switching back to Guided Intake restores the guided kWh value. Reset returns to Guided Intake with the sample defaults.
-- The JSON inspector includes mode and describe_your_load (text, rows, total kWh/day and detected hints).
+- The result object (available to testing via window.OffGridFinder.getResult()) includes mode and describe_your_load (text, rows, total kWh/day and detected hints).
 
 Example 1, "well pump, fridge, LED lights, a 1500W space heater, occasional power tools, in Montana winters", parses to 10.07 kWh/day: well pump 2.00, fridge 1.20, LED lights 0.50, space heater 6.00 (1500 W taken from the text), power tools 0.375. Climate is set to severe cold.
 

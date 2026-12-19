@@ -151,20 +151,6 @@
     <h2>Compatibility notes and warnings</h2>
     <div class="card"><ul class="warnlist" id="warnings"></ul></div>
 
-    <h2>Inspect data layer</h2>
-    <details class="card" id="jsonViewer">
-      <summary>Inspect Data Layer (JSON State &amp; Catalog)</summary>
-      <div class="toolbar" style="margin-top:10px">
-        <button class="secondary" type="button" data-copy="stateJson">Copy live state</button>
-        <button class="secondary" type="button" data-copy="catalogJson">Copy catalog</button>
-        <span class="small" id="copyMsg"></span>
-      </div>
-      <h3>Live state (intake, derived, tiers, warnings, totals)</h3>
-      <pre id="stateJson"></pre>
-      <h3>CATALOG</h3>
-      <pre id="catalogJson"></pre>
-    </details>
-
     <div class="foot">
       Prototype only. Confirm final design, sizing, permits and listings with a qualified installer and your local authority (AHJ). Prices change; re-check before buying. Raw LiFePO4 cells and DIY cell packs are intentionally excluded from this consumer finder.
     </div>
@@ -794,14 +780,11 @@ function renderRest(r){
 
   $("warnings").innerHTML = r.warnings.map(w => '<li' + (w.amber ? ' class="amberli"' : '') + '>' + (w.amber ? '<strong>⚠ ' + esc(w.text) + '</strong>' : esc(w.text)) + '</li>').join("");
 
-  $("stateJson").textContent = JSON.stringify(r, null, 2);
 }
 
-function renderStatic(){
-  // Public page no longer renders the affiliate program cards or the FTC disclosure box.
-  // AFFILIATES and the catalogJson output below stay intact for when affiliate links are populated.
-  $("catalogJson").textContent = JSON.stringify({ prices_checked: PRICES_CHECKED, catalog: CATALOG, affiliates: AFFILIATES }, null, 2);
-}
+// Public page no longer renders the affiliate program cards, the FTC disclosure box, or the
+// developer JSON drawer. AFFILIATES, CATALOG (with affiliate_url), PRICES_CHECKED and
+// evaluateSystem() stay intact in this source for when affiliate links are populated.
 
 function rerender(){ renderQuestions(); renderResults(); renderDescribe(); applyMode(); }
 
@@ -968,16 +951,8 @@ document.addEventListener("click", (e) => {
   if (b.id === "resetBtn") { INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE); GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day; DESCRIBE.text = ""; DESCRIBE.loads = []; DESCRIBE.hints = null; DESCRIBE.applied = false; MODE = "guided"; stepIndex = 0; rerender(); }
   if (b.id === "prevBtn") { stepIndex = Math.max(0, stepIndex - 1); renderQuestions(); }
   if (b.id === "nextBtn") { stepIndex = Math.min(QUESTIONS.length - 1, stepIndex + 1); renderQuestions(); }
-  if (b.dataset.copy) {
-    const txt = $(b.dataset.copy).textContent;
-    const done = () => { $("copyMsg").textContent = "Copied."; setTimeout(() => $("copyMsg").textContent = "", 2000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback);
-    else fallback();
-    function fallback(){ const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch(_) { $("copyMsg").textContent = "Copy failed; select the text manually."; } ta.remove(); }
-  }
 });
 
-renderStatic();
 rerender();
 
 // Exposed for testing
