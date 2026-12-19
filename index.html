@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montana Off-Grid System Finder (Prototype)</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --panel2:#172033; --line:#334155; --text:#e5e7eb; --muted:#a3b1c6;
+    --amber:#f5b942; --amber2:#fcd34d; --green:#34d399; --red:#f87171; --blue:#60a5fa; --orange:#fb923c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:15px}
+  a{color:var(--amber2)}
+  header{padding:22px 20px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#111c33,#1e293b)}
+  header h1{margin:0 0 6px;font-size:26px;color:var(--amber)}
+  header p{margin:0;color:var(--muted);max-width:900px}
+  .badge-proto{display:inline-block;font-size:12px;border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:middle}
+  main{max-width:1400px;margin:0 auto;padding:18px 16px 60px}
+  h2{font-size:20px;margin:28px 0 10px;color:var(--amber2)}
+  h3{font-size:17px;margin:0 0 8px}
+  .layout{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+  @media (max-width:1000px){.layout{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .intake{position:sticky;top:10px}
+  @media (max-width:1000px){.intake{position:static}}
+  .q{border-top:1px solid var(--line);padding:12px 0}
+  .q:first-of-type{border-top:0}
+  .q .qlabel{font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+  .q .qnum{color:var(--amber);margin-right:6px}
+  .opt{display:block;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin:4px 0;cursor:pointer;background:var(--panel2)}
+  .opt:hover{border-color:var(--amber)}
+  .opt input{margin-right:8px;accent-color:var(--amber)}
+  .opt.sel{border-color:var(--amber);background:#2a2f3f}
+  .small{font-size:12.5px;color:var(--muted)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:4px}
+  input[type=range]{width:100%;accent-color:var(--amber)}
+  input[type=number]{width:90px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:15px}
+  select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:15px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button{background:var(--amber);color:#111827;border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer}
+  button.secondary{background:transparent;color:var(--amber2);border:1px solid var(--amber)}
+  .stepnav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+  .sizing{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+  .metric{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .metric .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .metric .v{font-size:22px;font-weight:700;color:var(--amber2)}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:1150px){.tiers{grid-template-columns:1fr}}
+  .tier{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+  .tier.best{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,185,66,.18)}
+  .tier .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .tier .total{font-size:24px;font-weight:800}
+  .bestpill{background:var(--amber);color:#111827;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
+  .why{font-size:13px;color:var(--muted);margin:4px 0 8px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:6px 5px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .pname{font-weight:600}
+  .sku{font-size:12px;color:var(--muted)}
+  .pill{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;font-weight:600;white-space:nowrap}
+  .ok{background:#064e3b;color:#a7f3d0}.warn{background:#78350f;color:#fde68a}.bad{background:#7f1d1d;color:#fecaca}.info{background:#1e3a8a;color:#bfdbfe}
+  .short td{color:var(--orange)}
+  .flags{margin:8px 0 0;padding-left:18px;font-size:13px}
+  .flags li{margin:2px 0}
+  .callout{border-left:5px solid var(--amber);background:#1b2538;border-radius:8px;padding:12px 14px;margin-top:14px}
+  .callout.warnbox{border-left-color:var(--orange)}
+  ul.warnlist{margin:6px 0 0;padding-left:20px}
+  ul.warnlist li{margin:5px 0}
+  .affgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .aff{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .aff .rate{font-size:18px;font-weight:700;color:var(--green)}
+  pre{background:#0b1220;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:480px;font-size:12px}
+  details summary{cursor:pointer;font-weight:600;color:var(--amber2)}
+  .foot{margin-top:30px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  label.chk{cursor:pointer}
+  input[type=text].inv{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px}
+  input[type=text].inv:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:500}
+  .chip:hover{border-color:var(--amber)}
+  .chip.sel{border-color:var(--amber);color:var(--amber2)}
+  .named{border:2px solid var(--blue);background:var(--panel);border-radius:12px;padding:14px;margin-bottom:14px}
+  .named.custom{border-color:var(--orange)}
+  .named h3{color:var(--amber2)}
+  .tiers.four{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:1150px){.tiers.four{grid-template-columns:1fr}}
+  .tier.namedtier{border-style:dashed;border-color:var(--blue)}
+  .tier.namedtier.best{border-style:solid;border-color:var(--amber)}
+  .tabs{display:flex;gap:6px;margin-bottom:10px}
+  .tab{flex:1;background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:600}
+  .tab.sel{background:var(--amber);color:#111827;border-color:var(--amber)}
+  textarea.loadtext{width:100%;min-height:96px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;resize:vertical}
+  textarea.loadtext:focus{outline:2px solid var(--amber)}
+  .loadtbl input{width:72px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 5px}
+  .loadtbl input.name{width:100%;min-width:90px}
+  .loadtbl td,.loadtbl th{padding:4px 3px}
+  .rm{background:transparent;color:var(--red);border:1px solid var(--line);padding:2px 7px;font-weight:600}
+  .hints{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .hints div{margin:2px 0}
+  .amberbox{background:#3b2a0a;border:2px solid var(--amber);color:#fde68a;border-radius:8px;padding:9px 11px;margin:8px 0 4px;font-size:13px}
+  .amberbox strong{color:var(--amber2)}
+  .ecogenbox{background:#2a1a1a;border:1px solid var(--orange);color:#fed7aa;border-radius:8px;padding:8px 11px;margin:0 0 8px;font-size:13px}
+  .geninfo{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin:6px 0;font-size:13px}
+  .geninfo ul{margin:4px 0 0;padding-left:18px}
+  input[type=text].genother{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:14px;margin-top:6px}
+  li.amberli{background:#3b2a0a;border-left:4px solid var(--amber);color:#fde68a;padding:6px 9px;border-radius:6px;list-style:none;margin-left:-20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Montana Off-Grid System Finder <span class="badge-proto">Prototype</span></h1>
+  <p>Answer 8 questions, or describe your loads in plain English, and compare three cold-climate system tiers side by side: Budget, Mid-Range and Premium. All prices and stock statuses come from research checked on <strong>Dec 19, 2026</strong>. Totals are equipment only, before freight, tax, wire, breakers and labor.</p>
+</header>
+
+<main>
+<div class="layout">
+  <!-- ============ INTAKE ============ -->
+  <section class="card intake" aria-label="Intake questions">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab sel" id="tabGuided" role="tab" aria-selected="true">Guided Intake</button>
+      <button type="button" class="tab" id="tabDescribe" role="tab" aria-selected="false">Describe Your Load</button>
+    </div>
+    <div id="describePanel" hidden></div>
+    <div id="guidedWrap">
+    <div class="toolbar">
+      <strong>Your answers</strong>
+      <span class="small" id="progressText"></span>
+    </div>
+    <div class="toolbar">
+      <label class="chk small"><input type="checkbox" id="stepMode"> Step through one question at a time</label>
+      <button class="secondary" id="resetBtn" type="button">Reset to sample defaults</button>
+    </div>
+    <div id="questions"></div>
+    <div class="stepnav" id="stepNav" hidden>
+      <button class="secondary" id="prevBtn" type="button">← Previous</button>
+      <button id="nextBtn" type="button">Next →</button>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section aria-label="Results">
+    <div class="sizing" id="sizing"></div>
+    <div class="tiers" id="tiers"></div>
+
+    <div class="callout" id="idleCaveat"></div>
+
+    <h2>Compatibility notes and warnings</h2>
+    <div class="card"><ul class="warnlist" id="warnings"></ul></div>
+
+    <h2>Verified affiliate programs</h2>
+    <p class="small">These are program signup pages. No affiliate tracking links exist yet, so every product "Buy" link above is a direct retailer link. Swap in affiliate links once IDs are issued (see README).</p>
+    <div class="affgrid" id="affiliates"></div>
+    <div class="callout warnbox" id="ftc"></div>
+
+    <h2>Inspect data layer</h2>
+    <details class="card" id="jsonViewer">
+      <summary>Inspect Data Layer (JSON State &amp; Catalog)</summary>
+      <div class="toolbar" style="margin-top:10px">
+        <button class="secondary" type="button" data-copy="stateJson">Copy live state</button>
+        <button class="secondary" type="button" data-copy="catalogJson">Copy catalog</button>
+        <span class="small" id="copyMsg"></span>
+      </div>
+      <h3>Live state (intake, derived, tiers, warnings, totals)</h3>
+      <pre id="stateJson"></pre>
+      <h3>CATALOG</h3>
+      <pre id="catalogJson"></pre>
+    </details>
+
+    <div class="foot">
+      Prototype only. Confirm final design, sizing, permits and listings with a qualified installer and your local authority (AHJ). Prices change; re-check before buying. Raw LiFePO4 cells and DIY cell packs are intentionally excluded from this consumer finder.
+    </div>
+  </section>
+</div>
+</main>
+
+<script>
+"use strict";
+/* =====================================================================
+   DATA LAYER: CATALOG (extends the catalog schema in RECOMMENDATION_SYSTEM.md)
+   Prices/stock checked Dec 19, 2026. affiliate_url stays null until affiliate IDs exist.
+   ===================================================================== */
+const PRICES_CHECKED = "Dec 19, 2026";
+
+const CATALOG = [
+  { id:"solark_15k", cat:"inverter", brand:"Sol-Ark", model:"Sol-Ark 15K-2P-N hybrid inverter", sku:"15K-2P-N",
+    kw:15, kw_battery_only:12, ip_rating:"IP65 / NEMA 3R", idle_w:90, warranty:"10-year",
+    seller:"Evonomy Energy (says \"Authorized Dealer\")", price:5150.00,
+    url:"https://evonomyenergy.com/product/sol-ark-15k-2p-n-hybrid-inverter/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:false, checked_at:"2026-12-19",
+    battery_voltage:48, gen_autostart:"Integrated 2-wire generator start", aliases:["sol-ark 15k","solark 15k","sol ark 15k","15k-2p-n","sol-ark 15"] },
+
+  { id:"eg4_18kpv", cat:"inverter", brand:"EG4", model:"EG4 18kPV-12LV hybrid inverter", sku:"1511104",
+    kw:12, ip_rating:"NEMA 4X / IP65", idle_w:70, warranty:"10-year", listings:["UL9540 w/ EG4 AW 280Ah"],
+    seller:"Signature Solar", price:3999.99,
+    url:"https://signaturesolar.com/eg4-18kpv-hybrid-inverter-eg4-18kpv-12lv-48v-split-phase-120-240vac-ul1741-cec/", affiliate_url:null,
+    stock:"purchasable", stock_label:"Purchasable (was out of stock Dec 10–17)", indoor_only:false, checked_at:"2026-12-19",
+    battery_voltage:48, gen_autostart:"2-wire generator start via COM board GEN dry contacts", aliases:["eg4 18kpv","18kpv","18k pv","eg4 18k"] },
+
+  { id:"eg4_12000xp_v2", cat:"inverter", brand:"EG4", model:"EG4 12000XP V2 off-grid inverter", sku:"EG4-12000XP-V2",
+    kw:12, ip_rating:"IP20", idle_w:70, warranty:"5-year",
+    seller:"Off Grid Source", price:2299.99,
+    url:"https://offgridsource.com/products/eg4-12000xp-v2-off-grid-inverter", affiliate_url:null,
+    stock:"backorder", stock_label:"Backorder, ETA mid-Jan 2027", indoor_only:true, checked_at:"2026-12-19",
+    alt_note:"Ape Solar lists it at $2,099.99 but sold out.",
+    battery_voltage:48, gen_autostart:"Dry-contact generator start/stop by voltage or SOC", aliases:["eg4 12000xp","12000xp","12kxp","eg4 12k"] },
+
+  { id:"eg4_6000xp", cat:"inverter", brand:"EG4", model:"EG4 6000XP off-grid inverter", sku:"1511090",
+    kw:6, battery_voltage:48, seller:"Signature Solar", price:1499.99,
+    url:"https://signaturesolar.com/eg4-6000xp-off-grid-inverter-split-phase/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    gen_autostart:null, aliases:["eg4 6000xp","6000xp","eg4 6k"] },
+
+  { id:"sok_sk48v100n", cat:"battery", brand:"SOK", model:"SOK SK48V100N heated server-rack battery 5.12 kWh", sku:"SK48V100N",
+    kwh:5.12, heated:true, ip_rating:"IP20", form:"rack", listings:["UL listed (per Watts247 title)"],
+    closed_loop:["Victron","Sol-Ark","Growatt","Schneider","others"],
+    seller:"Watts247", price:985.00,
+    url:"https://watts247.com/product/sok-heated-battery-sk48v100n-48v100ah-server-rack-lifepo4-ul-listed-heated-for-low-temperature-operation-to-4f/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-19",
+    alt_note:"SOK direct: $899 each, 4-battery minimum, pre-order; SOK states a 5-year warranty vs 10-year per Watts247." },
+
+  { id:"eg4_aw_280", cat:"battery", brand:"EG4", model:"EG4 WallMount AllWeather 280Ah 14.3 kWh", sku:"1511075",
+    kwh:14.3, heated:true, ip_rating:"IP65", form:"wall", listings:["UL1973","UL9540A","UL9540 w/ 18kPV"],
+    closed_loop:["EG4","Sol-Ark (EG4-stated; not on Sol-Ark partner list)"],
+    seller:"Signature Solar", price:3124.99,
+    url:"https://signaturesolar.com/eg4-wallmount-all-weather-lithium-battery-48v-280ah-14-3kwh-lifepo4-all-weather-energy-storage-ul1973-ul9540a-10-year-warranty/", affiliate_url:null,
+    stock:"purchasable", stock_label:"Purchasable (holiday cart discount banner shown)", indoor_only:false, checked_at:"2026-12-19",
+    alt_note:"Also $3,124.99 at Current Connected (2 in stock)." },
+
+  { id:"eg4_indoor_314", cat:"battery", brand:"EG4", model:"EG4 WallMount Indoor 314Ah 16 kWh", sku:"1510984",
+    kwh:16.0, heated:true, ip_rating:"IP20", form:"wall", listings:["UL1973","UL9540A"],
+    closed_loop:["EG4"],
+    seller:"Signature Solar", price:3739.99,
+    url:"https://signaturesolar.com/eg4-indoor-wallmount-battery-48v-314ah-16-1-kwh/", affiliate_url:null,
+    stock:"purchasable", stock_label:"Purchasable", indoor_only:true, checked_at:"2026-12-19" },
+
+  { id:"pytes_v10", cat:"battery", brand:"Pytes", model:"Pytes V10 48V 230Ah heated wall battery, IP66", sku:"V10",
+    kwh:11.8, kwh_note:"51.2 V × 230 Ah ≈ 11.8 kWh; listing also says \"12kWh (9.98kWh)\"",
+    heated:true, ip_rating:"IP66", form:"wall", listings:["UL1973","UL9540 3rd Ed.","UL9540A tested"],
+    closed_loop:["Sol-Ark","Victron","Luxpower","others (30 brands)"],
+    seller:"Current Connected", price:2499.00,
+    url:"https://www.currentconnected.com/product/pytes-v10-48v-230ah-lifepo4-wall-mounted-lithium-battery", affiliate_url:null,
+    stock:"dropship", stock_label:"Drop-ship from manufacturer", indoor_only:false, checked_at:"2026-12-19" },
+
+  { id:"generac_guardian_14kw_7223", cat:"generator", brand:"Generac", model:"Generac Guardian 14kW standby generator (WiFi, LP/NG, air-cooled)", sku:"7223 / G0072230",
+    kw:14, seller:"Service Electric Supply", price:4807.73,
+    url:"https://www.servelectric.com/buy/product/GENERAC-7223/3352697", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (checked Dec 19, 2026)", checked_at:"2026-12-19",
+    alt_note:"Generac lists MSRP starting at $4,569. Alternative verified in stock: Generac 14kW cellular standby 7258 at Abt, $4,799 (https://www.abt.com/Generac-14kW-Cellular-Air-Cooled-Standby-Generator-in-Gray-7258/p/235313.html). Cold-weather kits: G0071010 battery pad heater, G0071020 oil heater, G0071032 breather heater (fit listed for units built 2008-2025; confirm fit)." },
+
+  { id:"generac_2wire_g0071090", cat:"generator", brand:"Generac", model:"Generac 2-Wire Start Kit", sku:"G0071090 / 7109",
+    seller:"GenSys Parts", price:25.99,
+    url:"https://www.gensysparts.com/generac-2-wire-start-kit-7109/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19" },
+
+  { id:"solarspace_580_pallet", cat:"panel", brand:"SolarSpace", model:"SolarSpace 580W bifacial pallet (36 panels, 20.88 kW)", sku:"SS8-72HD-580-N",
+    watts:580, panels:36, seller:"A1 SolarStore", price:5612.40,
+    url:"https://a1solarstore.com/solarspace-580w-solar-panel-144-cell-bifacial-ss8-72hd-580n-wholesale-36-panels-per-pallet.html", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (36-panel minimum)", checked_at:"2026-12-19" },
+
+  { id:"seraphim_450_pallet", cat:"panel", brand:"Seraphim", model:"Seraphim 450W bifacial pallet (36 panels, 16.2 kW)", sku:"SRP-450-BTE-BG",
+    watts:450, panels:36, seller:"Signature Solar", price:5670.00,
+    url:"https://signaturesolar.com/pallet-of-seraphim-450w-bifacial-solar-panels", affiliate_url:null,
+    stock:"purchasable", stock_label:"Purchasable", checked_at:"2026-12-19",
+    alt_note:"Other Signature mid-size pallets: Aptos 550W ×31 $6,291.45; ZNShine 550W ×36 $6,732." },
+
+  { id:"ironridge_gm_36", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 36 panels (pipe not included)", sku:"IR-GM-36P (36-panel size)",
+    panels:36, snow_psf:60, seller:"RockSolar", price:5879.99,
+    url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19",
+    alt_note:"Smaller sizes: 16 panels $2,721.99; 20 panels $3,350.99; 24 panels $3,994.99; 32 panels $5,251.99." },
+
+  { id:"eg4_brightmount", cat:"mount", brand:"EG4", model:"EG4 BrightMount V2.1 ground mount (3–4 panels per kit)", sku:"BrightMount V2.1",
+    panels:4, seller:"SanTan Solar", price:299.00,
+    url:"https://www.santansolar.com/product/eg4-brightmount-v2-1-groundmount-with-extensions-3-4-panels/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (surplus)", checked_at:"2026-12-19" }
+];
+
+const AFFILIATES = [
+  { name:"Signature Solar", rate:"Up to 9%", detail:"Varies by product · 7-day cookie · direct program", url:"https://signaturesolar.com/affiliate-program" },
+  { name:"Current Connected", rate:"~8% average", detail:"Assigned case by case · GoAffPro · $1,000 minimum payout", url:"https://www.currentconnected.com/affiliates" },
+  { name:"A1 SolarStore", rate:"6% (max $250/order)", detail:"90-day cookie · live product feed and custom API for affiliates", url:"https://a1solarstore.com/affiliate-program/" },
+  { name:"ShopSolar", rate:"3–9%", detail:"3% standard, up to 9% on select items · 30-day cookie · Awin / GoAffPro", url:"https://shopsolarkits.goaffpro.com/program-details/commissions" },
+  { name:"SanTan Solar", rate:"5%", detail:"30-day cookie · $50 threshold · sells used panels, keep those out of recommendations", url:"https://www.santansolar.com/affiliate-program/" }
+];
+
+/* =====================================================================
+   INTAKE STATE (extends the intake schema in RECOMMENDATION_SYSTEM.md)
+   ===================================================================== */
+const DEFAULT_INTAKE = {
+  winter_kwh_per_day: 12.5,
+  autonomy_days: 3,
+  include_idle_draw: false,
+  size_to_80pct_target: false,
+  climate_zone: "severe_cold",          // severe_cold | cold | mild
+  inverter_query: "",                   // free text; blank = no preference
+  battery_setup: "tier_default",        // tier_default | heated_outdoor | heated_rack | unheated_indoor
+  generator: "new_generator",           // new_generator | existing_generac_2wire | other_existing | none
+  generator_other_text: "",             // free text for "Have another generator"
+  budget_range: "any",                  // under_28k | 28_31k | 31_35k | 35k_plus | any
+  panel_type: "solarspace_580",         // solarspace_580 | signature_mid
+  install_type: "ironridge_ground"      // ironridge_ground | brightmount | roof_existing
+};
+let INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE);
+
+/* =====================================================================
+   QUESTIONS
+   ===================================================================== */
+const QUESTIONS = [
+  { key:"load", title:"Daily winter load" },
+  { key:"climate_zone", title:"Climate zone", options:[
+      ["severe_cold","Severe cold / Montana sub-zero","Batteries and generator see long stretches well below 0°F."],
+      ["cold","Cold / freezing winters","Regularly below 32°F in winter."],
+      ["mild","Mild / mostly above freezing","Equipment space rarely drops below freezing."] ] },
+  { key:"inverter_query", title:"Inverter brand / model (type any)", type:"text",
+    note:"Type any brand or model, or leave blank for no preference. Cataloged models keep their real price, SKU, stock and link. Anything else is shown as an unpriced custom item with a \"Verify compatibility\" caveat." },
+  { key:"battery_setup", title:"Battery chemistry / setup", options:[
+      ["tier_default","Tier default (sample builds)","Budget: SOK heated rack · Mid: EG4 AllWeather · Premium: Pytes V10."],
+      ["heated_outdoor","Heated LiFePO4, outdoor IP65+","Wall-mount, weather-rated, self-heating."],
+      ["heated_rack","Heated LiFePO4, indoor rack","Server-rack modules in a dry indoor space."],
+      ["unheated_indoor","Unheated indoor LiFePO4","Only safe where the space always stays above freezing."] ],
+    note:"Grade A/A+ raw DIY LiFePO4 cells and DIY cell packs are excluded from this turnkey consumer finder. Only listed, heated drop-in batteries are recommended." },
+  { key:"generator", title:"Generator backup", type:"generator" },
+  { key:"budget_range", title:"Budget range (equipment only)", options:[
+      ["under_28k","Under $28k",""],["28_31k","$28k – $31k",""],["31_35k","$31k – $35k",""],
+      ["35k_plus","$35k+ / No cap",""],["any","Show all, no budget chosen (sample default)",""] ] },
+  { key:"panel_type", title:"Panel type", options:[
+      ["solarspace_580","High-wattage 580W bifacial pallet — SolarSpace / A1 SolarStore","36 panels, 20.88 kW."],
+      ["signature_mid","Mid-size 450–550W bifacial pallet — Signature Solar","Seraphim 450W × 36 priced here."] ] },
+  { key:"install_type", title:"Installation type", options:[
+      ["ironridge_ground","High-snow-load ground mount — IronRidge (60 psf)","Rated 60 psf snow, 160 mph wind."],
+      ["brightmount","Small budget ground mount — EG4 BrightMount","20–40° tilt, up to 4 panels per kit, surplus."],
+      ["roof_existing","Roof / existing racking","No mount added to the bill of materials."] ] }
+];
+
+/* =====================================================================
+   RULES ENGINE: evaluateSystem(intake, catalog)
+   ===================================================================== */
+const USABLE_FRACTION = 0.8;
+const IDLE_DRAW_KWH_PER_DAY = 2.0;
+const TIER_ORDER = ["budget","mid","premium"];
+const TIER_LABEL = { budget:"Budget", mid:"Mid-Range", premium:"Premium" };
+const TIER_INVERTER = { budget:"eg4_12000xp_v2", mid:"eg4_18kpv", premium:"solark_15k" };
+const BENCHMARK_BATTERY = { budget:"sok_sk48v100n", mid:"eg4_aw_280", premium:"pytes_v10" };
+const BUDGET_CAPS = { under_28k:28000, "28_31k":31000, "31_35k":35000, "35k_plus":Infinity, any:Infinity };
+
+function byId(catalog, id){ const p = catalog.find(x => x.id === id); if(!p) throw new Error("Catalog item missing: " + id); return p; }
+function ceilUnits(n){ return Math.max(1, Math.ceil(n - 1e-9)); }
+function round1(n){ return Math.round(n * 10) / 10; }
+
+/* Battery choice per tier, following the pseudocode:
+   EG4 inverter -> EG4 battery (outdoor/unheated -> AllWeather; conditioned indoor -> indoor)
+   Sol-Ark -> Sol-Ark partner battery (Pytes V10); warn if EG4 chosen */
+function chooseBattery(tier, intake, catalog, warnings){
+  const cold = intake.climate_zone !== "mild";
+  let setup = intake.battery_setup;
+  if (setup === "unheated_indoor") {
+    if (cold) { warnings.push({ code:"UNHEATED_UPGRADED", tier, text: TIER_LABEL[tier] + ": unheated LiFePO4 must not be charged below freezing, so heated batteries were substituted for this climate." }); setup = "heated_rack"; }
+    else { warnings.push({ code:"UNHEATED_NOT_IN_CATALOG", tier, text: TIER_LABEL[tier] + ": no verified unheated drop-in battery is priced in the catalog, so heated batteries are shown. They also protect against unexpected cold snaps." }); setup = "heated_rack"; }
+  }
+  if (setup === "tier_default") return BENCHMARK_BATTERY[tier];
+  if (setup === "heated_rack") return "sok_sk48v100n";
+  // heated_outdoor
+  if (tier === "premium") return "pytes_v10";
+  return "eg4_aw_280";
+}
+
+function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
+  const lines = [];
+  const flags = [];
+  const inv = overrideInv || byId(catalog, TIER_INVERTER[tier]);
+  lines.push(inv.custom ? customInverterLine(inv.name) : line(inv, 1));
+
+  const battId = chooseBattery(tier, intake, catalog, globalWarnings);
+  const batt = byId(catalog, battId);
+  // Benchmark rule (reproduces the Dec 19 sample BOMs: SOK x8, EG4 AW x3, Pytes x4):
+  // units = ceil(daily kWh x days / battery kWh). The 80%-usable target is shown alongside.
+  const strictUnits = ceilUnits(derived.nominal_battery_kwh_target / batt.kwh);
+  const benchUnits = ceilUnits(derived.benchmark_sizing_kwh / batt.kwh);
+  const units = intake.size_to_80pct_target ? Math.max(strictUnits, benchUnits) : benchUnits;
+  lines.push(line(batt, units));
+
+  // Generator
+  let gen = null;
+  if (intake.generator === "new_generator") { gen = byId(catalog, "generac_guardian_14kw_7223"); lines.push(line(gen, 1)); lines.push(line(byId(catalog, "generac_2wire_g0071090"), 1)); }
+  else if (intake.generator === "existing_generac_2wire") { gen = byId(catalog, "generac_2wire_g0071090"); lines.push(line(gen, 1)); }
+
+  // Panels
+  const panel = byId(catalog, intake.panel_type === "signature_mid" ? "seraphim_450_pallet" : "solarspace_580_pallet");
+  lines.push(line(panel, 1));
+
+  // Mount
+  if (intake.install_type === "ironridge_ground") lines.push(line(byId(catalog, "ironridge_gm_36"), 1));
+  else if (intake.install_type === "brightmount") lines.push(line(byId(catalog, "eg4_brightmount"), Math.ceil(panel.panels / 4)));
+
+  const total = lines.reduce((s, l) => s + l.line_total, 0);
+  const nominal = units * batt.kwh;
+  const usable = nominal * USABLE_FRACTION;
+
+  // Tier flags
+  if (inv.stock === "backorder") flags.push(inv.model + " is on backorder (ETA mid-January 2027). The EG4 18kPV (Mid-Range) is the available alternative.");
+  if (inv.indoor_only) flags.push(inv.model + " is IP20 indoor-only; its full-load rating starts at 32°F, so keep it in a dry, conditioned room.");
+  if (inv.custom) flags.push("Verify compatibility: confirm 48 V battery closed-loop BMS communications, kW and surge capacity, and 2-wire generator auto-start / dry contact for " + inv.name + ". No price is included for it.");
+  capabilityNotes(inv.custom ? null : inv, intake).forEach(n => flags.push(n));
+  if (batt.indoor_only) flags.push(batt.brand + " " + batt.sku + " is IP20 indoor: needs a dry indoor rack/space.");
+  if (inv.id === "solark_15k" && batt.brand === "EG4") flags.push("Sol-Ark + EG4 battery: support risk (see warnings).");
+  if (batt.id === "pytes_v10") flags.push("Pytes V10 capacity is inconsistent on the listing; confirm usable kWh before sizing.");
+  if (gen && gen.id === "generac_guardian_14kw_7223") flags.push("Guardian warranty: Generac's standard Guardian warranty excludes off-grid prime-power and battery-charging use. Ask a Generac dealer about coverage before buying. Cold-weather kit (G0071010 / G0071020 / G0071032) recommended for Montana winters; not priced here.");
+  if (intake.install_type === "brightmount" && intake.climate_zone !== "mild") flags.push("BrightMount tilts only 20–40°, a poor snow-shedder in Montana winters; surplus without EG4 warranty.");
+  if (usable + 1e-9 < derived.nominal_battery_kwh_target * USABLE_FRACTION) {
+    flags.push("Usable " + round1(usable) + " kWh is below the " + round1(derived.nominal_battery_kwh_target * USABLE_FRACTION) +
+      " kWh needed for " + intake.autonomy_days + " days at 80% depth of discharge (benchmark build kept " + units + " units). Size up to " + strictUnits + " units for full autonomy.");
+  }
+  const cap = BUDGET_CAPS[intake.budget_range];
+  const withinBudget = total <= cap + 0.005;
+
+  return {
+    tier, label: TIER_LABEL[tier],
+    inverter: inv.id, battery: batt.id, battery_units: units,
+    battery_units_for_80pct_target: strictUnits,
+    battery_nominal_kwh: round1(nominal), battery_usable_kwh: round1(usable),
+    bom: lines, equipment_total_usd: Math.round(total * 100) / 100,
+    within_budget: withinBudget, flags,
+    custom_inverter: !!inv.custom,
+    total_note: inv.custom ? "Excludes the custom inverter (not in catalog — verify quote)" : null
+  };
+}
+
+function line(p, qty){
+  return { id:p.id, name:p.model, sku:p.sku, category:p.cat, qty, unit_price:p.price,
+    line_total: Math.round(p.price * qty * 100) / 100, seller:p.seller, stock:p.stock, stock_label:p.stock_label,
+    url:p.url, affiliate_url:p.affiliate_url || null, checked_at:p.checked_at };
+}
+
+/* Open-ended inverter resolution.
+   status: none | catalog | brand_only | uncataloged
+   Matching is by alias/substring against catalog inverters, never by a fixed brand filter. */
+const INVERTER_SUGGESTIONS = ["EG4 12000XP V2","EG4 18kPV","EG4 6000XP","Sol-Ark 15K","Sol-Ark 12K","Victron MultiPlus-II","Outback","SMA","MidNite Rosie","Growatt"];
+const KNOWN_BRANDS = ["sol-ark","solark","sol ark","eg4","victron","outback","sma","midnite","growatt","schneider","sungoldpower","mpp","deye","luxpower","aims","magnum"];
+
+function normInv(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+function squashInv(s){ return normInv(s).replace(/ /g, ""); }
+
+function resolveInverter(query, catalog){
+  const q = normInv(query);
+  if (!q) return { status:"none", query:"", item:null };
+  const invs = catalog.filter(p => p.cat === "inverter");
+  // exact alias / model / sku match first, then substring either way (query length >= 3)
+  let hit = invs.find(p => [p.model, p.sku, p.id].concat(p.aliases || []).some(a => normInv(a) === q || squashInv(a) === squashInv(q)));
+  if (!hit && q.length >= 3) {
+    hit = invs.find(p => (p.aliases || []).some(a => { const n = squashInv(a), s = squashInv(q); return n.length >= 4 && (s.includes(n) || n.includes(s)); }));
+  }
+  const brand = KNOWN_BRANDS.find(b => q === normInv(b));
+  if (hit && !brand) return { status:"catalog", query:String(query).trim(), item:hit };
+  if (brand) {
+    const models = invs.filter(p => normInv(p.brand) === normInv(brand) || (brand.startsWith("sol") && normInv(p.brand).startsWith("sol")));
+    return { status:"brand_only", query:String(query).trim(), item:null, brand_models:models.map(m => m.id) };
+  }
+  return { status:"uncataloged", query:String(query).trim(), item:null };
+}
+
+function customInverterLine(name){
+  return { id:"custom_inverter", name:name + " (custom / not in catalog)", sku:"—", category:"inverter", qty:1,
+    unit_price:null, line_total:0, price_label:"Not in catalog — verify quote", seller:"User-specified",
+    stock:"quote", stock_label:"Quote needed", url:null, affiliate_url:null, checked_at:null, custom:true };
+}
+
+function capabilityNotes(inv, intake){
+  const notes = [];
+  if (!inv) return notes;
+  if (inv.battery_voltage && inv.battery_voltage !== 48) notes.push("Battery voltage " + inv.battery_voltage + " V does not match the 48 V battery banks used here.");
+  if (inv.kw && inv.kw < 8) notes.push("Rated " + inv.kw + " kW: smaller than the 12–15 kW tier inverters. Check continuous and surge capacity against your well pump and 240 V loads, or plan to parallel units.");
+  if (intake.generator !== "none" && inv.gen_autostart === null) notes.push("Generator auto-start capability for this model was not verified in the saved research; confirm 2-wire / dry-contact start.");
+  return notes;
+}
+
+function pickBestTier(tiers, intake){
+  const reasons = [];
+  let candidates = TIER_ORDER.slice();
+  const fitting = candidates.filter(t => tiers[t].within_budget);
+  let best;
+  if (intake.budget_range === "any") {
+    best = candidates.includes("mid") ? "mid" : candidates[0];
+    if (!String(intake.inverter_query || "").trim()) reasons.push("No budget chosen: Mid-Range is the balanced default (outdoor-rated, 10-year warranty, UL9540 path with EG4 AllWeather).");
+  } else if (fitting.length) {
+    best = fitting[fitting.length - 1];
+    reasons.push("Highest tier that fits your budget range.");
+  } else {
+    best = candidates.slice().sort((a,b) => tiers[a].equipment_total_usd - tiers[b].equipment_total_usd)[0];
+    reasons.push("No preferred tier fits your budget range; showing the lowest-cost matching tier, which is over budget.");
+  }
+  return { best, reasons };
+}
+
+function evaluateSystem(intake, catalog){
+  const warnings = [];
+  const idle = intake.include_idle_draw ? IDLE_DRAW_KWH_PER_DAY : 0;
+  const sizingKwh = Number(intake.winter_kwh_per_day) + idle;
+  const days = Number(intake.autonomy_days);
+  const derived = {
+    usable_fraction: USABLE_FRACTION,
+    idle_draw_included_kwh: idle,
+    sizing_kwh_per_day: round1(sizingKwh),
+    autonomy_energy_kwh: round1(sizingKwh * days),
+    nominal_battery_kwh_target: round1(sizingKwh * days / USABLE_FRACTION),
+    benchmark_sizing_kwh: sizingKwh * days,
+    heated_battery_required: intake.climate_zone !== "mild" || intake.battery_setup !== "unheated_indoor",
+    prices_checked: PRICES_CHECKED
+  };
+
+  const tiers = {};
+  for (const t of TIER_ORDER) tiers[t] = buildTier(t, intake, catalog, derived, warnings);
+  const pick = pickBestTier(tiers, intake);
+
+  // Named inverter (open-ended text)
+  const res = resolveInverter(intake.inverter_query, catalog);
+  derived.named_inverter = { query: res.query, status: res.status, catalog_id: res.item ? res.item.id : null };
+  let namedTier = null;
+  if (res.status === "catalog") {
+    const tierOf = TIER_ORDER.find(t => TIER_INVERTER[t] === res.item.id);
+    if (tierOf) {
+      pick.best = tierOf;
+      pick.reasons = ["Your named inverter, " + res.item.model + ", is the " + TIER_LABEL[tierOf] + " tier's inverter."];
+      if (!tiers[tierOf].within_budget) pick.reasons.push("It is over your chosen budget range.");
+    } else {
+      // Cataloged but not a tier benchmark (e.g., EG4 6000XP): build a separate named-inverter tier from the best benchmark.
+      namedTier = buildTier(pick.best, intake, catalog, derived, warnings, res.item);
+      namedTier.tier = "named"; namedTier.label = "Your inverter: " + res.item.model;
+      namedTier.based_on = pick.best;
+      pick.best = "named";
+      pick.reasons = ["Your named inverter is in the catalog but is not one of the three benchmark inverters, so it is shown as its own tier built on the " + TIER_LABEL[namedTier.based_on] + " benchmark's batteries, generator, panels and mount."];
+    }
+  } else if (res.status === "brand_only" || res.status === "uncataloged") {
+    const custom = { custom:true, name:res.query, id:"custom_inverter" };
+    namedTier = buildTier(pick.best, intake, catalog, derived, warnings, custom);
+    namedTier.tier = "named"; namedTier.label = "Your inverter: " + res.query;
+    namedTier.based_on = pick.best;
+    if (res.status === "brand_only" && res.brand_models.length) {
+      const names = res.brand_models.map(id => byId(catalog, id).model).join(", ");
+      namedTier.flags.unshift("Brand only: the catalog has " + names + ". Add the model for an exact catalog match and price.");
+    }
+    pick.best = "named";
+    pick.reasons = ["Your named inverter is not in the catalog, so it is shown unpriced in its own tier built on the " + TIER_LABEL[namedTier.based_on] + " benchmark. The total excludes the inverter."];
+  }
+
+  // Global warnings
+  const used = new Set();
+  for (const t of TIER_ORDER) tiers[t].bom.forEach(l => used.add(l.id));
+  if (tiers.premium.inverter === "solark_15k" && byId(catalog, tiers.premium.battery).brand === "EG4")
+    warnings.push({ code:"SOLARK_EG4_SUPPORT_RISK", text:"Sol-Ark + EG4 battery support risk: a third-party review reports Sol-Ark's battery integration guide does not list EG4 batteries. Confirm with Sol-Ark or use a partner battery such as Pytes." });
+  if (tiers.premium.battery === "sok_sk48v100n")
+    warnings.push({ code:"SOLARK_SOK_PROTOCOL", text:"Premium uses SOK racks: SOK's supported-inverter list includes Sol-Ark, but closed-loop setup needs the right protocol setting and cable." });
+  if (tiers.premium.battery === "pytes_v10")
+    warnings.push({ code:"PYTES_V10_CAPACITY", text:"Pytes V10 usable kWh check: the listing title says \"12kWh (9.98kWh)\" but also 230Ah (≈11.8 kWh at 51.2 V). Sizing here uses 11.8 kWh nominal; confirm with the datasheet." });
+  warnings.push({ code:"SOLARK_EG4_GENERAL", text:"Sol-Ark + EG4 battery pairing: EG4 says its AllWeather pairs with Sol-Ark, but Sol-Ark's own supported-battery guide reportedly does not list EG4. Treat EG4 batteries on a Sol-Ark as a support risk unless Sol-Ark confirms." });
+  warnings.push({ code:"ECOGEN_NOT_RECOMMENDED", text:"Generac EcoGen is not recommended: availability is uncertain and one dealer reports it discontinued. It is excluded from every option and tier." });
+  if (intake.generator === "new_generator") {
+    warnings.push({ code:"GUARDIAN_NEW", text:"New generator: Generac Guardian 14kW (7223), $4,807.73, in stock at Service Electric Supply on Dec 19, 2026, plus the Generac 2-Wire Start Kit G0071090 ($25.99, in stock). Add a cold-weather kit for Montana winters: G0071010 battery pad heater, G0071020 oil heater, G0071032 breather heater (fit listed for units built 2008-2025; confirm fit), and use 5W-30 synthetic oil with the kit. Another 14kW option verified in stock: Generac 14kW cellular standby 7258 at Abt, $4,799." });
+    warnings.push({ code:"GUARDIAN_WARRANTY", text:"Guardian warranty trade-off: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian. Guardians are still widely used in rural Montana off-grid builds with cold-weather kits and 2-wire start, but buyers should understand this trade-off and ask a Generac dealer about coverage or dealer-confirmed alternatives." });
+  }
+  if (intake.generator === "existing_generac_2wire") {
+    warnings.push({ code:"TWO_WIRE_WARRANTY_DISCLAIMER", amber:true, text:"Warranty disclaimer: modifying a Generac generator for two-wire start integration may void the manufacturer's warranty, and users should check with Generac or an authorized dealer before proceeding." });
+    warnings.push({ code:"TWO_WIRE_GUIDANCE", text:"Two-wire start integration: the Generac 2-Wire Start Kit G0071090 ($25.99, in stock) lets an inverter start and stop the generator with a dry contact. Sol-Ark 12K and Sol-Ark 15K have a two-wire dry-contact GEN start; the EG4 18kPV uses the COM board GEN dry contacts; the EG4 12000XP starts and stops the generator by dry contact based on voltage or SOC. Confirm your Generac model supports the G0071090 kit, and have the wiring done per the manuals." });
+    warnings.push({ code:"GUARDIAN_WARRANTY", text:"Existing generator warranty: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian." });
+  }
+  if (intake.generator === "other_existing") {
+    const other = String(intake.generator_other_text || "").trim();
+    warnings.push({ code:"OTHER_GENERATOR", text:"Existing generator" + (other ? " (\"" + other + "\")" : "") + ": check three things before relying on it. (1) 2-wire start: can it be started by a dry contact from the inverter, or does it need a start kit or manual start? (2) Power quality: inverter generator charging prefers low-THD output; check the generator's THD spec. (3) Charge current: make sure the generator can cover house loads plus battery charging, and set the inverter's generator charge current within the generator's rating." });
+  }
+  if (intake.generator === "none")
+    warnings.push({ code:"NO_GENERATOR", text:"No generator: no generator is included in the bill of materials. In a Montana winter with several cloudy days there is no backup charging source, so winter autonomy depends entirely on the battery bank and any sun. Consider more battery capacity, more solar, or a portable generator sized for battery charging." });
+  if (namedTier && namedTier.custom_inverter)
+    warnings.push({ code:"VERIFY_COMPATIBILITY_CUSTOM_INVERTER", text:"Verify compatibility: \"" + res.query + "\" is not in the catalog. Confirm 48 V battery closed-loop BMS communications, kW and surge capacity, and 2-wire generator auto-start / dry contact before relying on it. Its price is not included, so the \"Your inverter\" tier total excludes it." });
+  if (used.has("eg4_12000xp_v2") || (namedTier && namedTier.inverter === "eg4_12000xp_v2"))
+    warnings.push({ code:"BACKORDER_12000XP_V2", text:"EG4 12000XP V2 is on backorder at Off Grid Source, ETA mid-January 2027 (Ape Solar: sold out)." });
+  warnings.push({ code:"FREIGHT_MONTANA", text:"Shipping to rural Montana: pallets, batteries, inverters and generators ship LTL freight. Request liftgate service when ordering if you have no forklift or tractor; residential delivery surcharges may be billed if not specified at checkout; rural addresses may add about 2 business days. Lithium batteries are Class 9 hazmat (UN3480), so confirm the carrier accepts UN3480 with liftgate. A 36-panel SolarSpace pallet is about 2,480 lb of panels; each EG4 WallMount is about 309 lb." });
+  warnings.push({ code:"IDLE_DRAW", text:"Inverter idle draw is about 70–90 W, roughly 1.7–2.2 kWh/day (~2 kWh/day) before battery heater parasitic draw." });
+  if (intake.climate_zone === "severe_cold")
+    warnings.push({ code:"COLD_WEATHER_KIT", text:"Severe cold: generators may need block/battery, oil or breather heaters and 5W-30 synthetic oil. Generac cold-weather kit fit is listed for units built 2008–2025; confirm fit for newer builds." });
+  if (MODE === "describe" && DESCRIBE.applied) {
+    const surge = DESCRIBE.loads.filter(l => l.surge), v240 = DESCRIBE.loads.filter(l => l.v240);
+    if (surge.length) warnings.push({ code:"SURGE_LOADS", text:"Described surge loads: " + surge.map(l => l.name).join(", ") + ". Compare startup surge with the inverter's surge rating; consider a soft-start or VFD well pump if margins are tight." });
+    if (v240.length) warnings.push({ code:"LOADS_240V", text:"Described 240 V loads: " + v240.map(l => l.name).join(", ") + ". All three tier inverters are 120/240 V split-phase; confirm a custom inverter is split-phase too." });
+  }
+  if (intake.install_type === "roof_existing")
+    warnings.push({ code:"ROOF_SNOW", text:"Roof mount: snow-covered panels produce nothing. Check roof snow load and safe snow removal." });
+
+  return {
+    intake: Object.assign({}, intake),
+    derived,
+    tiers,
+    best_tier: pick.best,
+    best_reasons: pick.reasons,
+    warnings,
+    named_tier: namedTier,
+    mode: MODE,
+    describe_your_load: { active: MODE === "describe", text: DESCRIBE.text, applied: DESCRIBE.applied,
+      loads: DESCRIBE.loads.map(l => ({ name:l.name, watts:l.watts, hours_per_day:l.hours, qty:l.qty, kwh_per_day:Math.round(loadKwh(l) * 1000) / 1000, v240:l.v240, surge:l.surge, watts_source:l.watts_source })),
+      total_kwh_per_day: loadsTotalKwh(DESCRIBE.loads), hints: DESCRIBE.hints },
+    totals: { budget: tiers.budget.equipment_total_usd, mid: tiers.mid.equipment_total_usd, premium: tiers.premium.equipment_total_usd }
+  };
+}
+
+/* =====================================================================
+   DESCRIBE YOUR LOAD: appliance library + plain-English parser
+   Typical values for rural/off-grid homes; editable by the user in the breakdown table.
+   watts = running watts; hours = typical hours/day of operation (duty cycle already reflected).
+   ===================================================================== */
+const APPLIANCE_LIBRARY = [
+  { id:"well_pump", name:"Well pump", words:["well pump","well pumps","submersible pump","well"], watts:1000, hours:2, v240:true, surge:true, note:"Often 240 V; startup surge can be 2–3× running watts." },
+  { id:"fridge", name:"Refrigerator", words:["refrigerator","fridge","refridgerator"], watts:150, hours:8 },
+  { id:"freezer", name:"Chest / upright freezer", words:["chest freezer","upright freezer","freezer"], watts:120, hours:8 },
+  { id:"space_heater", name:"Space heater", words:["space heater","space heaters","electric heater","heater","heaters"], watts:1500, hours:4, extract_watts:true },
+  { id:"water_heater", name:"Electric water heater", words:["electric water heater","water heater","hot water heater"], watts:4500, hours:1, v240:true },
+  { id:"ev_charger", name:"EV charger", words:["ev charger","car charger","electric vehicle","ev charging","tesla charger"], watts:7200, hours:2, v240:true },
+  { id:"power_tools", name:"Power tools / shop tools", words:["power tools","power tool","shop tools","shop tool","table saw","air compressor","welder","tools"], watts:1500, hours:0.5 },
+  { id:"led_lights", name:"LED lights", words:["led lights","led lighting","lights","lighting","light bulbs"], watts:100, hours:5 },
+  { id:"tv", name:"TV / entertainment", words:["television","tv","entertainment","home theater","stereo"], watts:120, hours:4 },
+  { id:"starlink", name:"Starlink / satellite internet", words:["starlink","satellite internet","internet","router","wifi"], watts:60, hours:24 },
+  { id:"furnace_blower", name:"Furnace blower", words:["furnace blower","furnace fan","furnace","blower","pellet stove"], watts:500, hours:8 },
+  { id:"microwave", name:"Microwave", words:["microwave"], watts:1200, hours:0.25 },
+  { id:"induction", name:"Induction / electric range", words:["induction","electric range","electric stove","cooktop"], watts:2000, hours:1, v240:true },
+  { id:"washer", name:"Washer", words:["washing machine","washer"], watts:500, hours:1 },
+  { id:"dryer", name:"Electric dryer", words:["electric dryer","dryer"], watts:3000, hours:0.75, v240:true }
+];
+
+const LOAD_EXAMPLES = [
+  "well pump, fridge, LED lights, a 1500W space heater, occasional power tools, in Montana winters",
+  "Off-grid cabin in Montana: fridge, chest freezer, Starlink, TV, well pump, furnace blower, sub-zero winters, Sol-Ark 15K inverter and a generator"
+];
+
+const NUM_WORDS = { one:1, two:2, three:3, four:4, five:5, six:6, pair:2 };
+
+function parseLoadDescription(text){
+  const raw = String(text || "");
+  const lower = raw.toLowerCase();
+  const found = [];
+  const taken = []; // character ranges already claimed by longer phrases
+  const overlaps = (a, b) => taken.some(([s, e]) => a < e && b > s);
+  // longest phrases first so "water heater" wins over "heater", "chest freezer" over "freezer"
+  const phrases = [];
+  APPLIANCE_LIBRARY.forEach(a => a.words.forEach(w => phrases.push({ a, w })));
+  phrases.sort((x, y) => y.w.length - x.w.length);
+  for (const { a, w } of phrases) {
+    const re = new RegExp("(^|[^a-z])(" + w.replace(/[.*+?^${{}()|[\]\\]/g, "\\$&") + ")(?:e?s)?(?![a-z])", "g");
+    let m;
+    while ((m = re.exec(lower))) {
+      const start = m.index + m[1].length, end = m.index + m[0].length;
+      if (overlaps(start, end)) continue;
+      taken.push([start, end]);
+      if (found.some(f => f.lib_id === a.id)) continue;
+      // quantity before the phrase, e.g. "2 freezers"
+      const before = lower.slice(Math.max(0, start - 12), start);
+      const qm = before.match(/(\d+|one|two|three|four|five|six|pair)\s+(?:[a-z]+\s+)?$/);
+      let qty = 1;
+      if (qm) qty = /^\d+$/.test(qm[1]) ? parseInt(qm[1], 10) : NUM_WORDS[qm[1]];
+      // explicit wattage near the phrase, e.g. "1500W space heater", "space heater (1500 watts)"
+      let watts = a.watts, watts_source = "library default";
+      // restrict the wattage search to the same clause so "LED lights, a 1500W space heater" doesn't leak
+      const clauseStart = Math.max(lower.lastIndexOf(",", start - 1), lower.lastIndexOf(";", start - 1), lower.lastIndexOf(".", start - 1), lower.lastIndexOf(" and ", start - 1)) + 1;
+      let clauseEnd = lower.length;
+      for (const sep of [",", ";", ".", " and "]) { const k = lower.indexOf(sep, end); if (k !== -1 && k < clauseEnd) clauseEnd = k; }
+      const win = lower.slice(Math.max(clauseStart, start - 25), Math.min(clauseEnd, end + 15));
+      const wm = win.match(/(\d{2,5}(?:\.\d+)?)\s*(?:w\b|watts?\b)/) || win.match(/(\d(?:\.\d+)?)\s*kw\b/);
+      if (wm) { watts = /kw/.test(wm[0]) ? parseFloat(wm[1]) * 1000 : parseFloat(wm[1]); watts_source = "typed in description"; }
+      let hours = a.hours;
+      if (/occasional/.test(lower.slice(Math.max(0, start - 14), start))) hours = Math.round(hours * 0.5 * 100) / 100;
+      found.push({ lib_id:a.id, name:a.name, watts, watts_source, hours, qty:Math.max(1, qty || 1), v240:!!a.v240, surge:!!a.surge, note:a.note || "", pos:start });
+    }
+  }
+  found.sort((x, y) => x.pos - y.pos);
+
+  // climate clues
+  let climate = null, climate_reason = "";
+  if (/sub[\s-]?zero|montana|-\s?\d+\s*°?\s*f|below zero/.test(lower)) { climate = "severe_cold"; climate_reason = "mentions Montana / sub-zero"; }
+  else if (/freezing|winter|cold|snow/.test(lower)) { climate = "cold"; climate_reason = "mentions winter / freezing / cold"; }
+  else if (/mild|temperate/.test(lower)) { climate = "mild"; climate_reason = "mentions mild climate"; }
+
+  // inverter mention: brand with optional model token
+  let inverter = null;
+  const im = lower.match(/\b(sol[\s-]?ark|eg4|victron|outback|sma|midnite|growatt|schneider|sungoldpower|deye|luxpower)(\s+[a-z0-9][a-z0-9\-\.]*)?(\s+(?:multiplus(?:-ii)?|quattro|rosie|sunny\s?island|radian|skybox))?/);
+  if (im) {
+    let s = im[0].trim();
+    s = s.replace(/\s+(and|with|in|for|the|a|or)\b.*$/, "");
+    inverter = s.replace(/\s+inverter$/, "").trim();
+    inverter = inverter.charAt(0).toUpperCase() + inverter.slice(1);
+    inverter = inverter.replace(/^sol[\s-]?ark/i, "Sol-Ark").replace(/^eg4/i, "EG4").replace(/^sma\b/i, "SMA").replace(/^sol ark/i, "Sol-Ark").replace(/^solar k/i, "Sol-Ark");
+  }
+
+  // generator mention
+  let generator = null;
+  if (/\b(no|without)\s+(?:a\s+)?generator/.test(lower)) generator = "none";
+  else if (/\b(existing|my|our|have a|have an|already have)\b[^.]{0,20}generator|generator[^.]{0,20}\b(already|existing)\b/.test(lower)) generator = "other_existing";
+  else if (/\bgenerac\b/.test(lower) && /two[\s-]?wire|2[\s-]?wire/.test(lower)) generator = "existing_generac_2wire";
+  else if (/\bgenerator|genset|backup gen\b/.test(lower)) generator = "new_generator";
+
+  return { text: raw, loads: found, climate, climate_reason, inverter, generator };
+}
+
+function loadKwh(l){ return (Number(l.watts) || 0) * (Number(l.hours) || 0) * (Number(l.qty) || 1) / 1000; }
+function loadsTotalKwh(loads){ return Math.round(loads.reduce((s, l) => s + loadKwh(l), 0) * 100) / 100; }
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+const money = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits:2, maximumFractionDigits:2 });
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+let stepMode = false, stepIndex = 0;
+let MODE = "guided";                 // guided | describe
+let GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day;
+const DESCRIBE = { text:"", loads:[], hints:null, applied:false };
+let loadUid = 0;
+let LAST_RESULT = null;
+
+function stockClass(s){ return (s === "in_stock" || s === "purchasable" || s === "available") ? "ok" : (s === "backorder" ? "bad" : "warn"); }
+
+function renderQuestions(){
+  const host = $("questions");
+  host.innerHTML = QUESTIONS.map((q, i) => {
+    let body = "";
+    if (q.key === "generator") {
+      body = generatorSectionHtml("");
+    } else if (q.key === "inverter_query") {
+      const cur = INTAKE_STATE.inverter_query || "";
+      body = inverterFieldHtml("");
+    } else if (q.key === "load") {
+      body = '<div class="row"><label>kWh/day <input type="number" id="kwhNum" min="1" max="60" step="0.5" value="' + INTAKE_STATE.winter_kwh_per_day + '"></label>' +
+        '<span class="small">Sample range 10–15</span></div>' +
+        '<input type="range" id="kwhRange" min="3" max="40" step="0.5" value="' + INTAKE_STATE.winter_kwh_per_day + '" aria-label="Daily winter kWh">' +
+        '<div class="row" style="margin-top:8px"><label>Days of autonomy <select id="daysSel">' +
+        [1,2,3,4,5].map(d => '<option value="' + d + '"' + (d === INTAKE_STATE.autonomy_days ? " selected" : "") + '>' + d + (d === 1 ? " day" : " days") + '</option>').join("") +
+        '</select></label></div>';
+    } else {
+      body = q.options.map(([v, label, desc]) => {
+        const sel = INTAKE_STATE[q.key] === v;
+        return '<label class="opt' + (sel ? " sel" : "") + '"><input type="radio" name="' + q.key + '" value="' + v + '"' + (sel ? " checked" : "") + '>' +
+          esc(label) + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
+      }).join("");
+    }
+    const hidden = stepMode && i !== stepIndex ? " hidden" : "";
+    return '<div class="q" data-q="' + i + '"' + hidden + '><div class="qlabel"><span><span class="qnum">' + (i+1) + '.</span>' + esc(q.title) + '</span></div>' +
+      body + (q.note ? '<div class="note"><strong>Note:</strong> ' + esc(q.note) + '</div>' : "") + '</div>';
+  }).join("");
+  $("stepNav").hidden = !stepMode;
+  $("prevBtn").disabled = stepIndex === 0;
+  $("nextBtn").disabled = stepIndex === QUESTIONS.length - 1;
+  updateInvStatus();
+  $("progressText").textContent = stepMode ? "Question " + (stepIndex + 1) + " of " + QUESTIONS.length : "All 8 questions · results update live";
+}
+
+function d_target_note(){ return (LAST_RESULT ? LAST_RESULT.derived.nominal_battery_kwh_target : 46.9); }
+
+function renderResults(){
+  const r = evaluateSystem(INTAKE_STATE, CATALOG);
+  LAST_RESULT = r;
+  const d = r.derived;
+  $("sizing").innerHTML = [
+    ["Sizing load", d.sizing_kwh_per_day + " kWh/day", d.idle_draw_included_kwh ? "includes +2 kWh/day idle draw" : "household load only"],
+    ["Autonomy", INTAKE_STATE.autonomy_days + " days", round1(d.autonomy_energy_kwh) + " kWh stored energy"],
+    ["Nominal battery target", d.nominal_battery_kwh_target + " kWh", "daily × days ÷ 0.8 usable"],
+    ["Best match", r.best_tier === "named" ? r.named_tier.label : TIER_LABEL[r.best_tier], r.best_reasons[0] || ""]
+  ].map(([k,v,s]) => '<div class="metric"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div><div class="small">' + esc(s) + '</div></div>').join("");
+
+  const namedHtml = r.named_tier ? tierCard(r.named_tier, r.best_tier === "named", r) : "";
+  $("tiers").className = "tiers" + (r.named_tier ? " four" : "");
+  $("tiers").innerHTML = namedHtml + TIER_ORDER.map(t => tierCard(r.tiers[t], t === r.best_tier, r)).join("");
+  renderRest(r);
+  updateInvStatus();
+}
+
+function tierCard(T, best, r){
+  {
+    const t = T.tier;
+    const rows = T.bom.map(l => l.custom
+      ? '<tr><td><div class="pname">' + esc(l.name) + '</div><div class="sku">User-specified · not in catalog</div><span class="pill warn">' + esc(l.stock_label) + '</span></td>' +
+        '<td class="num">' + l.qty + '</td><td class="num">' + esc(l.price_label) + '</td><td class="num">—</td></tr>'
+      : '<tr><td><div class="pname">' + esc(l.name) + '</div><div class="sku">SKU ' + esc(l.sku) + ' · ' + esc(l.seller) + '</div>' +
+        '<span class="pill ' + stockClass(l.stock) + '">' + esc(l.stock_label) + '</span> <a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy ↗</a></td>' +
+        '<td class="num">' + l.qty + '</td><td class="num">' + money(l.unit_price) + '</td><td class="num">' + money(l.line_total) + '</td></tr>').join("");
+    const budgetNote = INTAKE_STATE.budget_range !== "any" ? (T.within_budget ? '<span class="pill ok">Within budget</span>' : '<span class="pill bad">Over budget</span>') : "";
+    return '<article class="tier' + (best ? " best" : "") + (t === "named" ? " namedtier" : "") + '" data-tier="' + t + '"><div class="head"><h3>' + T.label + '</h3>' + (best ? '<span class="bestpill">Best match</span>' : "") + '</div>' +
+      '<div class="total">' + money(T.equipment_total_usd) + (T.custom_inverter ? ' <span class="pill warn">+ inverter quote</span>' : "") + '</div><div class="small">equipment only' + (T.total_note ? " · " + esc(T.total_note) : "") + (T.based_on ? " · built on " + esc(TIER_LABEL[T.based_on]) + " benchmark" : "") + ' · ' + budgetNote + '</div>' +
+      '<div class="why">Battery: ' + T.battery_units + ' units = ' + T.battery_nominal_kwh + ' kWh nominal / ' + T.battery_usable_kwh + ' kWh usable (80%).</div>' +
+      '<table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Line</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="small" style="margin-top:6px">Prices checked: ' + PRICES_CHECKED + '</div>' +
+      (T.flags.length ? '<ul class="flags">' + T.flags.map(f => '<li>' + esc(f) + '</li>').join("") + '</ul>' : "") + '</article>';
+  }
+}
+
+function renderRest(r){
+  $("idleCaveat").innerHTML = '<strong>Inverter idle-draw caveat:</strong> the inverters draw about 70–90 W even with no load (Sol-Ark 15K 90 W; EG4 18kPV about 70 W; 12000XP under 70 W standby), which is about 1.7–2.2 kWh/day, roughly <strong>2 kWh/day before battery heater parasitic draw</strong>. Heater wattages were not verified. ' +
+    '<div style="margin-top:6px"><label class="chk"><input type="checkbox" id="idleToggle"' + (INTAKE_STATE.include_idle_draw ? " checked" : "") + '> Include +2 kWh/day idle draw in the sizing math</label></div>' +
+    '<div style="margin-top:4px"><label class="chk"><input type="checkbox" id="strictToggle"' + (INTAKE_STATE.size_to_80pct_target ? " checked" : "") + '> Size batteries to the full 80%-usable target (nominal = daily × days ÷ 0.8) instead of the benchmark builds</label></div>' +
+    '<div class="note">Benchmark sizing: battery units = ceil(daily kWh × days ÷ battery kWh). This reproduces the Dec 19 sample builds (SOK ×8, EG4 AllWeather ×3, Pytes ×4). Those banks hold about 41–47 kWh nominal, and at 80% usable they cover roughly 2.6–3 days at 12.5 kWh/day, less than the ' + d_target_note() + ' kWh nominal target for full autonomy at 80% depth of discharge. Each tier flags the shortfall.</div>';
+
+  $("warnings").innerHTML = r.warnings.map(w => '<li' + (w.amber ? ' class="amberli"' : '') + '>' + (w.amber ? '<strong>⚠ ' + esc(w.text) + '</strong>' : esc(w.text)) + '</li>').join("");
+
+  $("stateJson").textContent = JSON.stringify(r, null, 2);
+}
+
+function renderStatic(){
+  $("affiliates").innerHTML = AFFILIATES.map(a => '<div class="aff"><h3>' + esc(a.name) + '</h3><div class="rate">' + esc(a.rate) + '</div><div class="small">' + esc(a.detail) + '</div><div style="margin-top:6px"><a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Program page ↗</a></div></div>').join("");
+  $("ftc").innerHTML = '<strong>Affiliate disclosure:</strong> This site may earn a commission if you buy through links to partner retailers, at no extra cost to you. Commissions do not change which products the matching rules recommend. Recommendations are based on the saved research and checked prices, and should be confirmed before purchase.';
+  $("catalogJson").textContent = JSON.stringify({ prices_checked: PRICES_CHECKED, catalog: CATALOG, affiliates: AFFILIATES }, null, 2);
+}
+
+function rerender(){ renderQuestions(); renderResults(); renderDescribe(); applyMode(); }
+
+const GENERATOR_OPTIONS = [
+  ["new_generator","Need a new off-grid generator","Recommends the Generac Guardian 14kW (7223), in stock, plus the 2-wire start kit G0071090, with a cold-weather kit note."],
+  ["existing_generac_2wire","Have an existing Generac that needs two-wire start","Adds the G0071090 2-wire start kit ($25.99) and integration guidance."],
+  ["other_existing","Have another generator","Enter the brand/model for generic integration guidance. No generator purchase added."],
+  ["none","No generator","No generator in the bill of materials."]
+];
+const TWO_WIRE_DISCLAIMER = "Warranty disclaimer: modifying a Generac generator for two-wire start integration may void the manufacturer's warranty, and users should check with Generac or an authorized dealer before proceeding.";
+const ECOGEN_NOTICE = "Note: the Generac EcoGen is not recommended because of uncertain availability and dealer discontinuation reports. It is not offered here.";
+
+function generatorSectionHtml(suffix){
+  const g = INTAKE_STATE.generator;
+  let out = '<div class="ecogenbox" data-ecogen-notice="1"><strong>' + esc(ECOGEN_NOTICE) + '</strong></div>';
+  out += GENERATOR_OPTIONS.map(([v,label,desc]) => {
+    const sel = g === v;
+    let extra = "";
+    if (v === "existing_generac_2wire") {
+      extra = '<div class="amberbox gen-2wire-disclaimer" data-amber="1"><strong>⚠ ' + esc(TWO_WIRE_DISCLAIMER) + '</strong></div>' +
+        (sel ? '<div class="geninfo"><strong>Two-wire start integration</strong><ul>' +
+          '<li>Generac 2-Wire Start Kit G0071090, $25.99, in stock: lets the inverter start and stop the generator through a dry contact.</li>' +
+          '<li>Sol-Ark 12K and Sol-Ark 15K: built-in two-wire dry-contact GEN start.</li>' +
+          '<li>EG4 18kPV: generator start signal on the COM board GEN dry contacts. EG4 12000XP: dry-contact start/stop by voltage or SOC.</li>' +
+          '<li>Confirm your Generac model supports the G0071090 kit.</li></ul></div>' : "");
+    }
+    if (v === "other_existing" && sel) {
+      extra = '<input type="text" class="genother" data-genother="1" placeholder="Your generator brand / model (e.g., Honda EU7000iS, Kohler 14RCA)" value="' + esc(INTAKE_STATE.generator_other_text || "") + '">' +
+        '<div class="geninfo"><strong>Integration checks for your generator</strong><ul>' +
+        '<li>2-wire start: can the inverter start it with a dry contact, or is a start kit or manual start needed?</li>' +
+        '<li>THD: inverter battery charging prefers low-THD generator output.</li>' +
+        '<li>Charge current: size it to cover house loads plus battery charging, within the generator rating.</li></ul></div>';
+    }
+    if (v === "new_generator" && sel) {
+      extra = '<div class="geninfo">Recommended: Generac Guardian 14kW (7223), $4,807.73, in stock at Service Electric Supply (checked Dec 19, 2026), plus 2-wire start kit G0071090 ($25.99). Cold-weather kit recommended: G0071010 / G0071020 / G0071032. Guardian warranty excludes off-grid prime-power and battery-charging use.</div>';
+    }
+    if (v === "none" && sel) {
+      extra = '<div class="geninfo">No generator is added. Winter autonomy then depends on battery capacity and solar production during cloudy stretches.</div>';
+    }
+    return '<label class="opt' + (sel ? " sel" : "") + '"><input type="radio" name="generator' + suffix + '" data-genradio="1" value="' + v + '"' + (sel ? " checked" : "") + '>' +
+      esc(label) + '<div class="note" style="margin-left:24px">' + esc(desc) + '</div></label>' + extra;
+  }).join("");
+  return out;
+}
+
+function inverterFieldHtml(idSuffix){
+  const cur = INTAKE_STATE.inverter_query || "";
+  return '<input type="text" class="inv" id="invInput' + idSuffix + '" data-invinput="1" list="invList' + idSuffix + '" autocomplete="off" placeholder="e.g., Sol-Ark 15K, Victron, MidNite Rosie — blank = no preference" value="' + esc(cur) + '">' +
+    '<datalist id="invList' + idSuffix + '">' + INVERTER_SUGGESTIONS.map(s => '<option value="' + esc(s) + '"></option>').join("") + '</datalist>' +
+    '<div class="chips">' + ['<button type="button" class="chip' + (!cur ? " sel" : "") + '" data-inv="">No preference</button>'].concat(INVERTER_SUGGESTIONS.map(s => '<button type="button" class="chip' + (normInv(cur) === normInv(s) ? " sel" : "") + '" data-inv="' + esc(s) + '">' + esc(s) + '</button>')).join("") + '</div>' +
+    '<div class="note invStatus"></div>';
+}
+
+function renderDescribe(){
+  const host = $("describePanel");
+  const rows = DESCRIBE.loads.map((l, i) => '<tr><td><input class="name" type="text" data-li="' + i + '" data-lf="name" value="' + esc(l.name) + '">' +
+      (l.v240 || l.surge ? '<div class="note">' + (l.v240 ? "240 V " : "") + (l.surge ? "· startup surge" : "") + '</div>' : "") +
+      (l.watts_source === "typed in description" ? '<div class="note">wattage from your text</div>' : "") + '</td>' +
+    '<td><input type="number" min="0" step="10" data-li="' + i + '" data-lf="watts" value="' + l.watts + '"></td>' +
+    '<td><input type="number" min="0" step="0.25" data-li="' + i + '" data-lf="hours" value="' + l.hours + '"></td>' +
+    '<td><input type="number" min="1" step="1" data-li="' + i + '" data-lf="qty" value="' + l.qty + '" style="width:48px"></td>' +
+    '<td class="num loadkwh" data-lk="' + i + '">' + (Math.round(loadKwh(l) * 100) / 100).toFixed(2) + '</td>' +
+    '<td><button type="button" class="rm" data-rm="' + i + '" aria-label="Remove">✕</button></td></tr>').join("");
+  const h = DESCRIBE.hints;
+  host.innerHTML = '<div class="q"><div class="qlabel"><span>Describe your loads in plain English</span></div>' +
+    '<textarea class="loadtext" id="loadText" placeholder="e.g., well pump, fridge, LED lights, a 1500W space heater, occasional power tools, in Montana winters">' + esc(DESCRIBE.text) + '</textarea>' +
+    '<div class="toolbar" style="margin-top:8px"><button type="button" id="parseBtn">Parse loads</button>' +
+    LOAD_EXAMPLES.map((x, i) => '<button type="button" class="secondary" data-example="' + i + '">Example ' + (i + 1) + '</button>').join("") + '</div>' +
+    '<div class="note">Example 1: “' + esc(LOAD_EXAMPLES[0]) + '”</div>' +
+    (h ? '<div class="hints"><strong>Detected:</strong>' +
+      '<div>Climate: ' + (h.climate ? esc(h.climate.replace("_", " ")) + " (" + esc(h.climate_reason) + "), applied" : "no climate clue, left unchanged") + '</div>' +
+      '<div>Inverter: ' + (h.inverter ? "“" + esc(h.inverter) + "”, copied to the inverter field" : "none mentioned") + '</div>' +
+      '<div>Generator: ' + (h.generator ? esc(GENERATOR_OPTIONS.find(o => o[0] === h.generator)[1]) + ", applied" : "none mentioned, left unchanged") + '</div>' +
+      (h.loads.length ? "" : '<div>No known appliances recognized. Use “+ Add load” to enter them manually.</div>') + '</div>' : "") +
+    '</div>' +
+    '<div class="q"><div class="qlabel"><span>Inferred load breakdown (edit freely)</span></div>' +
+    '<table class="loadtbl"><thead><tr><th>Appliance</th><th>Watts</th><th>Hours/day</th><th>Qty</th><th class="num">kWh/day</th><th></th></tr></thead><tbody id="loadRows">' +
+    (rows || '<tr><td colspan="6" class="small">No loads yet. Parse a description or add a load.</td></tr>') +
+    '</tbody><tfoot><tr><td colspan="4"><strong>Total daily load</strong></td><td class="num" id="loadTotal"><strong>' + loadsTotalKwh(DESCRIBE.loads).toFixed(2) + '</strong></td><td></td></tr></tfoot></table>' +
+    '<div class="toolbar" style="margin-top:8px"><button type="button" class="secondary" id="addLoadBtn">+ Add load</button>' +
+    '<label>Days of autonomy <select id="daysSelD">' + [1,2,3,4,5].map(d => '<option value="' + d + '"' + (d === INTAKE_STATE.autonomy_days ? " selected" : "") + '>' + d + (d === 1 ? " day" : " days") + '</option>').join("") + '</select></label></div>' +
+    '<div class="note">Watts are running watts and hours/day are typical values from the built-in library, except where you typed a wattage. Adjust them to match your equipment.</div></div>' +
+    '<div class="q"><div class="qlabel"><span>Inverter brand / model (type any)</span></div>' + inverterFieldHtml("D") + '</div>' +
+    '<div class="q" id="describeGenerator"><div class="qlabel"><span>Generator backup</span></div>' + generatorSectionHtml("D") + '</div>';
+  updateInvStatus();
+}
+
+function refreshLoadTotals(){
+  DESCRIBE.loads.forEach((l, i) => { const c = document.querySelector('[data-lk="' + i + '"]'); if (c) c.textContent = (Math.round(loadKwh(l) * 100) / 100).toFixed(2); });
+  const t = $("loadTotal"); if (t) t.innerHTML = "<strong>" + loadsTotalKwh(DESCRIBE.loads).toFixed(2) + "</strong>";
+  if (MODE === "describe" && DESCRIBE.applied) { INTAKE_STATE.winter_kwh_per_day = Math.max(0.1, loadsTotalKwh(DESCRIBE.loads)); renderResults(); }
+}
+
+function applyParsed(){
+  const ta = $("loadText"); if (ta) DESCRIBE.text = ta.value;
+  const p = parseLoadDescription(DESCRIBE.text);
+  DESCRIBE.loads = p.loads.map(l => Object.assign({ uid:++loadUid }, l));
+  DESCRIBE.hints = p;
+  DESCRIBE.applied = true;
+  if (p.climate) INTAKE_STATE.climate_zone = p.climate;
+  if (p.inverter) INTAKE_STATE.inverter_query = p.inverter;
+  if (p.generator) INTAKE_STATE.generator = p.generator;
+  INTAKE_STATE.winter_kwh_per_day = Math.max(0.1, loadsTotalKwh(DESCRIBE.loads));
+  renderDescribe(); renderQuestions(); renderResults();
+}
+
+function applyMode(){
+  const desc = MODE === "describe";
+  $("describePanel").hidden = !desc;
+  $("guidedWrap").hidden = desc;
+  $("tabGuided").classList.toggle("sel", !desc); $("tabGuided").setAttribute("aria-selected", String(!desc));
+  $("tabDescribe").classList.toggle("sel", desc); $("tabDescribe").setAttribute("aria-selected", String(desc));
+}
+
+function updateInvStatus(){
+  if (!LAST_RESULT) return;
+  const ni = LAST_RESULT.derived.named_inverter;
+  const txt = ni.status === "none" ? "No preference: the three tiers use their benchmark inverters."
+    : ni.status === "catalog" ? "Matched catalog inverter: " + byId(CATALOG, ni.catalog_id).model + "."
+    : ni.status === "brand_only" ? "Brand recognized, model not specified: shown as an unpriced custom item."
+    : "Not in catalog: shown as an unpriced custom item with a verify-compatibility caveat.";
+  document.querySelectorAll(".invStatus, #invStatus").forEach(s => s.textContent = txt);
+}
+function updateChips(){
+  const cur = normInv(INTAKE_STATE.inverter_query);
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("sel", normInv(c.dataset.inv) === cur));
+}
+
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  if (el.id === "kwhNum" || el.id === "kwhRange") {
+    const v = parseFloat(el.value);
+    if (isFinite(v) && v > 0) { INTAKE_STATE.winter_kwh_per_day = v; GUIDED_KWH = v; const other = $(el.id === "kwhNum" ? "kwhRange" : "kwhNum"); if (other) other.value = v; renderResults(); }
+  } else if (el.id === "daysSel") { INTAKE_STATE.autonomy_days = parseInt(el.value, 10); renderResults(); }
+  else if (el.id === "idleToggle") { INTAKE_STATE.include_idle_draw = el.checked; renderResults(); }
+  else if (el.id === "strictToggle") { INTAKE_STATE.size_to_80pct_target = el.checked; renderResults(); }
+  else if (el.dataset && el.dataset.invinput) { INTAKE_STATE.inverter_query = el.value; renderResults(); updateChips(); }
+  else if (el.id === "loadText") { DESCRIBE.text = el.value; }
+  else if (el.dataset && el.dataset.genother) { INTAKE_STATE.generator_other_text = el.value; renderResults(); }
+  else if (el.dataset && el.dataset.li !== undefined) {
+    const l = DESCRIBE.loads[+el.dataset.li]; if (!l) return;
+    if (el.dataset.lf === "name") { l.name = el.value; return; }
+    const v = parseFloat(el.value); if (!isFinite(v) || v < 0) return;
+    l[el.dataset.lf] = el.dataset.lf === "qty" ? Math.max(1, v) : v;
+    if (el.dataset.lf === "watts") l.watts_source = "edited";
+    refreshLoadTotals();
+  }
+  else if (el.dataset && el.dataset.genradio) { INTAKE_STATE.generator = el.value; renderQuestions(); renderDescribe(); renderResults(); }
+  else if (el.type === "radio" && el.name in INTAKE_STATE) { INTAKE_STATE[el.name] = el.value; renderQuestions(); renderResults(); }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id === "stepMode") { stepMode = e.target.checked; stepIndex = 0; renderQuestions(); }
+  if (e.target.id === "daysSelD") { INTAKE_STATE.autonomy_days = parseInt(e.target.value, 10); renderQuestions(); renderResults(); }
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.inv !== undefined) { INTAKE_STATE.inverter_query = b.dataset.inv; const inp = $("invInput"); if (inp) inp.value = b.dataset.inv; renderResults(); updateChips(); }
+  if (b.id === "tabGuided" && MODE !== "guided") { MODE = "guided"; INTAKE_STATE.winter_kwh_per_day = GUIDED_KWH; rerender(); }
+  if (b.id === "tabDescribe" && MODE !== "describe") { MODE = "describe"; if (DESCRIBE.applied) INTAKE_STATE.winter_kwh_per_day = Math.max(0.1, loadsTotalKwh(DESCRIBE.loads)); rerender(); }
+  if (b.id === "parseBtn") applyParsed();
+  if (b.dataset.example !== undefined) { DESCRIBE.text = LOAD_EXAMPLES[+b.dataset.example]; const ta = $("loadText"); if (ta) ta.value = DESCRIBE.text; applyParsed(); }
+  if (b.id === "addLoadBtn") { DESCRIBE.loads.push({ uid:++loadUid, lib_id:"custom", name:"New load", watts:100, hours:1, qty:1, v240:false, surge:false, note:"", watts_source:"manual" }); DESCRIBE.applied = true; renderDescribe(); refreshLoadTotals(); }
+  if (b.dataset.rm !== undefined) { DESCRIBE.loads.splice(+b.dataset.rm, 1); renderDescribe(); refreshLoadTotals(); }
+  if (b.id === "resetBtn") { INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE); GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day; DESCRIBE.text = ""; DESCRIBE.loads = []; DESCRIBE.hints = null; DESCRIBE.applied = false; MODE = "guided"; stepIndex = 0; rerender(); }
+  if (b.id === "prevBtn") { stepIndex = Math.max(0, stepIndex - 1); renderQuestions(); }
+  if (b.id === "nextBtn") { stepIndex = Math.min(QUESTIONS.length - 1, stepIndex + 1); renderQuestions(); }
+  if (b.dataset.copy) {
+    const txt = $(b.dataset.copy).textContent;
+    const done = () => { $("copyMsg").textContent = "Copied."; setTimeout(() => $("copyMsg").textContent = "", 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback);
+    else fallback();
+    function fallback(){ const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch(_) { $("copyMsg").textContent = "Copy failed; select the text manually."; } ta.remove(); }
+  }
+});
+
+renderStatic();
+rerender();
+
+// Exposed for testing
+window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
+</script>
+</body>
+</html>
