@@ -1,8 +1,8 @@
-# Montana Off-Grid System Finder: prototype
+# Off-Grid System Finder: prototype
 
 Files in this folder:
 - offgrid-finder.html: a single self-contained page (HTML, CSS and vanilla JavaScript in one file, no CDN or external assets). Open it directly in any browser, online or offline.
-- screenshot-desktop.png: default Guided Intake view. screenshot-describe.png: Describe Your Load mode. screenshot-custom-inverter.png: an uncataloged inverter (Victron MultiPlus-II). screenshot-mobile.png: older mobile check from the first version.
+- screenshot-desktop.png: Guided Intake view (was the default tab before the Dec 19 update). screenshot-describe.png: Describe Your Load mode. screenshot-custom-inverter.png: an uncataloged inverter (Victron MultiPlus-II). screenshot-mobile.png: older mobile check from the first version.
 
 ## How it works
 1. The left panel asks 8 intake questions: daily winter kWh (number box plus slider) with days of autonomy, climate zone, inverter brand / model (open-ended text), battery setup, generator backup, budget range, panel type and installation type. You can answer them all on one screen, or tick "Step through one question at a time". Results update on every change. "Reset to sample defaults" returns to 12.5 kWh/day, 3 days, severe cold, blank inverter field (no preference), tier-default batteries, "Need a new off-grid generator" (Generac Guardian 14kW + 2-wire kit), no budget chosen, SolarSpace pallet and IronRidge mount.
@@ -100,6 +100,8 @@ aliases drives the text matching. Also add the name to INVERTER_SUGGESTIONS if y
 
 ## Update: "Describe Your Load" mode
 Tabs at the top of the left panel switch between Guided Intake (the 8 questions) and Describe Your Load.
+
+**Default tab:** Describe Your Load is the landing tab that opens on page load. Guided Intake (the 8 questions) is still available by clicking its tab.
 - The user types a plain-English description, or clicks Example 1 or Example 2, then clicks "Parse loads".
 - parseLoadDescription(text) matches the text against APPLIANCE_LIBRARY. It checks longer phrases first, so "water heater" does not become "space heater" and "chest freezer" is not double counted. It handles plurals ("two freezers", quantity 2) and reads an explicit wattage in the same clause, such as "1500W" or "1.5 kW". "Occasional" halves the default hours.
 - It also detects:

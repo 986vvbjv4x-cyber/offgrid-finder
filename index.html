@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Montana Off-Grid System Finder (Prototype)</title>
+<title>Off-Grid System Finder (Prototype)</title>
 <style>
   :root{
     --bg:#0f172a; --panel:#1e293b; --panel2:#172033; --line:#334155; --text:#e5e7eb; --muted:#a3b1c6;
@@ -111,7 +111,7 @@
 </head>
 <body>
 <header>
-  <h1>Montana Off-Grid System Finder <span class="badge-proto">Prototype</span></h1>
+  <h1>Off-Grid System Finder <span class="badge-proto">Prototype</span></h1>
   <p>Answer 8 questions, or describe your loads in plain English, and compare three cold-climate system tiers side by side: Budget, Mid-Range and Premium. All prices and stock statuses come from research checked on <strong>Dec 19, 2026</strong>. Totals are equipment only, before freight, tax, wire, breakers and labor.</p>
 </header>
 
@@ -120,8 +120,8 @@
   <!-- ============ INTAKE ============ -->
   <section class="card intake" aria-label="Intake questions">
     <div class="tabs" role="tablist">
-      <button type="button" class="tab sel" id="tabGuided" role="tab" aria-selected="true">Guided Intake</button>
-      <button type="button" class="tab" id="tabDescribe" role="tab" aria-selected="false">Describe Your Load</button>
+      <button type="button" class="tab" id="tabGuided" role="tab" aria-selected="false">Guided Intake</button>
+      <button type="button" class="tab sel" id="tabDescribe" role="tab" aria-selected="true">Describe Your Load</button>
     </div>
     <div id="describePanel" hidden></div>
     <div id="guidedWrap">
@@ -710,7 +710,7 @@ const $ = (id) => document.getElementById(id);
 const money = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits:2, maximumFractionDigits:2 });
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 let stepMode = false, stepIndex = 0;
-let MODE = "guided";                 // guided | describe
+let MODE = "describe";                 // default landing tab: describe | guided
 let GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day;
 const DESCRIBE = { text:"", loads:[], hints:null, applied:false };
 let loadUid = 0;
