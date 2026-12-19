@@ -121,6 +121,8 @@
   .workedex h2{margin:0 0 6px;font-size:17px;color:var(--blue)}
   .workedex p{margin:4px 0}
   .workedex .toolbar{margin-top:8px}
+  .buylink{margin-top:3px;font-size:12px;font-weight:600;white-space:nowrap}
+  .buylink a{display:inline-block;padding:4px 0}
   .autonomyLbl{display:inline-flex;flex-direction:column;min-width:0;max-width:100%}
   .autonomyLbl label{cursor:pointer}
   .autonomySub{margin-top:1px}
@@ -144,8 +146,8 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Type <em>“cabin: fridge, chest freezer, LED lights, Starlink”</em> into Describe Your Load. The tool recognizes 4 loads totaling <strong>4.10 kWh/day</strong> and 430 W of running load, a light load.</p>
-  <p>With 3 days of autonomy it sizes heated batteries for each tier and picks a light-load generator: a Predator 2500W plug-in inverter plus EG4 Chargeverter-GC for Budget, and a Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium.</p>
-  <p>Equipment totals: <strong>Budget $18,436.35</strong> · <strong>Mid-Range $20,905.35</strong> · <strong>Premium $23,928.37</strong>. Heavier loads step up to the Champion 8.5kW standby or the Generac 14kW.</p>
+  <p>With 3 days of autonomy it sizes heated batteries for each tier and picks a light-load generator: a Generac GP2500i plug-in inverter plus EG4 Chargeverter-GC for Budget, and a Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium.</p>
+  <p>Equipment totals: <strong>Budget $18,485.36</strong> · <strong>Mid-Range $20,905.35</strong> · <strong>Premium $23,928.37</strong>. Heavier loads step up to the Champion 8.5kW standby or the Generac 14kW.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -279,11 +281,11 @@ const CATALOG = [
     url:"https://www.gensysparts.com/generac-2-wire-start-kit-7109/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19" },
 
-  { id:"predator_2500_72010", cat:"generator", brand:"Predator", model:"Predator 2500W Super Quiet inverter generator (120V, gasoline, recoil start; 2,500 starting / 2,000 running W)", sku:"72010",
-    kw:2.0, seller:"Harbor Freight", price:599.99,
-    url:"https://www.harborfreight.com/2500-watt-super-quiet-inverter-generator-with-co-secure-technology-49-state-compliant-72010.html", affiliate_url:null,
-    stock:"in_store", stock_label:"In-store only (checked Dec 19, 2026)", checked_at:"2026-12-19",
-    alt_note:"Current small Predator inverter. The Predator 2000 (items 71343 / 59135) is no longer listed by Harbor Freight (last price $349.97)." },
+  { id:"generac_gp2500i_8251", cat:"generator", brand:"Generac", model:"Generac GP2500i portable inverter generator (120V, gasoline, recoil start; 2,500 starting / 2,200 running W)", sku:"8251",
+    kw:2.2, seller:"Tool Nut", price:649.00,
+    url:"https://www.toolnut.com/products/generac-power-systems-gp2500i-2500-watt-portable-inverter-generator-w-cosense-technology", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock, ships online from manufacturer (checked Dec 19, 2026)", checked_at:"2026-12-19",
+    alt_note:"Order online with free shipping on most orders. Replaces the Predator 2500W (72010), which Harbor Freight sells in-store only." },
 
   { id:"honda_eu2200i", cat:"generator", brand:"Honda", model:"Honda EU2200i inverter generator (120V, gasoline, recoil start; 2,200 starting / 1,800 running W)", sku:"EU2200iTAN4",
     kw:1.8, seller:"Martin's Outdoor", price:1199.00,
@@ -435,7 +437,7 @@ function generatorBand(intake){
 }
 function generatorBandSummary(intake){
   const b = generatorBand(intake);
-  const pick = b.band === "light" ? "Budget: Predator 2500W inverter (72010) $599.99; Mid-Range and Premium: Honda EU2200i $1,199.00; each plus EG4 Chargeverter-GC $1,088.98 because these are 120V-only"
+  const pick = b.band === "light" ? "Budget: Generac GP2500i inverter (8251) $649.00; Mid-Range and Premium: Honda EU2200i $1,199.00; each plus EG4 Chargeverter-GC $1,088.98 because these are 120V-only"
     : b.band === "moderate" ? "Champion 8.5kW home standby (100199) $2,469.00, 120/240V split-phase"
     : "Generac Guardian 14kW (7223) $4,807.73 plus 2-wire start kit G0071090 $25.99";
   return GEN_BAND_LABEL[b.band] + " (" + b.basis + "): " + pick + ".";
@@ -461,7 +463,7 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   const genBand = generatorBand(intake);
   if (intake.generator === "new_generator") {
     if (genBand.band === "light") {
-      gen = byId(catalog, tier === "budget" ? "predator_2500_72010" : "honda_eu2200i");
+      gen = byId(catalog, tier === "budget" ? "generac_gp2500i_8251" : "honda_eu2200i");
       lines.push(line(gen, 1));
       lines.push(line(byId(catalog, "eg4_chargeverter_gc"), 1));
     } else if (genBand.band === "moderate") {
@@ -493,7 +495,7 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   if (inv.id === "solark_15k" && batt.brand === "EG4") flags.push("Sol-Ark + EG4 battery: support risk (see warnings).");
   if (batt.id === "pytes_v10") flags.push("Pytes V10 capacity is inconsistent on the listing; confirm usable kWh before sizing.");
   if (gen && gen.id === "generac_guardian_14kw_7223") flags.push("Guardian warranty: Generac's standard Guardian warranty excludes off-grid prime-power and battery-charging use. Ask a Generac dealer about coverage before buying. Cold-weather kit (G0071010 / G0071020 / G0071032) recommended for sub-zero winters; not priced here.");
-  if (gen && (gen.id === "predator_2500_72010" || gen.id === "honda_eu2200i")) flags.push("Light-load generator: " + gen.model + ", " + money(gen.price) + ". 120V-only plug-in output cannot feed the 240V split-phase GEN input of the tier inverters directly, so the EG4 Chargeverter-GC is included to charge the 48V battery bank from 120V. Manual recoil start (no automatic 2-wire start). Gasoline only: use fresh fuel or propane-compatible alternatives in deep cold, and store it outdoors away from the house.");
+  if (gen && (gen.id === "generac_gp2500i_8251" || gen.id === "honda_eu2200i")) flags.push("Light-load generator: " + gen.model + ", " + money(gen.price) + ". 120V-only plug-in output cannot feed the 240V split-phase GEN input of the tier inverters directly, so the EG4 Chargeverter-GC is included to charge the 48V battery bank from 120V. Manual recoil start (no automatic 2-wire start). Gasoline only: use fresh fuel or propane-compatible alternatives in deep cold, and store it outdoors away from the house.");
   if (gen && gen.id === "champion_85kw_100199") flags.push("Moderate-load generator: Champion 8.5kW home standby (100199), $2,469.00, 120/240V split-phase, starts on LP/NG, 24V starting system rated -22°F to 104°F with no warming kit per Champion. Two-wire start from an inverter is not a documented factory feature; owners report Champion-supplied wiring instructions, so confirm with Champion. Starting batteries not included. Champion's warranty excludes prime-power use where no utility exists.");
   if (intake.install_type === "brightmount" && intake.climate_zone !== "mild") flags.push("BrightMount tilts only 20–40°, a poor snow-shedder in snowy winters; surplus without EG4 warranty.");
   if (usable + 1e-9 < derived.nominal_battery_kwh_target * USABLE_FRACTION) {
@@ -648,7 +650,7 @@ function evaluateSystem(intake, catalog){
     const gb = generatorBand(intake);
     warnings.push({ code:"GENERATOR_SIZED", text:"New generator sized to your load. " + generatorBandSummary(intake) + " Bands: light = listed loads up to 2,000 W running or up to 8 kWh/day; moderate = up to 7,000 W or up to 30 kWh/day; heavy = above that. Also check motor starting surge (well pumps) and battery charging when choosing a generator." });
     if (gb.band === "light") {
-      warnings.push({ code:"LIGHT_GEN_120V", text:"Light-load generator: a 120V-only plug-in inverter generator (Predator 2500W in Budget, Honda EU2200i in Mid-Range and Premium). Sol-Ark 12K/15K GEN terminals support only 120/240V split-phase generators, and the EG4 18kPV and 12000XP generator inputs specify 120/240V (L1/L2/N), so a 120V generator cannot feed those GEN ports directly. The included EG4 Chargeverter-GC (EG4CV48V100AV3) accepts 120V, 208V or 240V and charges the 48V battery bank directly, keeping rough generator power away from the inverter. These generators are manual recoil start, so there is no automatic generator start. The EG4 6000XP manual allows 120V AC input on L1 and N at reduced charging and output." });
+      warnings.push({ code:"LIGHT_GEN_120V", text:"Light-load generator: a 120V-only plug-in inverter generator (Generac GP2500i in Budget, Honda EU2200i in Mid-Range and Premium). Sol-Ark 12K/15K GEN terminals support only 120/240V split-phase generators, and the EG4 18kPV and 12000XP generator inputs specify 120/240V (L1/L2/N), so a 120V generator cannot feed those GEN ports directly. The included EG4 Chargeverter-GC (EG4CV48V100AV3) accepts 120V, 208V or 240V and charges the 48V battery bank directly, keeping rough generator power away from the inverter. These generators are manual recoil start, so there is no automatic generator start. The EG4 6000XP manual allows 120V AC input on L1 and N at reduced charging and output." });
       warnings.push({ code:"LIGHT_GEN_COLD", text:"Cold weather: small gasoline inverter generators can be hard to recoil-start in deep cold. Run the generator outdoors, well away from the house, use fresh stabilized fuel, and follow the manual's cold-weather oil guidance." });
     } else if (gb.band === "moderate") {
       warnings.push({ code:"MODERATE_GEN", text:"Moderate-load generator: Champion 8.5kW home standby (100199), $2,469.00 at NoOutage.com (seller price updated Dec 4, 2026), 8.5 kW on LP / 7.5 kW on NG, 120/240V split-phase, under 5% THD. Champion rates its 24V starting system for -22°F to 104°F with no warming kit. Two 12V starting batteries are required and not included. Two-wire start from an inverter is not documented as a factory feature; confirm with Champion. Champion's warranty excludes prime-power use where utility power does not normally exist." });
@@ -942,8 +944,8 @@ function tierCard(T, best, r){
       ? '<tr><td><div class="pname">' + esc(l.name) + '</div><div class="sku">User-specified · not in catalog</div><span class="pill warn">' + esc(l.stock_label) + '</span></td>' +
         '<td class="num">' + l.qty + '</td><td class="num">' + esc(l.price_label) + '</td><td class="num">—</td></tr>'
       : '<tr><td><div class="pname">' + esc(l.name) + '</div><div class="sku">SKU ' + esc(l.sku) + ' · ' + esc(l.seller) + '</div>' +
-        '<span class="pill ' + stockClass(l.stock) + '">' + esc(l.stock_label) + '</span> <a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy ↗</a></td>' +
-        '<td class="num">' + l.qty + '</td><td class="num">' + money(l.unit_price) + '</td><td class="num">' + money(l.line_total) + '</td></tr>').join("");
+        '<span class="pill ' + stockClass(l.stock) + '">' + esc(l.stock_label) + '</span>' + (l.category === "generator" ? '' : ' <a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy ↗</a>') + '</td>' +
+        '<td class="num">' + l.qty + '</td><td class="num">' + money(l.unit_price) + (l.category === "generator" ? '<div class="buylink"><a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(l.seller) + ' ↗</a></div>' : '') + '</td><td class="num">' + money(l.line_total) + '</td></tr>').join("");
     const budgetNote = INTAKE_STATE.budget_range !== "any" ? (T.within_budget ? '<span class="pill ok">Within budget</span>' : '<span class="pill bad">Over budget</span>') : "";
     return '<article class="tier' + (best ? " best" : "") + (t === "named" ? " namedtier" : "") + '" data-tier="' + t + '"><div class="head"><h3>' + esc(T.label) + '</h3>' + (best ? '<span class="bestpill">Best match</span>' : "") + '</div>' +
       '<div class="total">' + money(T.equipment_total_usd) + (T.custom_inverter ? ' <span class="pill warn">+ inverter quote</span>' : "") + '</div><div class="small">equipment only' + (T.total_note ? " · " + esc(T.total_note) : "") + (T.based_on ? " · built on " + esc(TIER_LABEL[T.based_on]) + " benchmark" : "") + ' · ' + budgetNote + '</div>' +
