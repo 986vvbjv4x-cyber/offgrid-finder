@@ -146,8 +146,8 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Type <em>“cabin: fridge, chest freezer, LED lights, Starlink”</em> into Describe Your Load. The tool recognizes 4 loads totaling <strong>4.10 kWh/day</strong> and 430 W of running load, a light load.</p>
-  <p>With 3 days of autonomy it sizes heated batteries for each tier and picks a light-load generator: a Generac GP2500i plug-in inverter plus EG4 Chargeverter-GC for Budget, and a Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium.</p>
-  <p>Equipment totals: <strong>Budget $18,485.36</strong> · <strong>Mid-Range $20,905.35</strong> · <strong>Premium $23,928.37</strong>. Heavier loads step up to the Champion 8.5kW standby or the Generac 14kW.</p>
+  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range and Premium), 4 × SOK SK48V100N 5.12 kWh heated batteries (20.48 kWh nominal, covering 4.10 × 3 ÷ 0.8 = 15.4 kWh), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), and 10 × Aptos 415W monofacial PERC panels bought in small quantity (10-panel minimum).</p>
+  <p>Equipment totals: <strong>Budget $13,062.58</strong> · <strong>Mid-Range $15,501.56</strong> · <strong>Premium $15,501.56</strong>. Heavier loads step up the inverter, battery bank, generator and solar panels.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -239,6 +239,13 @@ const CATALOG = [
     stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
     gen_autostart:null, aliases:["eg4 6000xp","6000xp","eg4 6k"] },
 
+  { id:"eg4_3000ehv_48", cat:"inverter", brand:"EG4", model:"EG4 3000EHV-48 all-in-one off-grid inverter (3 kW, 48V, 120V AC output, MPPT)", sku:"1511025",
+    kw:3, battery_voltage:48, output_120v_only:true, seller:"Best Eco Solar", price:699.99,
+    url:"https://bestecosolar.com/product/eg4-3kw-off-grid-inverter-3000ehv-48/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (checked Dec 19, 2026)", checked_at:"2026-12-19", warranty:"3-year",
+    alt_note:"Current Connected lists the 3000EHV (SKU EG4OGI3KW00V2) as not currently sold online. 120V AC output; a 120V generator can feed its AC input directly.",
+    aliases:["eg4 3000ehv","3000ehv","eg4 3kw","3000ehv-48"] },
+
   { id:"sok_sk48v100n", cat:"battery", brand:"SOK", model:"SOK SK48V100N heated server-rack battery 5.12 kWh", sku:"SK48V100N",
     kwh:5.12, heated:true, ip_rating:"IP20", form:"rack", listings:["UL listed (per Watts247 title)"],
     closed_loop:["Victron","Sol-Ark","Growatt","Schneider","others"],
@@ -308,13 +315,39 @@ const CATALOG = [
   { id:"solarspace_580_pallet", cat:"panel", brand:"SolarSpace", model:"SolarSpace 580W bifacial pallet (36 panels, 20.88 kW)", sku:"SS8-72HD-580-N",
     watts:580, panels:36, seller:"A1 SolarStore", price:5612.40,
     url:"https://a1solarstore.com/solarspace-580w-solar-panel-144-cell-bifacial-ss8-72hd-580n-wholesale-36-panels-per-pallet.html", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (36-panel minimum)", checked_at:"2026-12-19" },
+    stock:"in_stock", stock_label:"In stock (36-panel minimum)", checked_at:"2026-12-19",
+    purchase:"Pallet-only (36 panels per pallet)" },
 
   { id:"seraphim_450_pallet", cat:"panel", brand:"Seraphim", model:"Seraphim 450W bifacial pallet (36 panels, 16.2 kW)", sku:"SRP-450-BTE-BG",
     watts:450, panels:36, seller:"Signature Solar", price:5670.00,
     url:"https://signaturesolar.com/pallet-of-seraphim-450w-bifacial-solar-panels", affiliate_url:null,
     stock:"purchasable", stock_label:"Purchasable", checked_at:"2026-12-19",
-    alt_note:"Other Signature mid-size pallets: Aptos 550W ×31 $6,291.45; ZNShine 550W ×36 $6,732." },
+    alt_note:"Other Signature mid-size pallets: Aptos 550W ×31 $6,291.45; ZNShine 550W ×36 $6,732.",
+    purchase:"Pallet-only (36 panels per pallet)" },
+
+  { id:"regitec_415_pallet", cat:"panel", brand:"Regitec", model:"Regitec 415W monofacial PERC pallet (36 panels, 14.94 kW)", sku:"RMH54/415B1",
+    watts:415, panels:36, seller:"A1 SolarStore", price:4342.32,
+    url:"https://a1solarstore.com/regitec-415w-solar-panel-108-cell-rmh54-415b1-wholesale-36-panels-per-pallet.html", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (36-panel minimum)", checked_at:"2026-12-19",
+    purchase:"Pallet-only (36 panels per pallet)", alt_note:"$120.62 per panel, $0.29/W on the pallet listing." },
+
+  { id:"aptos_415_small", cat:"panel", brand:"Aptos", model:"Aptos 415W monofacial PERC panel (clearance)", sku:"DNA-108-MF10-415W",
+    watts:415, panels:1, seller:"A1 SolarStore", price:189.36,
+    url:"https://a1solarstore.com/aptos-solar-415w-solar-panel-108-cells-bob-dna-108-mf10-415w-clearance.html", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (10-panel minimum)", checked_at:"2026-12-19",
+    purchase:"Small quantity (10-panel minimum)", alt_note:"$0.46/W. 30-year warranty listed by A1 SolarStore." },
+
+  { id:"solarspace_580_small", cat:"panel", brand:"SolarSpace", model:"SolarSpace 580W bifacial TOPCon panel (clearance)", sku:"SS8-72HD-580-N",
+    watts:580, panels:1, seller:"A1 SolarStore", price:255.37,
+    url:"https://a1solarstore.com/solarspace-580w-solar-panel-144-cell-bifacial-ss8-72hd-580n.html", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (10-panel minimum)", checked_at:"2026-12-19",
+    purchase:"Small quantity (10-panel minimum)", alt_note:"$0.44/W." },
+
+  { id:"seraphim_450_small", cat:"panel", brand:"Seraphim", model:"Seraphim 450W N-type bifacial panel", sku:"1400035 (SRP-450-BTE-BG)",
+    watts:450, panels:1, seller:"Signature Solar", price:162.00,
+    url:"https://signaturesolar.com/seraphim-450w-bifacial-solar-panel/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (15-panel minimum)", checked_at:"2026-12-19",
+    purchase:"Small quantity (15-panel minimum)", alt_note:"$0.36/W." },
 
   { id:"ironridge_gm_36", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 36 panels (pipe not included)", sku:"IR-GM-36P (36-panel size)",
     panels:36, snow_psf:60, seller:"RockSolar", price:5879.99,
@@ -350,7 +383,7 @@ const DEFAULT_INTAKE = {
   generator: "new_generator",           // new_generator | existing_generac_2wire | other_existing | none
   generator_other_text: "",             // free text for "Have another generator"
   budget_range: "any",                  // under_28k | 28_31k | 31_35k | 35k_plus | any
-  panel_type: "solarspace_580",         // solarspace_580 | signature_mid
+  panel_type: "auto",                   // auto (recommended for your load) | solarspace_580 | signature_mid | mono_415
   install_type: "ironridge_ground"      // ironridge_ground | brightmount | roof_existing
 };
 let INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE);
@@ -377,8 +410,9 @@ const QUESTIONS = [
       ["under_28k","Under $28k",""],["28_31k","$28k – $31k",""],["31_35k","$31k – $35k",""],
       ["35k_plus","$35k+ / No cap",""],["any","Show all, no budget chosen (sample default)",""] ] },
   { key:"panel_type", title:"Panel type", options:[
-      ["solarspace_580","High-wattage 580W bifacial pallet — SolarSpace / A1 SolarStore","36 panels, 20.88 kW."],
-      ["signature_mid","Mid-size 450–550W bifacial pallet — Signature Solar","Seraphim 450W × 36 priced here."] ] },
+      ["solarspace_580","High-wattage 580W bifacial — SolarSpace / A1 SolarStore","Pallet-only: $5,612.40 per 36-panel pallet (20.88 kW). Small quantity: $255.37 per panel, 10-panel minimum."],
+      ["signature_mid","Mid-size 450–550W bifacial — Signature Solar","Pallet-only: Seraphim 450W $5,670.00 per 36-panel pallet (16.2 kW). Small quantity: $162.00 per panel, 15-panel minimum."],
+      ["mono_415","Standard 415W monofacial PERC — A1 SolarStore","Pallet-only: Regitec 415W $4,342.32 per 36-panel pallet (14.94 kW). Small quantity: Aptos 415W $189.36 per panel, 10-panel minimum."] ] },
   { key:"install_type", title:"Installation type", options:[
       ["ironridge_ground","High-snow-load ground mount — IronRidge (60 psf)","Rated 60 psf snow, 160 mph wind."],
       ["brightmount","Small budget ground mount — EG4 BrightMount","20–40° tilt, up to 4 panels per kit, surplus."],
@@ -403,14 +437,18 @@ function round1(n){ return Math.round(n * 10) / 10; }
 /* Battery choice per tier, following the pseudocode:
    EG4 inverter -> EG4 battery (outdoor/unheated -> AllWeather; conditioned indoor -> indoor)
    Sol-Ark -> Sol-Ark partner battery (Pytes V10); warn if EG4 chosen */
-function chooseBattery(tier, intake, catalog, warnings){
+function chooseBattery(tier, intake, catalog, warnings, derived){
   const cold = intake.climate_zone !== "mild";
   let setup = intake.battery_setup;
   if (setup === "unheated_indoor") {
     if (cold) { warnings.push({ code:"UNHEATED_UPGRADED", tier, text: TIER_LABEL[tier] + ": unheated LiFePO4 must not be charged below freezing, so heated batteries were substituted for this climate." }); setup = "heated_rack"; }
     else { warnings.push({ code:"UNHEATED_NOT_IN_CATALOG", tier, text: TIER_LABEL[tier] + ": no verified unheated drop-in battery is priced in the catalog, so heated batteries are shown. They also protect against unexpected cold snaps." }); setup = "heated_rack"; }
   }
-  if (setup === "tier_default") return BENCHMARK_BATTERY[tier];
+  if (setup === "tier_default") {
+    // Light loads use smaller 5.12 kWh SOK heated rack modules in every tier; larger loads keep the tier benchmark battery.
+    if (generatorBand(intake).band === "light") return "sok_sk48v100n";
+    return BENCHMARK_BATTERY[tier];
+  }
   if (setup === "heated_rack") return "sok_sk48v100n";
   // heated_outdoor
   if (tier === "premium") return "pytes_v10";
@@ -443,19 +481,91 @@ function generatorBandSummary(intake){
   return GEN_BAND_LABEL[b.band] + " (" + b.basis + "): " + pick + ".";
 }
 
+// ---- Panel type & purchase quantity -------------------------------------------
+// Rough array sizing: daily kWh / 3 winter peak-sun hours / 0.80 system efficiency.
+const PANEL_SUN_HOURS = 3, PANEL_EFF = 0.80;
+const PANEL_TYPES = {
+  solarspace_580: { pallet:"solarspace_580_pallet", small:"solarspace_580_small", min_small:10, watts:580 },
+  signature_mid:  { pallet:"seraphim_450_pallet",   small:"seraphim_450_small",   min_small:15, watts:450 },
+  mono_415:       { pallet:"regitec_415_pallet",    small:"aptos_415_small",     min_small:10, watts:415 }
+};
+function panelLoadKwh(){
+  return Number(INTAKE_STATE.winter_kwh_per_day) + (INTAKE_STATE.include_idle_draw ? IDLE_DRAW_KWH_PER_DAY : 0);
+}
+// <=15 kWh/day: cheaper 415W monofacial PERC; above 15 kWh/day: high-wattage 580W bifacial.
+function recommendedPanelType(kwh){ return kwh <= 15 ? "mono_415" : "solarspace_580"; }
+function effectivePanelType(intake, kwh){
+  const t = intake.panel_type;
+  return (t && PANEL_TYPES[t]) ? t : recommendedPanelType(kwh);
+}
+// Cheapest way to buy at least need panels: small-quantity listing (respecting its minimum order) vs whole pallets.
+function choosePanelPurchase(type, need, catalog, force){
+  const T = PANEL_TYPES[type];
+  const small = byId(catalog, T.small), pallet = byId(catalog, T.pallet);
+  const smallQty = Math.max(need, T.min_small);
+  const smallCost = Math.round(small.price * smallQty * 100) / 100;
+  const palQty = Math.max(1, Math.ceil(need / 36));
+  const palCost = Math.round(pallet.price * palQty * 100) / 100;
+  let useSmall = smallCost < palCost;
+  if (force === "small") useSmall = true;
+  if (force === "pallet") useSmall = false;
+  return useSmall ? { item:small, qty:smallQty, panels:smallQty, pallets:0 }
+                  : { item:pallet, qty:palQty, panels:palQty * 36, pallets:palQty };
+}
+function panelPlan(intake, catalog, kwh){
+  const type = effectivePanelType(intake, kwh);
+  const watts = PANEL_TYPES[type].watts;
+  const need = Math.max(1, Math.ceil(kwh * 1000 / (PANEL_SUN_HOURS * PANEL_EFF * watts) - 1e-9));
+  const buy = choosePanelPurchase(type, need, catalog, intake.panel_purchase || "auto");
+  return Object.assign({ type, need, watts, recommended: recommendedPanelType(kwh), auto: !(intake.panel_type && PANEL_TYPES[intake.panel_type]) }, buy);
+}
+const PANEL_TYPE_LABELS = { solarspace_580:"580W bifacial", signature_mid:"450W bifacial", mono_415:"415W monofacial PERC" };
+let PP_SEQ = 0;
+function panelExtrasHtml(){
+  const kwh = panelLoadKwh();
+  const rec = recommendedPanelType(kwh);
+  const plan = panelPlan(INTAKE_STATE, CATALOG, kwh);
+  const on = INTAKE_STATE.panel_purchase || "auto";
+  const grp = "pp" + (++PP_SEQ);
+  const opts = [["auto","Cheapest for your panel count"],["small","Small quantity (10- or 15-panel minimum)"],["pallet","Full pallet (36 panels)"]];
+  return '<div class="note panelinfo" style="margin-top:6px"><strong>Recommended for your load:</strong> ' + esc(PANEL_TYPE_LABELS[rec]) + ' (' + kwh.toFixed(1) +
+    ' kWh/day; 415W monofacial at or below 15 kWh/day, 580W bifacial above). All three panel types stay selectable.' +
+    '<br><strong>Your array:</strong> about ' + plan.need + ' × ' + plan.watts + ' W panels (' + kwh.toFixed(1) + ' kWh/day ÷ 3 peak-sun hours ÷ 80% efficiency). Buying ' + plan.panels +
+    ' panel' + (plan.panels === 1 ? '' : 's') + ': ' + esc(plan.item.purchase.toLowerCase()) + ' from ' + esc(plan.item.seller) + '.</div>' +
+    '<div class="note" style="margin-top:6px"><strong>How to buy the panels</strong></div>' +
+    opts.map(([v,l]) => '<label class="opt' + (on === v ? " sel" : "") + '"><input type="radio" name="' + grp + '" data-ppurchase="1" value="' + v + '"' + (on === v ? " checked" : "") + '>' + esc(l) + '</label>').join("") +
+    '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.29/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W) and $0.36–$0.46/W in small quantities (Seraphim 450W $0.36/W, SolarSpace 580W $0.44/W, Aptos 415W $0.46/W). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>';
+}
+function panelOptionBadgeHtml(v){
+  const rec = recommendedPanelType(panelLoadKwh());
+  return (v === rec ? ' <span class="pill ok recbadge">Recommended for your load</span>' : '') +
+    ' <span class="pill warn purchasepill">Pallet-only, or small quantity below a pallet</span>';
+}
+
+// Inverter ladder by load band (used only when the user has not named an inverter).
+const INVERTER_LADDER = {
+  light:    { budget:"eg4_3000ehv_48", mid:"eg4_6000xp",      premium:"eg4_6000xp" },
+  moderate: { budget:"eg4_6000xp",     mid:"eg4_12000xp_v2",  premium:"solark_12k" },
+  heavy:    { budget:"eg4_12000xp_v2", mid:"eg4_18kpv",       premium:"solark_15k" }
+};
+function tierInverterId(tier, intake){
+  if (String(intake.inverter_query || "").trim()) return TIER_INVERTER[tier];
+  return INVERTER_LADDER[generatorBand(intake).band][tier];
+}
+
 function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   const lines = [];
   const flags = [];
-  const inv = overrideInv || byId(catalog, TIER_INVERTER[tier]);
+  const inv = overrideInv || byId(catalog, tierInverterId(tier, intake));
   lines.push(inv.custom ? customInverterLine(inv.name) : line(inv, 1));
 
-  const battId = chooseBattery(tier, intake, catalog, globalWarnings);
+  const battId = chooseBattery(tier, intake, catalog, globalWarnings, derived);
   const batt = byId(catalog, battId);
   // Benchmark rule (reproduces the Dec 19 sample BOMs: SOK x8, EG4 AW x3, Pytes x4):
   // units = ceil(daily kWh x days / battery kWh). The 80%-usable target is shown alongside.
+  // Dynamic bank: nominal kWh = daily kWh x Days of Autonomy / 80% usable depth of discharge.
   const strictUnits = ceilUnits(derived.nominal_battery_kwh_target / batt.kwh);
-  const benchUnits = ceilUnits(derived.benchmark_sizing_kwh / batt.kwh);
-  const units = intake.size_to_80pct_target ? Math.max(strictUnits, benchUnits) : benchUnits;
+  const units = strictUnits;
   lines.push(line(batt, units));
 
   // Generator (new generator is sized to the load band: light / moderate / heavy)
@@ -465,7 +575,7 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
     if (genBand.band === "light") {
       gen = byId(catalog, tier === "budget" ? "generac_gp2500i_8251" : "honda_eu2200i");
       lines.push(line(gen, 1));
-      lines.push(line(byId(catalog, "eg4_chargeverter_gc"), 1));
+      if (!inv.output_120v_only) lines.push(line(byId(catalog, "eg4_chargeverter_gc"), 1));
     } else if (genBand.band === "moderate") {
       gen = byId(catalog, "champion_85kw_100199"); lines.push(line(gen, 1));
     } else {
@@ -475,12 +585,18 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   else if (intake.generator === "existing_generac_2wire") { gen = byId(catalog, "generac_2wire_g0071090"); lines.push(line(gen, 1)); }
 
   // Panels
-  const panel = byId(catalog, intake.panel_type === "signature_mid" ? "seraphim_450_pallet" : "solarspace_580_pallet");
-  lines.push(line(panel, 1));
+  const plan = panelPlan(intake, catalog, derived.sizing_kwh_per_day);
+  const panel = plan.item;
+  const pl = line(panel, plan.qty);
+  pl.purchase = panel.purchase;
+  pl.panel_count = plan.panels;
+  pl.panel_note = "Array estimate: " + plan.need + " × " + plan.watts + " W (" + derived.sizing_kwh_per_day + " kWh/day ÷ 3 peak-sun hours ÷ 80%). " +
+    (plan.panels > plan.need ? "Buys " + plan.panels + " panels because of the minimum order or pallet size." : "");
+  lines.push(pl);
 
   // Mount
   if (intake.install_type === "ironridge_ground") lines.push(line(byId(catalog, "ironridge_gm_36"), 1));
-  else if (intake.install_type === "brightmount") lines.push(line(byId(catalog, "eg4_brightmount"), Math.ceil(panel.panels / 4)));
+  else if (intake.install_type === "brightmount") lines.push(line(byId(catalog, "eg4_brightmount"), Math.ceil(plan.panels / 4)));
 
   const total = lines.reduce((s, l) => s + l.line_total, 0);
   const nominal = units * batt.kwh;
@@ -495,7 +611,8 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   if (inv.id === "solark_15k" && batt.brand === "EG4") flags.push("Sol-Ark + EG4 battery: support risk (see warnings).");
   if (batt.id === "pytes_v10") flags.push("Pytes V10 capacity is inconsistent on the listing; confirm usable kWh before sizing.");
   if (gen && gen.id === "generac_guardian_14kw_7223") flags.push("Guardian warranty: Generac's standard Guardian warranty excludes off-grid prime-power and battery-charging use. Ask a Generac dealer about coverage before buying. Cold-weather kit (G0071010 / G0071020 / G0071032) recommended for sub-zero winters; not priced here.");
-  if (gen && (gen.id === "generac_gp2500i_8251" || gen.id === "honda_eu2200i")) flags.push("Light-load generator: " + gen.model + ", " + money(gen.price) + ". 120V-only plug-in output cannot feed the 240V split-phase GEN input of the tier inverters directly, so the EG4 Chargeverter-GC is included to charge the 48V battery bank from 120V. Manual recoil start (no automatic 2-wire start). Gasoline only: use fresh fuel or propane-compatible alternatives in deep cold, and store it outdoors away from the house.");
+  if (gen && (gen.id === "generac_gp2500i_8251" || gen.id === "honda_eu2200i") && inv.output_120v_only) flags.push("Light-load generator: " + gen.model + ", " + money(gen.price) + ". The EG4 3000EHV-48 is a 120V inverter with a 120V AC input, so a 120V plug-in generator can feed it directly to run loads and charge the battery; no Chargeverter is needed. Manual recoil start (no automatic 2-wire start). Gasoline only: use fresh fuel and store it outdoors away from the house.");
+  else if (gen && (gen.id === "generac_gp2500i_8251" || gen.id === "honda_eu2200i")) flags.push("Light-load generator: " + gen.model + ", " + money(gen.price) + ". 120V-only plug-in output cannot feed the 240V split-phase GEN input of the tier inverters directly, so the EG4 Chargeverter-GC is included to charge the 48V battery bank from 120V. Manual recoil start (no automatic 2-wire start). Gasoline only: use fresh fuel or propane-compatible alternatives in deep cold, and store it outdoors away from the house.");
   if (gen && gen.id === "champion_85kw_100199") flags.push("Moderate-load generator: Champion 8.5kW home standby (100199), $2,469.00, 120/240V split-phase, starts on LP/NG, 24V starting system rated -22°F to 104°F with no warming kit per Champion. Two-wire start from an inverter is not a documented factory feature; owners report Champion-supplied wiring instructions, so confirm with Champion. Starting batteries not included. Champion's warranty excludes prime-power use where no utility exists.");
   if (intake.install_type === "brightmount" && intake.climate_zone !== "mild") flags.push("BrightMount tilts only 20–40°, a poor snow-shedder in snowy winters; surplus without EG4 warranty.");
   if (usable + 1e-9 < derived.nominal_battery_kwh_target * USABLE_FRACTION) {
@@ -520,7 +637,7 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
 function line(p, qty){
   return { id:p.id, name:p.model, sku:p.sku, category:p.cat, qty, unit_price:p.price,
     line_total: Math.round(p.price * qty * 100) / 100, seller:p.seller, stock:p.stock, stock_label:p.stock_label,
-    url:p.url, affiliate_url:p.affiliate_url || null, checked_at:p.checked_at };
+    url:p.url, affiliate_url:p.affiliate_url || null, checked_at:p.checked_at, purchase:p.purchase || null };
 }
 
 /* Open-ended inverter resolution.
@@ -893,10 +1010,10 @@ function renderQuestions(){
         '</select></label></div>';
     } else {
       body = q.options.map(([v, label, desc]) => {
-        const sel = INTAKE_STATE[q.key] === v;
+        const sel = q.key === "panel_type" ? effectivePanelType(INTAKE_STATE, panelLoadKwh()) === v : INTAKE_STATE[q.key] === v;
         return '<label class="opt' + (sel ? " sel" : "") + '"><input type="radio" name="' + q.key + '" value="' + v + '"' + (sel ? " checked" : "") + '>' +
-          esc(label) + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
-      }).join("");
+          esc(label) + (q.key === "panel_type" ? panelOptionBadgeHtml(v) : "") + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
+      }).join("") + (q.key === "panel_type" ? panelExtrasHtml() : "");
     }
     const hidden = stepMode && i !== stepIndex ? " hidden" : "";
     return '<div class="q" data-q="' + i + '"' + hidden + '><div class="qlabel"><span><span class="qnum">' + (i+1) + '.</span>' + esc(q.title) + '</span></div>' +
@@ -935,6 +1052,36 @@ function renderResults(){
   $("tiers").innerHTML = namedHtml + TIER_ORDER.map(t => tierCard(r.tiers[t], t === r.best_tier, r)).join("");
   renderRest(r);
   updateInvStatus();
+  refreshPanelUI();
+}
+
+// Keep panel recommendation badges, selection and array note in sync when the load changes
+// (the question panels are not rebuilt on every load edit, to keep input focus).
+function refreshPanelUI(){
+  const kwh = panelLoadKwh();
+  const rec = recommendedPanelType(kwh);
+  const cur = effectivePanelType(INTAKE_STATE, kwh);
+  document.querySelectorAll('input[type="radio"][name="panel_type"], input[type="radio"][data-dkey="panel_type"]').forEach(inp => {
+    const sel = inp.value === cur;
+    inp.checked = sel;
+    const lab = inp.closest("label"); if (lab) lab.classList.toggle("sel", sel);
+    if (!lab) return;
+    const badge = lab.querySelector(".recbadge");
+    if (inp.value === rec && !badge) {
+      const nb = document.createElement("span"); nb.className = "pill ok recbadge"; nb.textContent = "Recommended for your load";
+      const pb = lab.querySelector(".purchasepill");
+      lab.insertBefore(document.createTextNode(" "), pb || null);
+      lab.insertBefore(nb, pb || null);
+    } else if (inp.value !== rec && badge) { badge.remove(); }
+  });
+  const on = INTAKE_STATE.panel_purchase || "auto";
+  document.querySelectorAll('input[data-ppurchase]').forEach(inp => {
+    inp.checked = inp.value === on;
+    const lab = inp.closest("label"); if (lab) lab.classList.toggle("sel", inp.checked);
+  });
+  const tmp = document.createElement("div"); tmp.innerHTML = panelExtrasHtml();
+  const info = tmp.querySelector(".panelinfo");
+  document.querySelectorAll(".panelinfo").forEach(el => { el.innerHTML = info.innerHTML; });
 }
 
 function tierCard(T, best, r){
@@ -944,8 +1091,8 @@ function tierCard(T, best, r){
       ? '<tr><td><div class="pname">' + esc(l.name) + '</div><div class="sku">User-specified · not in catalog</div><span class="pill warn">' + esc(l.stock_label) + '</span></td>' +
         '<td class="num">' + l.qty + '</td><td class="num">' + esc(l.price_label) + '</td><td class="num">—</td></tr>'
       : '<tr><td><div class="pname">' + esc(l.name) + '</div><div class="sku">SKU ' + esc(l.sku) + ' · ' + esc(l.seller) + '</div>' +
-        '<span class="pill ' + stockClass(l.stock) + '">' + esc(l.stock_label) + '</span>' + (l.category === "generator" ? '' : ' <a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy ↗</a>') + '</td>' +
-        '<td class="num">' + l.qty + '</td><td class="num">' + money(l.unit_price) + (l.category === "generator" ? '<div class="buylink"><a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(l.seller) + ' ↗</a></div>' : '') + '</td><td class="num">' + money(l.line_total) + '</td></tr>').join("");
+        '<span class="pill ' + stockClass(l.stock) + '">' + esc(l.stock_label) + '</span>' + (l.purchase ? ' <span class="pill purchasepill">' + esc(l.purchase) + '</span>' : '') + ((l.category === "generator" || l.category === "panel" || l.category === "inverter" || l.category === "battery") ? '' : ' <a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy ↗</a>') + (l.panel_note ? '<div class="note">' + esc(l.panel_note) + '</div>' : '') + '</td>' +
+        '<td class="num">' + l.qty + '</td><td class="num">' + money(l.unit_price) + ((l.category === "generator" || l.category === "panel" || l.category === "inverter" || l.category === "battery") ? '<div class="buylink"><a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(l.seller) + ' ↗</a></div>' : '') + '</td><td class="num">' + money(l.line_total) + '</td></tr>').join("");
     const budgetNote = INTAKE_STATE.budget_range !== "any" ? (T.within_budget ? '<span class="pill ok">Within budget</span>' : '<span class="pill bad">Over budget</span>') : "";
     return '<article class="tier' + (best ? " best" : "") + (t === "named" ? " namedtier" : "") + '" data-tier="' + t + '"><div class="head"><h3>' + esc(T.label) + '</h3>' + (best ? '<span class="bestpill">Best match</span>' : "") + '</div>' +
       '<div class="total">' + money(T.equipment_total_usd) + (T.custom_inverter ? ' <span class="pill warn">+ inverter quote</span>' : "") + '</div><div class="small">equipment only' + (T.total_note ? " · " + esc(T.total_note) : "") + (T.based_on ? " · built on " + esc(TIER_LABEL[T.based_on]) + " benchmark" : "") + ' · ' + budgetNote + '</div>' +
@@ -959,7 +1106,7 @@ function tierCard(T, best, r){
 function renderRest(r){
   $("idleCaveat").innerHTML = '<strong>Inverter idle-draw caveat:</strong> the inverters draw about 70–90 W even with no load (Sol-Ark 15K 90 W; EG4 18kPV about 70 W; 12000XP under 70 W standby), which is about 1.7–2.2 kWh/day, roughly <strong>2 kWh/day before battery heater parasitic draw</strong>. Heater wattages were not verified. ' +
     '<div style="margin-top:6px"><label class="chk"><input type="checkbox" id="idleToggle"' + (INTAKE_STATE.include_idle_draw ? " checked" : "") + '> Include +2 kWh/day idle draw in the sizing math</label></div>' +
-    '<div style="margin-top:4px"><label class="chk"><input type="checkbox" id="strictToggle"' + (INTAKE_STATE.size_to_80pct_target ? " checked" : "") + '> Size batteries to the full 80%-usable target (nominal = daily × days ÷ 0.8) instead of the benchmark builds</label></div>' +
+    '<div style="margin-top:4px"><label class="chk"><input type="checkbox" id="strictToggle" checked disabled> Battery banks are always sized to the 80%-usable target: nominal kWh = daily kWh × Days of Autonomy ÷ 0.8</label></div>' +
     '<div class="note">Benchmark sizing: battery units = ceil(daily kWh × days ÷ battery kWh). This reproduces the Dec 19 sample builds (SOK ×8, EG4 AllWeather ×3, Pytes ×4). Those banks hold about 41–47 kWh nominal, and at 80% usable they cover roughly 2.6–3 days at 12.5 kWh/day, less than the ' + d_target_note() + ' kWh nominal target for full autonomy at 80% depth of discharge. Each tier flags the shortfall.</div>';
 
   $("warnings").innerHTML = r.warnings.map(w => '<li' + (w.amber ? ' class="amberli"' : '') + '>' + (w.amber ? '<strong>⚠ ' + esc(w.text) + '</strong>' : esc(w.text)) + '</li>').join("");
@@ -1029,10 +1176,10 @@ function describeSecondaryHtml(){
     DESCRIBE_SECONDARY_KEYS.map(key => {
       const q = QUESTIONS.find(x => x.key === key);
       const body = q.options.map(([v, label, desc]) => {
-        const sel = INTAKE_STATE[key] === v;
+        const sel = key === "panel_type" ? effectivePanelType(INTAKE_STATE, panelLoadKwh()) === v : INTAKE_STATE[key] === v;
         return '<label class="opt' + (sel ? " sel" : "") + '"><input type="radio" name="' + key + 'D" data-dkey="' + key + '" value="' + v + '"' + (sel ? " checked" : "") + '>' +
-          esc(label) + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
-      }).join("");
+          esc(label) + (key === "panel_type" ? panelOptionBadgeHtml(v) : "") + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
+      }).join("") + (key === "panel_type" ? panelExtrasHtml() : "");
       return '<div class="q" data-dq="' + key + '"><div class="qlabel"><span>' + esc(key === "install_type" ? "Mount / installation type" : q.title) + '</span></div>' +
         body + (q.note ? '<div class="note"><strong>Note:</strong> ' + esc(q.note) + '</div>' : "") + '</div>';
     }).join("") + '</div>';
@@ -1188,6 +1335,7 @@ document.addEventListener("input", (e) => {
     if (DESCRIBE.notice) { DESCRIBE.notice = ""; const w = $("loadWarn"); if (w) w.remove(); }
     refreshLoadTotals();
   }
+  else if (el.dataset && el.dataset.ppurchase) { INTAKE_STATE.panel_purchase = el.value; renderQuestions(); renderDescribe(); renderResults(); }
   else if (el.dataset && el.dataset.genradio) { INTAKE_STATE.generator = el.value; renderQuestions(); renderDescribe(); renderResults(); }
   else if (el.type === "radio" && el.dataset && el.dataset.dkey) { INTAKE_STATE[el.dataset.dkey] = el.value; renderQuestions(); renderDescribe(); renderResults(); }
   else if (el.type === "radio" && el.name in INTAKE_STATE) { INTAKE_STATE[el.name] = el.value; renderQuestions(); renderResults(); }
