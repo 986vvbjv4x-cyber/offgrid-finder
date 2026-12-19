@@ -109,6 +109,12 @@
   .geninfo{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin:6px 0;font-size:13px}
   .geninfo ul{margin:4px 0 0;padding-left:18px}
   input[type=text].genother{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:14px;margin-top:6px}
+  .table-scroll{overflow-x:auto;max-width:100%;min-width:0;-webkit-overflow-scrolling:touch}
+  .layout > *, .tiers > *{min-width:0;max-width:100%}
+  .tier h3{overflow-wrap:anywhere}
+  .metric .v, .sizing .small{overflow-wrap:anywhere}
+  .flags li, .warnlist li, .pname, .tier .why, .tier .small{overflow-wrap:anywhere}
+  .loadwarn{background:#3b2a0a;border:1px solid var(--amber);border-left:4px solid var(--amber);color:#fde68a;border-radius:8px;padding:8px 11px;margin:8px 0 0;font-size:13px}
   li.amberli{background:#3b2a0a;border-left:4px solid var(--amber);color:#fde68a;padding:6px 9px;border-radius:6px;list-style:none;margin-left:-20px}
 </style>
 </head>
@@ -620,6 +626,29 @@ const LOAD_EXAMPLES = [
 
 const NUM_WORDS = { one:1, two:2, three:3, four:4, five:5, six:6, pair:2 };
 
+// Index of the nearest clause separator before `idx` (returns -1 if none). A period between two digits is a decimal point, not a clause break.
+function prevClauseSep(s, idx){
+  let best = -1;
+  for (const sep of [",", ";", ".", " and "]) {
+    let k = s.lastIndexOf(sep, idx - 1);
+    while (sep === "." && k > 0 && /\d/.test(s[k - 1]) && /\d/.test(s[k + 1] || "")) k = s.lastIndexOf(".", k - 1);
+    if (k > best) best = k;
+  }
+  return best;
+}
+// Index of the nearest clause separator at/after `from` (returns s.length if none). Skips decimal points between digits.
+function nextClauseSep(s, from){
+  let best = s.length;
+  for (const sep of [",", ";", ".", " and "]) {
+    let k = s.indexOf(sep, from);
+    while (sep === "." && k !== -1 && /\d/.test(s[k - 1] || "") && /\d/.test(s[k + 1] || "")) k = s.indexOf(".", k + 1);
+    if (k !== -1 && k < best) best = k;
+  }
+  return best;
+}
+// A number that is a wattage ("1500W", "1500 W", "1.5kW", "2 kW", "300 watts") is never a unit quantity.
+const WATT_UNIT_AFTER = /^\s*(?:kw|w|watts?)(?![a-z])/;
+
 function parseLoadDescription(text){
   const raw = String(text || "");
   const lower = raw.toLowerCase();
@@ -639,16 +668,23 @@ function parseLoadDescription(text){
       taken.push([start, end]);
       if (found.some(f => f.lib_id === a.id)) continue;
       // quantity before the phrase, e.g. "2 freezers"
-      const before = lower.slice(Math.max(0, start - 12), start);
-      const qm = before.match(/(\d+|one|two|three|four|five|six|pair)\s+(?:[a-z]+\s+)?$/);
+      const bStart = Math.max(0, start - 12);
+      const before = lower.slice(bStart, start);
+      const qm = before.match(/(^|[^\w.])(\d+(?:\.\d+)?|one|two|three|four|five|six|pair)\s+(?:[a-z]+\s+)?$/);
       let qty = 1;
-      if (qm) qty = /^\d+$/.test(qm[1]) ? parseInt(qm[1], 10) : NUM_WORDS[qm[1]];
+      if (qm) {
+        const num = qm[2];
+        const numIdx = qm.index + qm[1].length;
+        const prevCh = numIdx > 0 ? before[numIdx - 1] : (bStart > 0 ? lower[bStart - 1] : "");
+        const afterNum = before.slice(numIdx + num.length);
+        const isWattage = WATT_UNIT_AFTER.test(afterNum) || num.includes(".") || /[\d.]/.test(prevCh);
+        if (!isWattage) qty = /^\d+$/.test(num) ? parseInt(num, 10) : NUM_WORDS[num];
+      }
       // explicit wattage near the phrase, e.g. "1500W space heater", "space heater (1500 watts)"
       let watts = a.watts, watts_source = "library default";
       // restrict the wattage search to the same clause so "LED lights, a 1500W space heater" doesn't leak
-      const clauseStart = Math.max(lower.lastIndexOf(",", start - 1), lower.lastIndexOf(";", start - 1), lower.lastIndexOf(".", start - 1), lower.lastIndexOf(" and ", start - 1)) + 1;
-      let clauseEnd = lower.length;
-      for (const sep of [",", ";", ".", " and "]) { const k = lower.indexOf(sep, end); if (k !== -1 && k < clauseEnd) clauseEnd = k; }
+      const clauseStart = prevClauseSep(lower, start) + 1;
+      const clauseEnd = nextClauseSep(lower, end);
       const win = lower.slice(Math.max(clauseStart, start - 25), Math.min(clauseEnd, end + 15));
       const wm = win.match(/(\d{2,5}(?:\.\d+)?)\s*(?:w\b|watts?\b)/) || win.match(/(\d(?:\.\d+)?)\s*kw\b/);
       if (wm) { watts = /kw/.test(wm[0]) ? parseFloat(wm[1]) * 1000 : parseFloat(wm[1]); watts_source = "typed in description"; }
@@ -698,7 +734,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",
 let stepMode = false, stepIndex = 0;
 let MODE = "describe";                 // default landing tab: describe | guided
 let GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day;
-const DESCRIBE = { text:"", loads:[], hints:null, applied:false };
+const DESCRIBE = { text:"", loads:[], hints:null, applied:false, notice:"" };
+let DESCRIBE_HELD_KWH = null;   // last valid describe-mode kWh/day, kept when the load list becomes empty
 let loadUid = 0;
 let LAST_RESULT = null;
 
@@ -768,10 +805,10 @@ function tierCard(T, best, r){
         '<span class="pill ' + stockClass(l.stock) + '">' + esc(l.stock_label) + '</span> <a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy ↗</a></td>' +
         '<td class="num">' + l.qty + '</td><td class="num">' + money(l.unit_price) + '</td><td class="num">' + money(l.line_total) + '</td></tr>').join("");
     const budgetNote = INTAKE_STATE.budget_range !== "any" ? (T.within_budget ? '<span class="pill ok">Within budget</span>' : '<span class="pill bad">Over budget</span>') : "";
-    return '<article class="tier' + (best ? " best" : "") + (t === "named" ? " namedtier" : "") + '" data-tier="' + t + '"><div class="head"><h3>' + T.label + '</h3>' + (best ? '<span class="bestpill">Best match</span>' : "") + '</div>' +
+    return '<article class="tier' + (best ? " best" : "") + (t === "named" ? " namedtier" : "") + '" data-tier="' + t + '"><div class="head"><h3>' + esc(T.label) + '</h3>' + (best ? '<span class="bestpill">Best match</span>' : "") + '</div>' +
       '<div class="total">' + money(T.equipment_total_usd) + (T.custom_inverter ? ' <span class="pill warn">+ inverter quote</span>' : "") + '</div><div class="small">equipment only' + (T.total_note ? " · " + esc(T.total_note) : "") + (T.based_on ? " · built on " + esc(TIER_LABEL[T.based_on]) + " benchmark" : "") + ' · ' + budgetNote + '</div>' +
       '<div class="why">Battery: ' + T.battery_units + ' units = ' + T.battery_nominal_kwh + ' kWh nominal / ' + T.battery_usable_kwh + ' kWh usable (80%).</div>' +
-      '<table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Line</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="table-scroll"><table><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Line</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<div class="small" style="margin-top:6px">Prices checked: ' + PRICES_CHECKED + '</div>' +
       (T.flags.length ? '<ul class="flags">' + T.flags.map(f => '<li>' + esc(f) + '</li>').join("") + '</ul>' : "") + '</article>';
   }
@@ -843,6 +880,22 @@ function inverterFieldHtml(idSuffix){
     '<div class="note invStatus"></div>';
 }
 
+const DESCRIBE_SECONDARY_KEYS = ["climate_zone", "battery_setup", "budget_range", "panel_type", "install_type"];
+function describeSecondaryHtml(){
+  return '<div id="describeSecondary"><div class="q"><div class="qlabel"><span>System options</span></div>' +
+    '<div class="note">Same options as Guided Intake. Changes here update Guided Intake and recalculate the tiers right away.</div></div>' +
+    DESCRIBE_SECONDARY_KEYS.map(key => {
+      const q = QUESTIONS.find(x => x.key === key);
+      const body = q.options.map(([v, label, desc]) => {
+        const sel = INTAKE_STATE[key] === v;
+        return '<label class="opt' + (sel ? " sel" : "") + '"><input type="radio" name="' + key + 'D" data-dkey="' + key + '" value="' + v + '"' + (sel ? " checked" : "") + '>' +
+          esc(label) + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
+      }).join("");
+      return '<div class="q" data-dq="' + key + '"><div class="qlabel"><span>' + esc(key === "install_type" ? "Mount / installation type" : q.title) + '</span></div>' +
+        body + (q.note ? '<div class="note"><strong>Note:</strong> ' + esc(q.note) + '</div>' : "") + '</div>';
+    }).join("") + '</div>';
+}
+
 function renderDescribe(){
   const host = $("describePanel");
   const rows = DESCRIBE.loads.map((l, i) => '<tr><td><input class="name" type="text" data-li="' + i + '" data-lf="name" value="' + esc(l.name) + '">' +
@@ -866,28 +919,45 @@ function renderDescribe(){
       (h.loads.length ? "" : '<div>No known appliances recognized. Use “+ Add load” to enter them manually.</div>') + '</div>' : "") +
     '</div>' +
     '<div class="q"><div class="qlabel"><span>Inferred load breakdown (edit freely)</span></div>' +
-    '<table class="loadtbl"><thead><tr><th>Appliance</th><th>Watts</th><th>Hours/day</th><th>Qty</th><th class="num">kWh/day</th><th></th></tr></thead><tbody id="loadRows">' +
+    '<div class="table-scroll"><table class="loadtbl"><thead><tr><th>Appliance</th><th>Watts</th><th>Hours/day</th><th>Qty</th><th class="num">kWh/day</th><th></th></tr></thead><tbody id="loadRows">' +
     (rows || '<tr><td colspan="6" class="small">No loads yet. Parse a description or add a load.</td></tr>') +
-    '</tbody><tfoot><tr><td colspan="4"><strong>Total daily load</strong></td><td class="num" id="loadTotal"><strong>' + loadsTotalKwh(DESCRIBE.loads).toFixed(2) + '</strong></td><td></td></tr></tfoot></table>' +
+    '</tbody><tfoot><tr><td colspan="4"><strong>Total daily load</strong></td><td class="num" id="loadTotal"><strong>' + loadsTotalKwh(DESCRIBE.loads).toFixed(2) + '</strong></td><td></td></tr></tfoot></table></div>' +
+    (DESCRIBE.notice ? '<div class="loadwarn" id="loadWarn" role="alert">' + esc(DESCRIBE.notice) + '</div>' : '') +
     '<div class="toolbar" style="margin-top:8px"><button type="button" class="secondary" id="addLoadBtn">+ Add load</button>' +
     '<label>Days of autonomy <select id="daysSelD">' + [1,2,3,4,5].map(d => '<option value="' + d + '"' + (d === INTAKE_STATE.autonomy_days ? " selected" : "") + '>' + d + (d === 1 ? " day" : " days") + '</option>').join("") + '</select></label></div>' +
     '<div class="note">Watts are running watts and hours/day are typical values from the built-in library, except where you typed a wattage. Adjust them to match your equipment.</div></div>' +
     '<div class="q"><div class="qlabel"><span>Inverter brand / model (type any)</span></div>' + inverterFieldHtml("D") + '</div>' +
-    '<div class="q" id="describeGenerator"><div class="qlabel"><span>Generator backup</span></div>' + generatorSectionHtml("D") + '</div>';
+    '<div class="q" id="describeGenerator"><div class="qlabel"><span>Generator backup</span></div>' + generatorSectionHtml("D") + '</div>' +
+    describeSecondaryHtml();
   updateInvStatus();
 }
+
+// kWh/day that describe mode should size to: the load list total when it has loads, otherwise the last valid estimate.
+function describeSizingKwh(){
+  if (DESCRIBE.loads.length) return Math.max(0.1, loadsTotalKwh(DESCRIBE.loads));
+  return DESCRIBE_HELD_KWH != null ? DESCRIBE_HELD_KWH : GUIDED_KWH;
+}
+function heldEstimateText(){ return (Math.round(describeSizingKwh() * 100) / 100) + " kWh/day"; }
 
 function refreshLoadTotals(){
   DESCRIBE.loads.forEach((l, i) => { const c = document.querySelector('[data-lk="' + i + '"]'); if (c) c.textContent = (Math.round(loadKwh(l) * 100) / 100).toFixed(2); });
   const t = $("loadTotal"); if (t) t.innerHTML = "<strong>" + loadsTotalKwh(DESCRIBE.loads).toFixed(2) + "</strong>";
-  if (MODE === "describe" && DESCRIBE.applied) { INTAKE_STATE.winter_kwh_per_day = Math.max(0.1, loadsTotalKwh(DESCRIBE.loads)); renderResults(); }
+  if (MODE === "describe" && DESCRIBE.applied) { INTAKE_STATE.winter_kwh_per_day = describeSizingKwh(); renderResults(); }
 }
 
 function applyParsed(){
   const ta = $("loadText"); if (ta) DESCRIBE.text = ta.value;
   const p = parseLoadDescription(DESCRIBE.text);
-  DESCRIBE.loads = p.loads.map(l => Object.assign({ uid:++loadUid }, l));
   DESCRIBE.hints = p;
+  if (!p.loads.length) {
+    // Nothing recognized: keep the previous valid load set / estimate and say so.
+    DESCRIBE.notice = "No appliances were recognized in that description, so your previous estimate (" + heldEstimateText() + ") was kept. " +
+      (DESCRIBE.loads.length ? "Your previous loads are still listed below." : "Try naming appliances (e.g., “fridge, well pump, LED lights”), use an example, or add loads manually with “+ Add load”.");
+    renderDescribe(); renderQuestions(); renderResults();
+    return;
+  }
+  DESCRIBE.loads = p.loads.map(l => Object.assign({ uid:++loadUid }, l));
+  DESCRIBE.notice = "";
   DESCRIBE.applied = true;
   if (p.climate) INTAKE_STATE.climate_zone = p.climate;
   if (p.inverter) INTAKE_STATE.inverter_query = p.inverter;
@@ -935,9 +1005,12 @@ document.addEventListener("input", (e) => {
     const v = parseFloat(el.value); if (!isFinite(v) || v < 0) return;
     l[el.dataset.lf] = el.dataset.lf === "qty" ? Math.max(1, v) : v;
     if (el.dataset.lf === "watts") l.watts_source = "edited";
+    DESCRIBE.applied = true;
+    if (DESCRIBE.notice) { DESCRIBE.notice = ""; const w = $("loadWarn"); if (w) w.remove(); }
     refreshLoadTotals();
   }
   else if (el.dataset && el.dataset.genradio) { INTAKE_STATE.generator = el.value; renderQuestions(); renderDescribe(); renderResults(); }
+  else if (el.type === "radio" && el.dataset && el.dataset.dkey) { INTAKE_STATE[el.dataset.dkey] = el.value; renderQuestions(); renderDescribe(); renderResults(); }
   else if (el.type === "radio" && el.name in INTAKE_STATE) { INTAKE_STATE[el.name] = el.value; renderQuestions(); renderResults(); }
 });
 document.addEventListener("change", (e) => {
@@ -948,12 +1021,35 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.inv !== undefined) { INTAKE_STATE.inverter_query = b.dataset.inv; const inp = $("invInput"); if (inp) inp.value = b.dataset.inv; renderResults(); updateChips(); }
   if (b.id === "tabGuided" && MODE !== "guided") { MODE = "guided"; INTAKE_STATE.winter_kwh_per_day = GUIDED_KWH; rerender(); }
-  if (b.id === "tabDescribe" && MODE !== "describe") { MODE = "describe"; if (DESCRIBE.applied) INTAKE_STATE.winter_kwh_per_day = Math.max(0.1, loadsTotalKwh(DESCRIBE.loads)); rerender(); }
+  if (b.id === "tabDescribe" && MODE !== "describe") { MODE = "describe"; if (DESCRIBE.applied) INTAKE_STATE.winter_kwh_per_day = describeSizingKwh(); rerender(); }
   if (b.id === "parseBtn") applyParsed();
   if (b.dataset.example !== undefined) { DESCRIBE.text = LOAD_EXAMPLES[+b.dataset.example]; const ta = $("loadText"); if (ta) ta.value = DESCRIBE.text; applyParsed(); }
-  if (b.id === "addLoadBtn") { DESCRIBE.loads.push({ uid:++loadUid, lib_id:"custom", name:"New load", watts:100, hours:1, qty:1, v240:false, surge:false, note:"", watts_source:"manual" }); DESCRIBE.applied = true; renderDescribe(); refreshLoadTotals(); }
-  if (b.dataset.rm !== undefined) { DESCRIBE.loads.splice(+b.dataset.rm, 1); renderDescribe(); refreshLoadTotals(); }
-  if (b.id === "resetBtn") { INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE); GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day; DESCRIBE.text = ""; DESCRIBE.loads = []; DESCRIBE.hints = null; DESCRIBE.applied = false; MODE = "guided"; stepIndex = 0; rerender(); }
+  if (b.id === "addLoadBtn") {
+    const wasEmpty = !DESCRIBE.loads.length;
+    const held = describeSizingKwh();
+    DESCRIBE.loads.push({ uid:++loadUid, lib_id:"custom", name:"New load", watts:100, hours:1, qty:1, v240:false, surge:false, note:"", watts_source:"manual" });
+    if (wasEmpty || !DESCRIBE.applied) {
+      // First manual load before any parse: don't silently replace the sample estimate with the 0.1 kWh/day placeholder row.
+      DESCRIBE_HELD_KWH = held;
+      DESCRIBE.notice = "Added a manual load. The previous estimate (" + (Math.round(held * 100) / 100) + " kWh/day) is kept until you edit the load list (watts, hours/day or quantity) or parse a description.";
+      renderDescribe();
+    } else {
+      DESCRIBE.applied = true; DESCRIBE.notice = "";
+      renderDescribe(); refreshLoadTotals();
+    }
+  }
+  if (b.dataset.rm !== undefined) {
+    const prevKwh = INTAKE_STATE.winter_kwh_per_day;
+    DESCRIBE.loads.splice(+b.dataset.rm, 1);
+    if (!DESCRIBE.loads.length && DESCRIBE.applied) {
+      DESCRIBE_HELD_KWH = prevKwh;
+      DESCRIBE.notice = "All loads were removed, so your previous estimate (" + heldEstimateText() + ") was kept. Parse a description or add a load to update it.";
+    } else if (!DESCRIBE.loads.length) {
+      DESCRIBE.notice = "";
+    }
+    renderDescribe(); refreshLoadTotals();
+  }
+  if (b.id === "resetBtn") { INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE); GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day; DESCRIBE.text = ""; DESCRIBE.loads = []; DESCRIBE.hints = null; DESCRIBE.applied = false; DESCRIBE.notice = ""; DESCRIBE_HELD_KWH = null; MODE = "guided"; stepIndex = 0; rerender(); }
   if (b.id === "prevBtn") { stepIndex = Math.max(0, stepIndex - 1); renderQuestions(); }
   if (b.id === "nextBtn") { stepIndex = Math.min(QUESTIONS.length - 1, stepIndex + 1); renderQuestions(); }
 });
