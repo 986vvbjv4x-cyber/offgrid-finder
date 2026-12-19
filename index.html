@@ -151,11 +151,6 @@
     <h2>Compatibility notes and warnings</h2>
     <div class="card"><ul class="warnlist" id="warnings"></ul></div>
 
-    <h2>Verified affiliate programs</h2>
-    <p class="small">These are program signup pages. No affiliate tracking links exist yet, so every product "Buy" link above is a direct retailer link. Swap in affiliate links once IDs are issued (see README).</p>
-    <div class="affgrid" id="affiliates"></div>
-    <div class="callout warnbox" id="ftc"></div>
-
     <h2>Inspect data layer</h2>
     <details class="card" id="jsonViewer">
       <summary>Inspect Data Layer (JSON State &amp; Catalog)</summary>
@@ -803,8 +798,8 @@ function renderRest(r){
 }
 
 function renderStatic(){
-  $("affiliates").innerHTML = AFFILIATES.map(a => '<div class="aff"><h3>' + esc(a.name) + '</h3><div class="rate">' + esc(a.rate) + '</div><div class="small">' + esc(a.detail) + '</div><div style="margin-top:6px"><a href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Program page ↗</a></div></div>').join("");
-  $("ftc").innerHTML = '<strong>Affiliate disclosure:</strong> This site may earn a commission if you buy through links to partner retailers, at no extra cost to you. Commissions do not change which products the matching rules recommend. Recommendations are based on the saved research and checked prices, and should be confirmed before purchase.';
+  // Public page no longer renders the affiliate program cards or the FTC disclosure box.
+  // AFFILIATES and the catalogJson output below stay intact for when affiliate links are populated.
   $("catalogJson").textContent = JSON.stringify({ prices_checked: PRICES_CHECKED, catalog: CATALOG, affiliates: AFFILIATES }, null, 2);
 }
 

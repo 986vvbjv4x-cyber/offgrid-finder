@@ -7,7 +7,7 @@ Files in this folder:
 ## How it works
 1. The left panel asks 8 intake questions: daily winter kWh (number box plus slider) with days of autonomy, climate zone, inverter brand / model (open-ended text), battery setup, generator backup, budget range, panel type and installation type. You can answer them all on one screen, or tick "Step through one question at a time". Results update on every change. "Reset to sample defaults" returns to 12.5 kWh/day, 3 days, severe cold, blank inverter field (no preference), tier-default batteries, "Need a new off-grid generator" (Generac Guardian 14kW + 2-wire kit), no budget chosen, SolarSpace pallet and IronRidge mount.
 2. evaluateSystem(intake, catalog) runs the rules and builds three tiers side by side: Budget, Mid-Range and Premium. The best match gets a highlight. Each tier lists product name, SKU, quantity, unit price, line total, seller, a stock badge, a Buy link, "Prices checked: Dec 19, 2026", and tier-specific flags.
-3. Below the tiers: the sizing summary, the inverter idle-draw callout, compatibility notes and warnings, the five verified affiliate programs, the FTC disclosure, and a collapsible "Inspect Data Layer (JSON State & Catalog)" viewer with copy buttons.
+3. Below the tiers: the sizing summary, the inverter idle-draw callout, compatibility notes and warnings, and a collapsible "Inspect Data Layer (JSON State & Catalog)" viewer with copy buttons.
 
 ### Default results (sample inputs)
 | Tier | Build | Equipment total |
@@ -45,6 +45,11 @@ Everything sits in the <script> block.
 No affiliate IDs exist yet, so affiliate_url is null on every item and the Buy buttons use url. Once a program approves you, set affiliate_url on that seller's items. The Buy button uses affiliate_url whenever it is set:
     CATALOG.find(p => p.id === "eg4_aw_280").affiliate_url = "https://signaturesolar.com/...?aff=YOUR_ID";
 If affiliate links are used, keep rel="noopener noreferrer" and add rel="sponsored" to those anchors.
+
+### Public page: affiliate section removed (Dec 19, 2026)
+- The public page no longer renders the "Verified affiliate programs" section (the five program signup cards) or the FTC affiliate disclosure box. They were removed from the HTML, and renderStatic() no longer writes to them.
+- The underlying data layer is unchanged and ready for use: the AFFILIATES array (all five programs) is still in the code and in the "Inspect Data Layer" JSON viewer, every CATALOG item still has affiliate_url, and the Buy link still uses affiliate_url whenever it is set (affiliate_url || url).
+- When affiliate links are populated, restore the affiliate disclosure on the public page (FTC rules require disclosing commission links) and, if wanted, the program cards.
 
 ## Live catalog refresh / product feed
 The page is static on purpose. To refresh prices:
