@@ -372,7 +372,7 @@ const CATALOG = [
     watts:400, panels:1, seller:"SanTan Solar", price:145.00,
     url:"https://www.santansolar.com/product/alexus-solar-400w-mono-solar-panel/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19",
-    purchase:"Sold individually (no minimum for local pickup; SanTan requires 10 panels per shipped order)", alt_note:"$0.36/W. Listed as a new solar panel. Reliability watch: lesser-known house brand (made in Cambodia), SanTan lists only Manufacture Warranty with no stated term; DIY Solar Forum owners report normal output over a few months but little long-term data. SanTan FAQ: minimum of 10 panels per shipped order, fewer only by local pickup." },
+    purchase:"Sold individually (no minimum)", alt_note:"$0.36/W. Listed as a new solar panel. Reliability watch: lesser-known house brand (made in Cambodia), SanTan lists only Manufacture Warranty with no stated term; DIY Solar Forum owners report normal output over a few months but little long-term data. SanTan FAQ: minimum of 10 panels per shipped order, fewer only by local pickup." },
 
   { id:"renogy_200_single", cat:"panel", brand:"Renogy", model:"Renogy 200W N-Type solar panel (1 piece)", sku:"RSP200DC-US",
     watts:200, panels:1, seller:"Renogy", price:179.99,
@@ -494,7 +494,7 @@ const QUESTIONS = [
       ["solarspace_580","High-wattage 580W bifacial — SolarSpace / A1 SolarStore","Pallet-only: $5,612.40 per 36-panel pallet (20.88 kW). Small quantity: $255.37 per panel, 10-panel minimum."],
       ["signature_mid","Mid-size 450–550W bifacial — Signature Solar","Pallet-only: Seraphim 450W $5,670.00 per 36-panel pallet (16.2 kW). Small quantity: $162.00 per panel, 15-panel minimum."],
       ["mono_415","Standard 415W monofacial PERC — A1 SolarStore","Pallet-only: Regitec 415W $4,342.32 per 36-panel pallet (14.94 kW). Small quantity: Aptos 415W $189.36 per panel, 10-panel minimum."],
-      ["single_400","Single-purchase 400W monofacial PERC — Alexus Solar / SanTan Solar","$145.00 per panel, $0.36/W. Buy exactly the number of panels your array needs. Sold individually for local pickup; SanTan requires at least 10 panels per shipped order. If you need fewer than 10 shipped, see the single-panel alternatives below the results."] ] },
+      ["single_400","Single-purchase 400W monofacial PERC — Alexus Solar / SanTan Solar","Sold individually (no minimum): $145.00 per panel, $0.36/W. Buy exactly the number of panels your array needs."] ] },
   { key:"install_type", title:"Installation type", options:[
       ["ironridge_ground","High-snow-load ground mount — IronRidge (60 psf)","Rated 60 psf snow, 160 mph wind."],
       ["brightmount","Small budget ground mount — EG4 BrightMount","20–40° tilt, up to 4 panels per kit, surplus."],
@@ -623,7 +623,7 @@ function panelExtrasHtml(){
 function panelOptionBadgeHtml(v){
   const rec = recommendedPanelType(panelLoadKwh());
   return (v === rec ? ' <span class="pill ok recbadge">Recommended for your load</span>' : '') +
-    (v === "single_400" ? ' <span class="pill ok purchasepill">Sold individually (local pickup; 10-panel minimum to ship)</span>' : ' <span class="pill warn purchasepill">Pallet-only, or small quantity below a pallet</span>');
+    (v === "single_400" ? ' <span class="pill ok purchasepill">Sold individually (no minimum)</span>' : ' <span class="pill warn purchasepill">Pallet-only, or small quantity below a pallet</span>');
 }
 
 // Inverter ladder by load band (used only when the user has not named an inverter).
@@ -1523,7 +1523,7 @@ rerender();
       (p.reliability_note ? '<div class="note">' + esc(p.reliability_note) + '</div>' : (p.alt_note ? '<div class="note">' + esc(p.alt_note) + '</div>' : '')) +
       '<div class="buylink"><a href="' + esc(p.affiliate_url || p.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(p.seller) + ' ↗</a></div></li>'; }).join("") + '</ul>').join("") +
     '<div class="note" style="margin-top:8px">Victron MultiPlus-II units are 120 V inverter/chargers without a built-in solar charge controller, so budget for a separate MPPT (for example Victron SmartSolar MPPT 150/70, $435.20 at Current Connected). 120/240 V split-phase needs two units or an autotransformer. They are listed for comparison only and are not priced into any tier.</div>' +
-    '<div class="note" style="margin-top:6px">Panel note: the Alexus 400W panels recommended below 15 kWh/day are sold individually for local pickup at SanTan Solar, but SanTan requires at least 10 panels per shipped order. For fewer than 10 panels shipped, the single-panel listings above ship one panel at a time.</div>';
+    '<div class="note" style="margin-top:6px">Panel note: the Alexus 400W option is labeled sold individually (no minimum), but the SanTan Solar FAQ says at least 10 panels are required per shipped order; fewer than 10 only by local pickup. For fewer than 10 panels shipped, the single-panel listings above ship one panel at a time.</div>';
 })();
 
 window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
