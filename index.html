@@ -130,6 +130,13 @@
   /* Minor QA fixes: 44px tap targets for chips and remove buttons, 16px form controls to prevent iOS auto-zoom */
   .chip{min-height:44px;padding:6px 14px;display:inline-flex;align-items:center}
   .rm{min-width:44px;min-height:44px;padding:2px 8px}
+  /* Post-deploy QA: 44px tap targets on mobile for buttons, tabs, selects and option/checkbox labels */
+  @media (max-width:700px){
+    button, .tab, select{min-height:44px}
+    label.opt, label.chk{min-height:44px;display:flex;align-items:center;flex-wrap:wrap}
+    label.opt input, label.chk input{flex:0 0 auto}
+    label.opt > .note, label.opt > div{flex-basis:100%}
+  }
   input, select, textarea{font-size:16px !important}
   .fielderr{color:var(--red);font-size:12px;margin-top:3px;max-width:150px;white-space:normal}
   input.invalid{border-color:var(--red) !important;outline:1px solid var(--red)}
