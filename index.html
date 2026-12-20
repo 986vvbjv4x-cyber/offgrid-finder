@@ -42,6 +42,8 @@
   .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   button{background:var(--amber);color:#111827;border:0;border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer}
   button.secondary{background:transparent;color:var(--amber2);border:1px solid var(--amber)}
+  #tiers, #resultsNotice{scroll-margin-top:12px}
+  #nextBtn.finish{white-space:normal}
   .stepnav{display:flex;justify-content:space-between;gap:8px;margin-top:10px;position:sticky;bottom:0;z-index:5;background:var(--panel);border-top:1px solid var(--line);padding:10px 0 8px}
   .sizing{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
   .metric{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -1269,7 +1271,10 @@ function renderQuestions(){
   }).join("");
   $("stepNav").hidden = !stepMode;
   $("prevBtn").disabled = stepIndex === 0;
-  $("nextBtn").disabled = stepIndex === QUESTIONS.length - 1;
+  const onLastStep = stepIndex === QUESTIONS.length - 1;
+  $("nextBtn").disabled = false;   // on the last question, Next becomes the enabled "See Budget Breakdown" finish action
+  $("nextBtn").textContent = onLastStep ? "See Budget Breakdown ↓" : "Next →";
+  $("nextBtn").classList.toggle("finish", onLastStep);
   updateInvStatus();
   $("progressText").textContent = stepMode ? "Question " + (stepIndex + 1) + " of " + QUESTIONS.length : "All " + QUESTIONS.length + " questions · results update live";
   restoreAutoOpen(savedAutoOpen);
@@ -1282,6 +1287,21 @@ function describePeakW(){
   if (MODE !== "describe" || !DESCRIBE.applied || !DESCRIBE.loads.length) return null;
   if (DESCRIBE.loads.some(l => l.lib_id === "daily_total")) return null;
   return DESCRIBE.loads.reduce((s, l) => s + (Number(l.watts) || 0) * (Number(l.qty) || 1), 0);
+}
+
+// Auto-scroll to the budget breakdown (Budget / Mid-Range / Premium tiers) when the visitor
+// finishes the last Guided Intake question (Q6, Installation type). Only real user interaction
+// triggers it: picking a Q6 option, or tapping the Q6 finish button. Never on load, Reset or tab switches.
+function scrollToBudgetBreakdown(){
+  renderResults();   // make sure the updated breakdown is rendered before scrolling
+  const tiers = $("tiers");
+  if (!tiers) return;
+  const target = tiers;   // the Budget / Mid-Range / Premium breakdown lands at the top of the viewport
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+function isGuidedQ6Option(el){
+  return !!(el && el.matches && el.matches('#questions input[type="radio"][name="install_type"]')) && MODE === "guided";
 }
 
 function renderResults(){
@@ -1668,7 +1688,17 @@ document.addEventListener("input", (e) => {
   }
   else if (el.dataset && el.dataset.genradio) { INTAKE_STATE.generator = el.value; renderQuestions(); renderDescribe(); renderResults(); }
   else if (el.type === "radio" && el.dataset && el.dataset.dkey) { INTAKE_STATE[el.dataset.dkey] = el.value; renderQuestions(); renderDescribe(); renderResults(); }
-  else if (el.type === "radio" && el.name in INTAKE_STATE) { INTAKE_STATE[el.name] = el.value; renderQuestions(); renderResults(); }
+  else if (el.type === "radio" && el.name in INTAKE_STATE) { INTAKE_STATE[el.name] = el.value; renderQuestions(); renderResults(); if (isGuidedQ6Option(el) && e.isTrusted) scrollToBudgetBreakdown(); }
+});
+// Tapping a Q6 option that is already selected fires no input event, but still counts as finishing Q6.
+document.addEventListener("click", (e) => {
+  if (!e.isTrusted || MODE !== "guided") return;
+  const t = e.target;
+  const lab = t.closest && t.closest("#questions label.opt");
+  const inp = lab ? lab.querySelector('input[type="radio"][name="install_type"]') : (isGuidedQ6Option(t) ? t : null);
+  if (!inp) return;
+  const wasChecked = inp.checked;
+  setTimeout(() => { if (inp.checked && wasChecked && MODE === "guided") scrollToBudgetBreakdown(); }, 0);
 });
 document.addEventListener("change", (e) => {
   const el = e.target;
@@ -1719,7 +1749,10 @@ document.addEventListener("click", (e) => {
   }
   if (b.id === "resetBtn") { INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE); GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day; DESCRIBE.text = ""; DESCRIBE.loads = []; DESCRIBE.hints = null; DESCRIBE.applied = true; DESCRIBE.notice = ""; DESCRIBE.sample = true; DESCRIBE_HELD_KWH = null; DESCRIBE.loads = sampleLoads(); MODE = "guided"; stepMode = true; $("stepMode").checked = true; stepIndex = 0; rerender(); }
   if (b.id === "prevBtn") { stepIndex = Math.max(0, stepIndex - 1); renderQuestions(); }
-  if (b.id === "nextBtn") { stepIndex = Math.min(QUESTIONS.length - 1, stepIndex + 1); renderQuestions(); }
+  if (b.id === "nextBtn") {
+    if (stepMode && stepIndex === QUESTIONS.length - 1) { if (MODE === "guided") scrollToBudgetBreakdown(); }
+    else { stepIndex = Math.min(QUESTIONS.length - 1, stepIndex + 1); renderQuestions(); }
+  }
 });
 
 DESCRIBE.loads = sampleLoads();
