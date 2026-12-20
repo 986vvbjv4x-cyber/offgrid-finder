@@ -193,6 +193,12 @@
     <h2>Compatibility notes and warnings</h2>
     <div class="card"><ul class="warnlist" id="warnings"></ul></div>
 
+    <details class="card" id="reliabilityAlternatives">
+      <summary style="cursor:pointer;font-weight:700">Reliability-reviewed alternatives (optional, not in the tier totals)</summary>
+      <p class="note" style="margin-top:6px">Checked Dec 19, 2026. These are extra options from the reliability review. The three tiers above do not change when they are listed here.</p>
+      <div id="reliabilityAltList"></div>
+    </details>
+
     <div class="foot">
       <strong>Disclaimer:</strong> Size My Off-Grid Setup provides general informational estimates for planning purposes only—not professional electrical, engineering, structural, or installation advice—and creates no engineer–client or installer–client relationship. Off-grid systems involve high-voltage electricity, lithium batteries, generators, fuel, and structural loads that can cause shock, fire, injury, or death if improperly designed or installed. Confirm final design, NEC/UL compliance, permits, and wind/snow loads with a licensed electrician or qualified installer and your local AHJ. Totals are equipment only and exclude freight (LTL/liftgate/residential/hazmat), taxes, balance-of-system hardware, foundations, trenching, generator pad/fuel plumbing, cold-weather kits, permits, engineering, and labor. Third-party prices, stock, and specs may change without notice and are governed by each seller's terms. This site is provided 'as is' without warranties of any kind; to the fullest extent permitted by law, Size My Off-Grid Setup and its owner are not liable for any loss, damage, injury, or cost arising from its use. All product and company names are trademarks of their respective owners; this site is independent and not affiliated with or endorsed by any listed brand or retailer. · <a href="terms.html">Terms of Use</a>
     </div>
@@ -229,14 +235,15 @@ const CATALOG = [
     seller:"Signature Solar", price:3999.99,
     url:"https://signaturesolar.com/eg4-18kpv-hybrid-inverter-eg4-18kpv-12lv-48v-split-phase-120-240vac-ul1741-cec/", affiliate_url:null,
     stock:"purchasable", stock_label:"Purchasable (was out of stock Dec 10–17)", indoor_only:false, checked_at:"2026-12-19",
-    battery_voltage:48, gen_autostart:"2-wire generator start via COM board GEN dry contacts", aliases:["eg4 18kpv","18kpv","18k pv","eg4 18k"] },
+    battery_voltage:48, gen_autostart:"2-wire generator start via COM board GEN dry contacts", aliases:["eg4 18kpv","18kpv","18k pv","eg4 18k"],
+    alt_note:"Reliability watch: DIY Solar Forum reports some units dying or losing battery input (early-2025 builds cited); RMA replacements reported." },
 
   { id:"eg4_12000xp_v2", cat:"inverter", brand:"EG4", model:"EG4 12000XP V2 off-grid inverter", sku:"EG4-12000XP-V2",
     kw:12, ip_rating:"IP20", idle_w:70, warranty:"5-year",
     seller:"Off Grid Source", price:2299.99,
     url:"https://offgridsource.com/products/eg4-12000xp-v2-off-grid-inverter", affiliate_url:null,
     stock:"backorder", stock_label:"Backorder, ETA mid-Jan 2027", indoor_only:true, checked_at:"2026-12-19",
-    alt_note:"Ape Solar lists it at $2,099.99 but sold out.",
+    alt_note:"Ape Solar lists it at $2,099.99 but sold out. Reliability watch: DIY Solar Forum troubleshooting threads cite overheating/W013, 120V output and PV-disconnect issues; on backorder.",
     battery_voltage:48, gen_autostart:"Dry-contact generator start/stop by voltage or SOC", aliases:["eg4 12000xp","12000xp","12kxp","eg4 12k"] },
 
   { id:"eg4_6000xp", cat:"inverter", brand:"EG4", model:"EG4 6000XP off-grid inverter", sku:"1511090",
@@ -255,7 +262,7 @@ const CATALOG = [
     kw:3, battery_voltage:48, output_120v_only:true, seller:"Best Eco Solar", price:699.99,
     url:"https://bestecosolar.com/product/eg4-3kw-off-grid-inverter-3000ehv-48/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (checked Dec 19, 2026)", checked_at:"2026-12-19", warranty:"3-year",
-    alt_note:"Current Connected lists the 3000EHV (SKU EG4OGI3KW00V2) as not currently sold online. 120V AC output; a 120V generator can feed its AC input directly.",
+    alt_note:"Current Connected lists the 3000EHV (SKU EG4OGI3KW00V2) as not currently sold online. 120V AC output; a 120V generator can feed its AC input directly. Reliability watch: DIY Solar Forum (Jan 2026) reports a new unit failing on PV power-up with slow warranty follow-up; 3-year warranty.",
     aliases:["eg4 3000ehv","3000ehv","eg4 3kw","3000ehv-48"] },
 
   { id:"sok_sk48v100n", cat:"battery", brand:"SOK", model:"SOK SK48V100N heated server-rack battery 5.12 kWh", sku:"SK48V100N",
@@ -264,7 +271,7 @@ const CATALOG = [
     seller:"Watts247", price:985.00,
     url:"https://watts247.com/product/sok-heated-battery-sk48v100n-48v100ah-server-rack-lifepo4-ul-listed-heated-for-low-temperature-operation-to-4f/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-19",
-    alt_note:"SOK direct: $899 each, 4-battery minimum, pre-order; SOK states a 5-year warranty vs 10-year per Watts247." },
+    alt_note:"SOK direct: $899 each, 4-battery minimum, pre-order; SOK states a 5-year warranty vs 10-year per Watts247. Reliability watch: DIY Solar Forum reports SOC drift/imbalance between paralleled units; warranty term differs by seller (5 vs 10 years)." },
 
   { id:"eg4_aw_280", cat:"battery", brand:"EG4", model:"EG4 WallMount AllWeather 280Ah 14.3 kWh", sku:"1511075",
     kwh:14.3, heated:true, ip_rating:"IP65", form:"wall", listings:["UL1973","UL9540A","UL9540 w/ 18kPV"],
@@ -316,7 +323,7 @@ const CATALOG = [
     seller:"Current Connected", price:1088.98,
     url:"https://www.currentconnected.com/product/eg4-chargeverter-v2-48v-100a-battery-charger", affiliate_url:null,
     stock:"limited", stock_label:"Limited stock, 6 units (checked Dec 19, 2026)", checked_at:"2026-12-19",
-    alt_note:"Signature Solar now lists the newer EG4 Chargeverter Plus (SKU 1510978) at $624.99, out of stock on Dec 19, 2026. A 120V cord for the GC is sold separately (Signature Solar SKU 1511083, $21.99)." },
+    alt_note:"Signature Solar now lists the newer EG4 Chargeverter Plus (SKU 1510978) at $624.99, out of stock on Dec 19, 2026. A 120V cord for the GC is sold separately (Signature Solar SKU 1511083, $21.99). Reliability watch: GC is limited stock and its Signature Solar listing is gone; successor Chargeverter Plus (1510978) was out of stock Dec 19, 2026." },
 
   { id:"champion_85kw_100199", cat:"generator", brand:"Champion", model:"Champion 8.5kW home standby generator (LP/NG, 120/240V split-phase, 24V start rated to -22°F)", sku:"100199",
     kw:8.5, seller:"NoOutage.com", price:2469.00,
@@ -365,13 +372,13 @@ const CATALOG = [
     watts:400, panels:1, seller:"SanTan Solar", price:145.00,
     url:"https://www.santansolar.com/product/alexus-solar-400w-mono-solar-panel/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19",
-    purchase:"Sold individually (no minimum)", alt_note:"$0.36/W. Listed as a new solar panel." },
+    purchase:"Sold individually (no minimum for local pickup; SanTan requires 10 panels per shipped order)", alt_note:"$0.36/W. Listed as a new solar panel. Reliability watch: lesser-known house brand (made in Cambodia), SanTan lists only Manufacture Warranty with no stated term; DIY Solar Forum owners report normal output over a few months but little long-term data. SanTan FAQ: minimum of 10 panels per shipped order, fewer only by local pickup." },
 
   { id:"renogy_200_single", cat:"panel", brand:"Renogy", model:"Renogy 200W N-Type solar panel (1 piece)", sku:"RSP200DC-US",
     watts:200, panels:1, seller:"Renogy", price:179.99,
     url:"https://www.renogy.com/products/200w-n-type-high-efficiency-solar-panel", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19",
-    purchase:"Sold individually (no minimum)", alt_note:"$0.90/W." },
+    purchase:"Sold individually (no minimum)", alt_note:"$0.90/W. Established brand, sold as 1 piece; lower $/W than other true single-panel listings." },
 
   { id:"ironridge_gm_36", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 36 panels (pipe not included)", sku:"IR-GM-36P (36-panel size)",
     panels:36, snow_psf:60, seller:"RockSolar", price:5879.99,
@@ -412,7 +419,27 @@ const CATALOG = [
   { id:"eg4_brightmount", cat:"mount", brand:"EG4", model:"EG4 BrightMount V2.1 ground mount (3–4 panels per kit)", sku:"BrightMount V2.1",
     panels:4, seller:"SanTan Solar", price:299.00,
     url:"https://www.santansolar.com/product/eg4-brightmount-v2-1-groundmount-with-extensions-3-4-panels/", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (surplus)", checked_at:"2026-12-19" }
+    stock:"in_stock", stock_label:"In stock (surplus)", checked_at:"2026-12-19" },
+
+  // Reliability-review additions (Dec 19, 2026). alternative_only: shown in "Reliability-reviewed alternatives", never auto-selected into tier totals.
+  { id:"richsolar_200_single", cat:"panel", brand:"Rich Solar", model:"Rich Solar MEGA 200 ONYX 200W solar panel (1 panel)", sku:"RS-M200B",
+    watts:200, panels:1, seller:"Rich Solar", price:239.99,
+    url:"https://richsolar.com/products/mega-200-onyx-200-watt-solar-panel-premier-12v-off-grid-solar-panel-for-rvs-cabins-boats-25-year-output-warranty", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19", alternative_only:true,
+    purchase:"Sold individually (no minimum)", alt_note:"$1.20/W. 25-year power output / 10-year workmanship warranty per Rich Solar; UL certified.",
+    reliability_note:"Premium-priced true single-panel option from an established brand with a stated warranty, for buyers who want one or a few panels shipped." },
+
+  { id:"victron_mp2_48_3000", cat:"inverter", brand:"Victron", model:"Victron MultiPlus-II 48/3000/35-50 120V inverter/charger (UL 1741)", sku:"PMP482305102",
+    kw:2.4, battery_voltage:48, seller:"Current Connected", price:942.65,
+    url:"https://www.currentconnected.com/product/victron-48v-multiplus-2-3000va-ul1741", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock, 3 units (checked Dec 19, 2026)", checked_at:"2026-12-19", alternative_only:true, output_120v_only:true,
+    aliases:[], reliability_note:"Low-frequency inverter/charger with a strong long-term reliability reputation. No built-in solar charger: needs a separate MPPT (e.g., Victron SmartSolar MPPT 150/70, SKU SCC115070411, $435.20, in stock at Current Connected). 120V output; 120/240V needs two units or an autotransformer." },
+
+  { id:"victron_mp2_48_5000", cat:"inverter", brand:"Victron", model:"Victron MultiPlus-II 48/5000/70-50 120V inverter/charger (UL 1741)", sku:"PMP482505120",
+    kw:4, battery_voltage:48, seller:"Current Connected", price:1307.30,
+    url:"https://www.currentconnected.com/product/victron-48v-multiplus-2-5kva-120v-inverter-70a-charger-ul-1741", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock, 11 units (checked Dec 19, 2026)", checked_at:"2026-12-19", alternative_only:true, output_120v_only:true,
+    aliases:[], reliability_note:"Low-frequency inverter/charger, 4 kW continuous. No built-in solar charger: needs a separate MPPT. 120V output; 120/240V needs two units or an autotransformer." }
 ];
 
 const AFFILIATES = [
@@ -467,7 +494,7 @@ const QUESTIONS = [
       ["solarspace_580","High-wattage 580W bifacial — SolarSpace / A1 SolarStore","Pallet-only: $5,612.40 per 36-panel pallet (20.88 kW). Small quantity: $255.37 per panel, 10-panel minimum."],
       ["signature_mid","Mid-size 450–550W bifacial — Signature Solar","Pallet-only: Seraphim 450W $5,670.00 per 36-panel pallet (16.2 kW). Small quantity: $162.00 per panel, 15-panel minimum."],
       ["mono_415","Standard 415W monofacial PERC — A1 SolarStore","Pallet-only: Regitec 415W $4,342.32 per 36-panel pallet (14.94 kW). Small quantity: Aptos 415W $189.36 per panel, 10-panel minimum."],
-      ["single_400","Single-purchase 400W monofacial PERC — Alexus Solar / SanTan Solar","Sold individually (no minimum): $145.00 per panel, $0.36/W. Buy exactly the number of panels your array needs."] ] },
+      ["single_400","Single-purchase 400W monofacial PERC — Alexus Solar / SanTan Solar","$145.00 per panel, $0.36/W. Buy exactly the number of panels your array needs. Sold individually for local pickup; SanTan requires at least 10 panels per shipped order. If you need fewer than 10 shipped, see the single-panel alternatives below the results."] ] },
   { key:"install_type", title:"Installation type", options:[
       ["ironridge_ground","High-snow-load ground mount — IronRidge (60 psf)","Rated 60 psf snow, 160 mph wind."],
       ["brightmount","Small budget ground mount — EG4 BrightMount","20–40° tilt, up to 4 panels per kit, surplus."],
@@ -596,7 +623,7 @@ function panelExtrasHtml(){
 function panelOptionBadgeHtml(v){
   const rec = recommendedPanelType(panelLoadKwh());
   return (v === rec ? ' <span class="pill ok recbadge">Recommended for your load</span>' : '') +
-    (v === "single_400" ? ' <span class="pill ok purchasepill">Sold individually (no minimum)</span>' : ' <span class="pill warn purchasepill">Pallet-only, or small quantity below a pallet</span>');
+    (v === "single_400" ? ' <span class="pill ok purchasepill">Sold individually (local pickup; 10-panel minimum to ship)</span>' : ' <span class="pill warn purchasepill">Pallet-only, or small quantity below a pallet</span>');
 }
 
 // Inverter ladder by load band (used only when the user has not named an inverter).
@@ -721,7 +748,7 @@ function squashInv(s){ return normInv(s).replace(/ /g, ""); }
 function resolveInverter(query, catalog){
   const q = normInv(query);
   if (!q) return { status:"none", query:"", item:null };
-  const invs = catalog.filter(p => p.cat === "inverter");
+  const invs = catalog.filter(p => p.cat === "inverter" && !p.alternative_only);
   // exact alias / model / sku match first, then substring either way (query length >= 3)
   let hit = invs.find(p => [p.model, p.sku, p.id].concat(p.aliases || []).some(a => normInv(a) === q || squashInv(a) === squashInv(q)));
   if (!hit && q.length >= 3) {
@@ -1483,6 +1510,22 @@ DESCRIBE.loads = sampleLoads();
 rerender();
 
 // Exposed for testing
+/* Reliability-reviewed alternatives: rendered from CATALOG items flagged alternative_only, plus catalog single-panel listings. */
+(function renderReliabilityAlternatives(){
+  const host = document.getElementById("reliabilityAltList");
+  if (!host) return;
+  const groups = [
+    ["Single-panel purchases (no minimum, ships one panel)", ["renogy_200_single", "richsolar_200_single"]],
+    ["Budget-to-mid-range inverter/chargers (separate MPPT needed)", ["victron_mp2_48_3000", "victron_mp2_48_5000"]]
+  ];
+  host.innerHTML = groups.map(([title, ids]) => '<div class="note" style="margin-top:8px"><strong>' + esc(title) + '</strong></div><ul class="warnlist">' +
+    ids.map(id => { const p = byId(CATALOG, id); return '<li><strong>' + esc(p.model) + '</strong> · SKU ' + esc(p.sku) + ' · ' + money(p.price) + ' · ' + esc(p.seller) + ' · ' + esc(p.stock_label) +
+      (p.reliability_note ? '<div class="note">' + esc(p.reliability_note) + '</div>' : (p.alt_note ? '<div class="note">' + esc(p.alt_note) + '</div>' : '')) +
+      '<div class="buylink"><a href="' + esc(p.affiliate_url || p.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(p.seller) + ' ↗</a></div></li>'; }).join("") + '</ul>').join("") +
+    '<div class="note" style="margin-top:8px">Victron MultiPlus-II units are 120 V inverter/chargers without a built-in solar charge controller, so budget for a separate MPPT (for example Victron SmartSolar MPPT 150/70, $435.20 at Current Connected). 120/240 V split-phase needs two units or an autotransformer. They are listed for comparison only and are not priced into any tier.</div>' +
+    '<div class="note" style="margin-top:6px">Panel note: the Alexus 400W panels recommended below 15 kWh/day are sold individually for local pickup at SanTan Solar, but SanTan requires at least 10 panels per shipped order. For fewer than 10 panels shipped, the single-panel listings above ship one panel at a time.</div>';
+})();
+
 window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
 </script>
 </body>
