@@ -178,8 +178,8 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Type <em>“cabin: fridge, chest freezer, LED lights, Starlink”</em> into Describe Your Load. The tool recognizes 4 loads totaling <strong>4.10 kWh/day</strong> and 430 W of running load, a light load.</p>
-  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (1 × EG4 WallMount Indoor 314Ah 16 kWh in every tier; auto-selected from the reliability-reviewed catalog as the lowest-cost proven UL 1973 self-heated fit at 15.4 kWh, while all 14 ranked batteries stay browsable below the tier totals), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 9 × Renogy 200W N-Type panels ($179.99 each, RSP200DC-US, ships one panel at a time; dynamically auto-selected as the lowest-cost reliability-reviewed panel purchase at 4.10 kWh/day, while all 22 ranked panels stay browsable below), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
-  <p>Equipment totals: <strong>Budget $9,430.88</strong> · <strong>Mid-Range $11,869.86</strong> · <strong>Premium $15,518.87</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
+  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (1 × EG4 WallMount Indoor 314Ah 16 kWh in every tier; auto-selected as the lowest-cost proven UL 1973 self-heated fit, with all 14 ranked batteries browsable below), a light-load generator (WEN DF280iX dual-fuel for Budget feeding the 120V 3000EHV-48 directly; Champion 201319 dual-fuel electric-start + EG4 Chargeverter Plus for Mid-Range; Honda EU2200i + EG4 Chargeverter Plus for Premium, with all 18 ranked generators &amp; 48V chargers browsable below), 9 × Renogy 200W N-Type panels ($179.99 each, RSP200DC-US, ships one panel at a time; with all 22 ranked panels browsable below), and the properly sized 12-panel IronRidge XR1000 high-quality ground mount kit ($2,093.99; with Economy ground and Roof mount options plus all 12 ranked mounts browsable below).</p>
+  <p>Equipment totals: <strong>Budget $8,633.87</strong> · <strong>Mid-Range $10,853.88</strong> · <strong>Premium $14,742.89</strong>. Heavier loads and larger battery banks automatically step up the inverter, battery bank, generator, solar panels and mount.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -228,6 +228,20 @@
       <p class="note" style="margin-top:6px">Grade A new LiFePO4 cells only, checked Dec 19, 2026, ranked lowest to highest unit price across Drop-in, Server-Rack, Wall-Mount, and Floor-Standing form factors. Reliability standings come from the Solar Hardware Quality Review audit and DIY Solar Forum / warranty checks. Only proven, UL-listed, self-heated models are eligible for automatic cold-weather off-grid selection (new or watch-list units stay browse-only).</p>
       <div class="batt-filter-bar" id="batteryFilterBar" role="group" aria-label="Filter batteries by form factor"></div>
       <div class="batt-grid" id="batteryCatalogList"></div>
+    </details>
+
+    <details class="card battery-catalog generator-catalog" id="generatorCatalog">
+      <summary id="generatorCatalogSummary">Browse all 18 ranked backup generators &amp; 48V chargers (lowest to highest price)</summary>
+      <p class="note" style="margin-top:6px">Backup generators and 48V isolation chargers checked Dec 19, 2026, ranked lowest to highest listing price across Portable Inverter, Home Standby, and 48V DC / Charger categories. Dynamic sizing selects across four load bands and automatically steps up when a larger battery bank needs faster recharge. Estimated recharge hours below assume ~85% AC-to-DC charging efficiency into your current usable battery bank.</p>
+      <div class="batt-filter-bar" id="generatorFilterBar" role="group" aria-label="Filter generators by category"></div>
+      <div class="batt-grid" id="generatorCatalogList"></div>
+    </details>
+
+    <details class="card battery-catalog mount-catalog" id="mountCatalog">
+      <summary id="mountCatalogSummary">Browse all 12 ranked solar mounts (lowest to highest price)</summary>
+      <p class="note" style="margin-top:6px">Reliability-reviewed solar racking checked Dec 19, 2026, ranked lowest to highest starting price across Economy Ground, High-Quality Ground, Pole Mount, and Roof Mount categories. Each card calculates the kit count and hardware total for your current array size and lists local balance-of-materials items (steel pipe, concrete, ballast, or conduit) not included in hardware-only kits.</p>
+      <div class="batt-filter-bar" id="mountFilterBar" role="group" aria-label="Filter solar mounts by category"></div>
+      <div class="batt-grid" id="mountCatalogList"></div>
     </details>
 
     <h2>Compatibility notes and warnings</h2>
@@ -434,40 +448,155 @@ const CATALOG = [
     reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
     reliability_note:"Best-value high-reliability fit in mid-bank sweet spots (14.3–16 kWh or 28.6–32 kWh nominal) where 1–2 × 16 kWh self-heated UL 1973 packs save $1,895–$2,510 over stepping up to an extra 14.3 kWh pack; backed by Signature Solar 10-year warranty." },
 
-  { id:"generac_guardian_14kw_7223", cat:"generator", brand:"Generac", model:"Generac Guardian 14kW standby generator (WiFi, LP/NG, air-cooled)", sku:"7223 / G0072230",
-    kw:14, seller:"Service Electric Supply", price:4807.73,
-    url:"https://www.servelectric.com/buy/product/GENERAC-7223/3352697", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (checked Dec 19, 2026)", checked_at:"2026-12-19",
-    alt_note:"Generac lists MSRP starting at $4,569. Alternative verified in stock: Generac 14kW cellular standby 7258 at Abt, $4,799 (https://www.abt.com/Generac-14kW-Cellular-Air-Cooled-Standby-Generator-in-Gray-7258/p/235313.html). Cold-weather kits: G0071010 battery pad heater, G0071020 oil heater, G0071032 breather heater (fit listed for units built 2008-2025; confirm fit)." },
+  // ---- Backup generators & 48V chargers (audited Dec 19, 2026) ----
+  { id:"wen_df280ix", cat:"generator", gen_group:"portable", brand:"WEN", model:"WEN DF280iX dual-fuel portable inverter generator (120V, gas/LP, recoil start; 2,250 W gas / 2,000 W LP)", sku:"DF280iX",
+    kw:2.25, lp_kw:2.0, charge_kw:1.8, voltage:"120V", thd:"<1.2%", start_type:"Recoil", offgrid_warranty:"Portable consumer",
+    seller:"WEN Products", price:479.99,
+    url:"https://wenproducts.com/products/wen-df280ix-2800-watt-dual-fuel-inverter-generator-quiet-portable-and-lightweight-with-fuel-shut-off-and-co-watchdog", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Lowest-cost verified dual-fuel inverter generator (<1.2% THD). Propane option avoids stale gasoline in winter storage; 20-lb LP tanks lose vapor pressure in deep cold so plan on larger cylinders or sheltered LP supply." },
 
-  { id:"generac_2wire_g0071090", cat:"generator", brand:"Generac", model:"Generac 2-Wire Start Kit", sku:"G0071090 / 7109",
+  { id:"ruixu_charger100", cat:"generator", gen_group:"dc_charger", brand:"RUiXU", model:"RUiXU CHARGER100 48V 100A battery charger (90–264 VAC, up to 6 kW @240V / 3 kW @120V, dry-contact auto-start)", sku:"CHARGER100",
+    kw:6.0, lp_kw:null, charge_kw:5.5, voltage:"48V DC out / 120-240V AC in", thd:"N/A (48V DC charger)", start_type:"Dry-contact 2-wire (NO/NC/C)", offgrid_warranty:"Consumer warranty",
+    seller:"ShopSolar", price:539.00,
+    url:"https://shopsolarkits.com/products/ruixu-charger100", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
+    reliability_note:"Value 48V isolation charger alternative ($402 less than Chargeverter Plus): 94% efficiency at 240V, CAN BMS support, dry-contact auto-start. Thinner long-term owner track record than EG4 Chargeverter." },
+
+  { id:"generac_gp2500i_8251", cat:"generator", gen_group:"portable", brand:"Generac", model:"Generac GP2500i portable inverter generator (120V, gasoline, recoil start; 2,500 starting / 2,200 running W)", sku:"8251",
+    kw:2.2, lp_kw:null, charge_kw:1.8, voltage:"120V", thd:"Low THD inverter", start_type:"Recoil", offgrid_warranty:"Portable consumer",
+    seller:"Tool Nut", price:649.00,
+    url:"https://www.toolnut.com/products/generac-power-systems-gp2500i-2500-watt-portable-inverter-generator-w-cosense-technology", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
+    reliability_note:"Established-brand 120V gasoline inverter generator; browse alternative to WEN DF280iX if you prefer Generac dealer support over dual-fuel propane capability." },
+
+  { id:"wen_df480ix", cat:"generator", gen_group:"portable", brand:"WEN", model:"WEN DF480iX dual-fuel portable inverter generator (120V, gas/LP, electric + recoil start; 4,000 W gas / 3,600 W LP)", sku:"DF480iX",
+    kw:4.0, lp_kw:3.6, charge_kw:3.0, voltage:"120V", thd:"<1.2%", start_type:"Electric + recoil", offgrid_warranty:"Portable consumer",
+    seller:"WEN Products", price:749.99,
+    url:"https://wenproducts.com/products/wen-df480ix-quiet-and-lightweight-4800-watt-dual-fuel-rv-ready-electric-start-portable-inverter-generator-with-fuel-shut-off-and-co-watchdog", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
+    reliability_note:"High-output 120V dual-fuel inverter with electric start and <1.2% THD; strong browse option for small cabins that occasionally run heavier 120V loads." },
+
+  { id:"eg4_chargeverter_plus", cat:"generator", gen_group:"dc_charger", brand:"EG4", model:"EG4 Chargeverter Plus 48V 100A battery charger (90–264 VAC, 5.12 kW @240V / 50A @120V, IP54, UL 1012)", sku:"1510978",
+    kw:5.12, lp_kw:null, charge_kw:5.12, voltage:"48V DC out / 120-240V AC in", thd:"N/A (48V DC charger)", start_type:"Dry-contact 2-wire with warm-up/cool-down", offgrid_warranty:"3-yr warranty (indoor)",
+    seller:"Off Grid Source", price:941.00,
+    url:"https://www.offgridsource.com/products/eg4-chargeverter-plus", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Default 48V isolation charger: isolates generator THD from the inverter, accepts 120V or 240V AC, rated to -40°F operating, UL 1012, CAN/RS485 and 2-wire generator auto-start (replaces limited-stock Chargeverter-GC)." },
+
+  { id:"champion_201319", cat:"generator", gen_group:"portable", brand:"Champion", model:"Champion 4500W dual-fuel portable inverter generator (120V, gas/LP, electric start; 3,500 W gas / 3,150 W LP)", sku:"201319",
+    kw:3.5, lp_kw:3.15, charge_kw:2.8, voltage:"120V", thd:"<3%", start_type:"Electric start", offgrid_warranty:"Portable consumer (3-yr)",
+    seller:"SuperGen Products", price:959.00,
+    url:"https://www.supergenproducts.com/product/201319-4500w-champion-electric-start-dual-fuel-inverter-with-co-shield/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Mid-Range light-load pick: dual-fuel propane/gasoline with electric start, <3% THD, 3-year warranty, and broad Champion parts availability." },
+
+  { id:"honda_eu2200i", cat:"generator", gen_group:"portable", brand:"Honda", model:"Honda EU2200i portable inverter generator (120V, gasoline, recoil start; 2,200 starting / 1,800 running W)", sku:"EU2200iTAN4",
+    kw:1.8, lp_kw:null, charge_kw:1.6, voltage:"120V", thd:"Low THD inverter", start_type:"Recoil", offgrid_warranty:"Portable consumer",
+    seller:"Martin's Outdoor", price:1199.00,
+    url:"https://martinsoutdoor.com/products/honda-eu2200", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Premium light-load pick: industry-leading long-term reliability and dealer/parts network. Gasoline-only recoil start; best paired with fresh stabilized fuel and a Chargeverter Plus for 240V inverters." },
+
+  { id:"champion_201537", cat:"generator", gen_group:"portable", brand:"Champion", model:"Champion 8500W tri-fuel wireless-start inverter generator with StartLINK (120/240V, gas/LP/NG; 6,500 W gas / 5,850 W LP)", sku:"201537",
+    kw:6.5, lp_kw:5.85, charge_kw:5.5, voltage:"120/240V", thd:"<3%", start_type:"Electric + wireless remote + StartLINK", offgrid_warranty:"Portable consumer",
+    seller:"SuperGen Products", price:1549.00,
+    url:"https://www.supergenproducts.com/product/201537-champion-ultra-quiet-8500-watt-wireless-remote-start-tri-fuel-inverter-generator-new/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Budget mid-size home pick: 120/240V split-phase clean inverter output (<3% THD), tri-fuel (gas/LP/NG), and wired StartLINK ESS auto-start/stop. Needs outdoor weather shelter, exhaust clearance, and fuel supply." },
+
+  { id:"duromax_xp7000ih", cat:"generator", gen_group:"portable", brand:"DuroMax", model:"DuroMax XP7000iH dual-fuel portable inverter generator (120/240V, gas/LP, remote start; 5,500 W gas / 5,225 W LP)", sku:"XP7000iH",
+    kw:5.5, lp_kw:5.225, charge_kw:5.0, voltage:"120/240V", thd:"Low THD (numeric not stated)", start_type:"Electric + remote + recoil", offgrid_warranty:"Portable consumer",
+    seller:"DuroMax", price:1799.00,
+    url:"https://www.duromaxpower.com/products/duromax-xp7000ih-7000-watt-dual-fuel-portable-digital-inverter-generator", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Mid-Range mid-size home pick: 120/240V dual-fuel inverter with electric and wireless remote start. DuroMax does not publish a numeric THD figure; requires outdoor weather shelter and LP/gas refueling." },
+
+  { id:"duromax_xp9500ih", cat:"generator", gen_group:"portable", brand:"DuroMax", model:"DuroMax XP9500iH dual-fuel portable inverter generator (120/240V, gas/LP, remote start; 7,600 W gas / 7,200 W LP)", sku:"XP9500iH",
+    kw:7.6, lp_kw:7.2, charge_kw:6.8, voltage:"120/240V", thd:"Low THD (numeric not stated)", start_type:"Electric + remote + recoil", offgrid_warranty:"Portable consumer",
+    seller:"DuroMax", price:1999.00,
+    url:"https://www.duromaxpower.com/products/duromax-xp9500ih-9500-watt-dual-fuel-portable-digital-inverter-generator", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Budget large-home pick: 7.2 kW LP / 7.6 kW gas 120/240V dual-fuel inverter for faster recharge of 50–100+ kWh banks. Numeric THD not published; plan on weather-protected outdoor enclosure and LP tank supply." },
+
+  { id:"champion_85kw_100199", cat:"generator", gen_group:"standby", brand:"Champion", model:"Champion 8.5kW home standby generator (LP/NG, 120/240V split-phase, 24V start rated to -22°F)", sku:"100199",
+    kw:8.5, lp_kw:8.5, charge_kw:7.5, voltage:"120/240V", thd:"<5%", start_type:"Auto standby (2-wire unconfirmed)", offgrid_warranty:"Excluded off-grid",
+    seller:"NoOutage.com", price:2469.00,
+    url:"https://www.nooutage.com/100199.htm", affiliate_url:null,
+    stock:"listed", stock_label:"Listed for sale", checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch", auto_eligible:false,
+    reliability_note:"Browse-only: lowest-cost permanently installed standby with -22°F 24V starting, but Champion's warranty excludes prime power including solar/off-grid, and 2-wire start is not factory-documented. Needs two 12V batteries." },
+
+  { id:"duromax_xp11000ih", cat:"generator", gen_group:"portable", brand:"DuroMax", model:"DuroMax XP11000iH dual-fuel portable inverter generator (120/240V, gas/LP, remote start; 9,000 W gas / 8,550 W LP)", sku:"XP11000iH",
+    kw:9.0, lp_kw:8.55, charge_kw:8.0, voltage:"120/240V", thd:"Low THD (numeric not stated)", start_type:"Electric + remote + recoil", offgrid_warranty:"Portable consumer",
+    seller:"DuroMax", price:2599.00,
+    url:"https://www.duromaxpower.com/products/duromax-xp11000ih-11000-watt-dual-fuel-portable-digital-inverter-generator", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Largest in-stock 120/240V dual-fuel inverter under $3,000 (8.55 kW LP / 9.0 kW gas). Fits large banks via GEN port or Chargeverter Plus; numeric THD not published; needs outdoor shelter and refueling." },
+
+  { id:"generac_guardian_14kw_7223", cat:"generator", gen_group:"standby", brand:"Generac", model:"Generac Guardian 14kW standby generator (WiFi, LP/NG, air-cooled)", sku:"7223 / G0072230",
+    kw:14, lp_kw:14, charge_kw:12.0, voltage:"120/240V", thd:"<5% True Power", start_type:"Auto (2-wire via G0071090 kit)", offgrid_warranty:"Compromised off-grid",
+    seller:"Service Electric Supply", price:4807.73,
+    url:"https://www.servelectric.com/buy/product/GENERAC-7223/3352697", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch (warranty)", auto_eligible:false,
+    reliability_note:"Widely used off-grid with the G0071090 2-wire start kit ($25.99), but Generac states prime-power and off-grid battery charging compromises the Guardian warranty. Kept browse-only; Kohler 14RCA holds the Premium auto slot." },
+
+  { id:"generac_2wire_g0071090", cat:"generator", accessory:true, brand:"Generac", model:"Generac 2-Wire Start Kit", sku:"G0071090 / 7109",
     seller:"GenSys Parts", price:25.99,
     url:"https://www.gensysparts.com/generac-2-wire-start-kit-7109/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19" },
 
-  { id:"generac_gp2500i_8251", cat:"generator", brand:"Generac", model:"Generac GP2500i portable inverter generator (120V, gasoline, recoil start; 2,500 starting / 2,200 running W)", sku:"8251",
-    kw:2.2, seller:"Tool Nut", price:649.00,
-    url:"https://www.toolnut.com/products/generac-power-systems-gp2500i-2500-watt-portable-inverter-generator-w-cosense-technology", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock, ships online from manufacturer (checked Dec 19, 2026)", checked_at:"2026-12-19",
-    alt_note:"Order online with free shipping on most orders. Replaces the Predator 2500W (72010), which Harbor Freight sells in-store only." },
+  { id:"kohler_14rca_qs6", cat:"generator", gen_group:"standby", brand:"Kohler", model:"Kohler 14RCA-QS6 14kW home standby generator (LP/NG, 120/240V, explicit off-grid warranty)", sku:"14RCA-QS6",
+    kw:14, lp_kw:14, charge_kw:12.0, voltage:"120/240V", thd:"Ultra-low harmonic", start_type:"Auto (2-wire via RDC2 / dry contact)", offgrid_warranty:"Allowed: 18 mo / 1,000 hr off-grid",
+    seller:"Mowers at Jacks", price:4999.00,
+    url:"https://www.mowersatjacks.com/product-details/kohler/14rcaqs6", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Premium standby auto-pick: one of the only consumer-buyable AC standbys with an explicit off-grid warranty (18 months / 1,000 hours), 14 kW LP / 12 kW NG, ultra-low harmonic distortion, and 2-wire start capability (confirm wiring with dealer; add Kohler cold-weather kit for sub-zero winters)." },
 
-  { id:"honda_eu2200i", cat:"generator", brand:"Honda", model:"Honda EU2200i inverter generator (120V, gasoline, recoil start; 2,200 starting / 1,800 running W)", sku:"EU2200iTAN4",
-    kw:1.8, seller:"Martin's Outdoor", price:1199.00,
-    url:"https://martinsoutdoor.com/products/honda-eu2200", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (checked Dec 19, 2026)", checked_at:"2026-12-19",
-    alt_note:"Honda MSRP $1,199. Companion model EU2200iTAN has a 30A outlet for parallel use." },
+  { id:"generac_18kw_7259", cat:"generator", gen_group:"standby", brand:"Generac", model:"Generac Guardian 18kW standby generator (LP/NG, 120/240V, air-cooled)", sku:"7259",
+    kw:18, lp_kw:18, charge_kw:15.0, voltage:"120/240V", thd:"<5% True Power", start_type:"Auto (2-wire via G0071090 kit)", offgrid_warranty:"Compromised off-grid",
+    seller:"Norwall", price:5599.00,
+    url:"https://norwall.com/products/generac-18kw-home-standby-generator-7259/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch (warranty)", auto_eligible:true,
+    reliability_note:"Heavy-load Mid-Range standby (18 kW LP / 17 kW NG) for 45+ kWh/day all-electric homes where no off-grid-warranted 18–22 kW standby is confirmed. Warranty caveat: Generac compromises warranty for off-grid battery charging; add cold-weather kit for sub-zero winters." },
 
-  { id:"eg4_chargeverter_gc", cat:"generator", brand:"EG4", model:"EG4 Chargeverter-GC 48V 100A battery charger (120/208/240V AC input, charges the battery directly)", sku:"EG4CV48V100AV3",
-    seller:"Current Connected", price:1088.98,
-    url:"https://www.currentconnected.com/product/eg4-chargeverter-v2-48v-100a-battery-charger", affiliate_url:null,
-    stock:"limited", stock_label:"Limited stock, 6 units (checked Dec 19, 2026)", checked_at:"2026-12-19",
-    alt_note:"Signature Solar now lists the newer EG4 Chargeverter Plus (SKU 1510978) at $624.99, out of stock on Dec 19, 2026. A 120V cord for the GC is sold separately (Signature Solar SKU 1511083, $21.99). Reliability watch: GC is limited stock and its Signature Solar listing is gone; successor Chargeverter Plus (1510978) was out of stock Dec 19, 2026." },
+  { id:"kohler_12res_qs11", cat:"generator", gen_group:"standby", brand:"Kohler", model:"Kohler 12RES-QS11 12kW home standby generator (LP/NG, 120/240V, explicit off-grid warranty)", sku:"12RES-QS11",
+    kw:12, lp_kw:12, charge_kw:10.4, voltage:"120/240V", thd:"Ultra-low harmonic", start_type:"Auto (2-wire via controller / ATS)", offgrid_warranty:"Allowed: 18 mo / 1,000 hr off-grid",
+    seller:"Mowers at Jacks", price:5659.00,
+    url:"https://www.mowersatjacks.com/product-details/kohler/12resqs11", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Explicit 18-month / 1,000-hour off-grid warranty, 12 kW LP / 10.4 kW NG, ultra-low harmonic output. Kohler 14RCA-QS6 currently costs less ($4,999) for higher output, so 14RCA is auto-selected while 12RES stays available here." },
 
-  { id:"champion_85kw_100199", cat:"generator", brand:"Champion", model:"Champion 8.5kW home standby generator (LP/NG, 120/240V split-phase, 24V start rated to -22°F)", sku:"100199",
-    kw:8.5, seller:"NoOutage.com", price:2469.00,
-    url:"https://www.nooutage.com/100199.htm", affiliate_url:null,
-    stock:"listed", stock_label:"Listed for sale (seller price updated Dec 4, 2026)", checked_at:"2026-12-19",
-    alt_note:"Generator only, no transfer switch. Needs two 12V starting batteries (not included). Larger Champion 12.5kW 100136 is $3,103 at the same seller." },
+  { id:"kohler_6vsg_qs21", cat:"generator", gen_group:"dc_charger", brand:"Kohler", model:"Kohler 6VSG-QS21 6kW variable-speed 48V DC battery-charging generator (LP/NG, auto-start)", sku:"6VSG-QS21",
+    kw:6.0, lp_kw:6.0, charge_kw:6.0, voltage:"48V DC", thd:"N/A (48V DC direct)", start_type:"Auto on low battery voltage", offgrid_warranty:"Allowed: 18 mo / 1,000 hr off-grid",
+    seller:"GenSys Parts", price:5699.00,
+    url:"https://www.gensysparts.com/kohler-6vsg-6kw-variable-speed-48-volt-dc-generator-6vsg-qs21/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
+    reliability_note:"Dedicated 48V DC off-grid charging generator that charges batteries directly without inverter AC-input limits, backed by Kohler's 18-month / 1,000-hour off-grid warranty. Browse-only due to high $/kW." },
+
+  { id:"generac_22kw_7260", cat:"generator", gen_group:"standby", brand:"Generac", model:"Generac Next-Gen 22kW standby generator (LP/NG, 120/240V, air-cooled)", sku:"7260",
+    kw:22, lp_kw:22, charge_kw:18.0, voltage:"120/240V", thd:"<5% True Power", start_type:"Auto (2-wire via G0071090 kit)", offgrid_warranty:"Compromised off-grid",
+    seller:"Norwall", price:6189.00,
+    url:"https://norwall.com/products/generac-next-gen-22kw-home-standby-generator-7260/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch (warranty)", auto_eligible:true,
+    reliability_note:"Heavy-load Premium standby (22 kW LP / 21 kW NG) for 45–60 kWh/day all-electric homes and 130+ kWh banks. Warranty caveat: Generac compromises warranty for off-grid battery charging; add cold-weather kit for sub-zero winters." },
 
   { id:"solarspace_580_pallet", cat:"panel", brand:"SolarSpace", model:"SolarSpace 580W bifacial pallet (36 panels, 20.88 kW)", sku:"SS8-72HD-580-N",
     watts:580, panels:36, min_order:1, warranty:"12-yr product / 30-yr output", seller:"A1 SolarStore", price:5612.40,
@@ -638,46 +767,221 @@ const CATALOG = [
     reliability_tier:"watch", reliability_label:"Comparison-only", auto_eligible:false,
     reliability_note:"Comparison-only: true single 400W panel that ships alone (unlike 10-panel minimums), but poor $/W ($1.25/W) and minor BougeRV QC/support caveat." },
 
-  { id:"ironridge_gm_36", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 36 panels (pipe not included)", sku:"IR-GM-36P (36-panel size)",
-    panels:36, snow_psf:60, seller:"RockSolar", price:5879.99,
+  // ---- Solar mounting systems (audited Dec 19, 2026) ----
+  { id:"ironridge_gm_8", cat:"mount", mount_group:"high_quality_ground", mount_family:"ironridge_xr1000", catalog_primary:true, brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 8 panels (pipe not included)", sku:"IR-GM-08P",
+    panels:8, snow_psf:60, wind_mph:160, snow_wind:"60 psf snow / 160 mph wind",
+    hidden_bom:"Local 3\" Sch 40 galvanized steel pipe + concrete footings (or ground screws); high snow may need diagonal braces (GM-DB3).",
+    seller:"RockSolar", price:1465.99,
     url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
     stock:"available", stock_label:"Available", checked_at:"2026-12-19",
-    alt_note:"Smaller sizes: 16 panels $2,721.99; 20 panels $3,350.99; 24 panels $3,994.99; 32 panels $5,251.99." },
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Engineered high-snow ground mount available in 8, 12, 16, 20, 24, 28, 32, 36, and 40-panel kits (fits panels up to 2278×1134 mm). Auto-selected for High-quality ground mount." },
 
-  { id:"ironridge_gm_16", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 16 panels (pipe not included)", sku:"IR-GM-16P",
-    panels:16, snow_psf:60, seller:"RockSolar", price:2721.99,
+  { id:"ironridge_gm_12", cat:"mount", mount_group:"high_quality_ground", mount_family:"ironridge_xr1000", catalog_grouped:true, brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 12 panels (pipe not included)", sku:"IR-GM-12P",
+    panels:12, snow_psf:60, wind_mph:160, snow_wind:"60 psf snow / 160 mph wind",
+    hidden_bom:"Local 3\" Sch 40 galvanized steel pipe + concrete footings.",
+    seller:"RockSolar", price:2093.99,
     url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
-    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true },
 
-  { id:"ironridge_gm_20", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 20 panels (pipe not included)", sku:"IR-GM-20P",
-    panels:20, snow_psf:60, seller:"RockSolar", price:3350.99,
+  { id:"ironridge_gm_16", cat:"mount", mount_group:"high_quality_ground", mount_family:"ironridge_xr1000", catalog_grouped:true, brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 16 panels (pipe not included)", sku:"IR-GM-16P",
+    panels:16, snow_psf:60, wind_mph:160, snow_wind:"60 psf snow / 160 mph wind",
+    hidden_bom:"Local 3\" Sch 40 galvanized steel pipe + concrete footings.",
+    seller:"RockSolar", price:2721.99,
     url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
-    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true },
 
-  { id:"ironridge_gm_24", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 24 panels (pipe not included)", sku:"IR-GM-24P",
-    panels:24, snow_psf:60, seller:"RockSolar", price:3994.99,
+  { id:"ironridge_gm_20", cat:"mount", mount_group:"high_quality_ground", mount_family:"ironridge_xr1000", catalog_grouped:true, brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 20 panels (pipe not included)", sku:"IR-GM-20P",
+    panels:20, snow_psf:60, wind_mph:160, snow_wind:"60 psf snow / 160 mph wind",
+    hidden_bom:"Local 3\" Sch 40 galvanized steel pipe + concrete footings.",
+    seller:"RockSolar", price:3350.99,
     url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
-    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true },
 
-  { id:"ironridge_gm_28", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 28 panels (pipe not included)", sku:"IR-GM-28P",
-    panels:28, snow_psf:60, seller:"RockSolar", price:4622.99,
+  { id:"ironridge_gm_24", cat:"mount", mount_group:"high_quality_ground", mount_family:"ironridge_xr1000", catalog_grouped:true, brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 24 panels (pipe not included)", sku:"IR-GM-24P",
+    panels:24, snow_psf:60, wind_mph:160, snow_wind:"60 psf snow / 160 mph wind",
+    hidden_bom:"Local 3\" Sch 40 galvanized steel pipe + concrete footings.",
+    seller:"RockSolar", price:3994.99,
     url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
-    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true },
 
-  { id:"ironridge_gm_32", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 32 panels (pipe not included)", sku:"IR-GM-32P",
-    panels:32, snow_psf:60, seller:"RockSolar", price:5251.99,
+  { id:"ironridge_gm_28", cat:"mount", mount_group:"high_quality_ground", mount_family:"ironridge_xr1000", catalog_grouped:true, brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 28 panels (pipe not included)", sku:"IR-GM-28P",
+    panels:28, snow_psf:60, wind_mph:160, snow_wind:"60 psf snow / 160 mph wind",
+    hidden_bom:"Local 3\" Sch 40 galvanized steel pipe + concrete footings.",
+    seller:"RockSolar", price:4622.99,
     url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
-    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true },
 
-  { id:"ironridge_gm_40", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 40 panels (pipe not included)", sku:"IR-GM-40P",
-    panels:40, snow_psf:60, seller:"RockSolar", price:6507.99,
+  { id:"ironridge_gm_32", cat:"mount", mount_group:"high_quality_ground", mount_family:"ironridge_xr1000", catalog_grouped:true, brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 32 panels (pipe not included)", sku:"IR-GM-32P",
+    panels:32, snow_psf:60, wind_mph:160, snow_wind:"60 psf snow / 160 mph wind",
+    hidden_bom:"Local 3\" Sch 40 galvanized steel pipe + concrete footings.",
+    seller:"RockSolar", price:5251.99,
     url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
-    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true },
 
-  { id:"eg4_brightmount", cat:"mount", brand:"EG4", model:"EG4 BrightMount V2.1 ground mount (3–4 panels per kit)", sku:"BrightMount V2.1",
-    panels:4, seller:"SanTan Solar", price:299.00,
+  { id:"ironridge_gm_36", cat:"mount", mount_group:"high_quality_ground", mount_family:"ironridge_xr1000", catalog_grouped:true, brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 36 panels (pipe not included)", sku:"IR-GM-36P",
+    panels:36, snow_psf:60, wind_mph:160, snow_wind:"60 psf snow / 160 mph wind",
+    hidden_bom:"Local 3\" Sch 40 galvanized steel pipe + concrete footings.",
+    seller:"RockSolar", price:5879.99,
+    url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true },
+
+  { id:"ironridge_gm_40", cat:"mount", mount_group:"high_quality_ground", mount_family:"ironridge_xr1000", catalog_grouped:true, brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 40 panels (pipe not included)", sku:"IR-GM-40P",
+    panels:40, snow_psf:60, wind_mph:160, snow_wind:"60 psf snow / 160 mph wind",
+    hidden_bom:"Local 3\" Sch 40 galvanized steel pipe + concrete footings.",
+    seller:"RockSolar", price:6507.99,
+    url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true },
+
+  { id:"integrarack_ir30", cat:"mount", mount_group:"economy_ground", mount_family:"integrarack_ir30", catalog_primary:true, brand:"IntegraRack", model:"IntegraRack IR-30 BallastRack fixed 30° ground mount (per frame; n+1 frames per row)", sku:"IR-30",
+    panels:1, frame_plus_one:true, snow_psf:100, wind_mph:150, snow_wind:"100 psf snow / 150 mph wind",
+    hidden_bom:"Needs anchoring: EarthBallast kit (~$99.99 per 12 frames + local gravel/fill) or EarthScrew ground screws + local 1\" EMT conduit to join frames. No concrete required.",
+    seller:"ShopSolar", price:125.00,
+    url:"https://shopsolarkits.com/products/integrarack-ir-30-ballastrack-solar-module-rack", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Auto-selected for Economy ground mount: lowest-cost reliability-reviewed ground mount across small and large arrays, fits any panel size up to 700 W, rated 100 psf / 150 mph, ships ground parcel with no concrete footings." },
+
+  { id:"integrarack_ir40fsa", cat:"mount", mount_group:"economy_ground", mount_family:"integrarack_ir40fsa", catalog_primary:true, brand:"IntegraRack", model:"IntegraRack IR-40FSA fixed-adjustable 15–40° BallastRack (per frame; n+1 frames per row)", sku:"IR-40FSA",
+    panels:1, frame_plus_one:true, snow_psf:100, wind_mph:160, snow_wind:"100 psf snow / 160 mph wind",
+    hidden_bom:"Needs EarthBallast kit (~$99.99 per 12 frames + fill) or ground screws + local 1\" EMT conduit. Fits panels up to 24 sq ft.",
+    seller:"Current Connected", price:140.00,
+    url:"https://www.currentconnected.com/product/integrarack-ir-40fsa-ballastrack-fixed-adjustable-angle-solar-module-rack", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
+    reliability_note:"Browse-only: steeper 40° tilt sheds snow better than the 30° IR-30 at a modest cost increase; rated 100 psf snow / 160 mph wind." },
+
+  { id:"chikousa_lawn_lizard", cat:"mount", mount_group:"high_quality_ground", mount_family:"chikousa_lawn_lizard", catalog_primary:true, brand:"ChikoUSA", model:"ChikoUSA Lawn Lizard Extreme Weather 20–45° seasonal-tilt ground mount (per leg; 2 legs/panel)", sku:"1615102",
+    panels:0.5, legs_per_panel:2, snow_psf:100, wind_mph:185, snow_wind:"100 psf snow / 185 mph wind (PE-stamped)",
+    hidden_bom:"Ground screws sold separately ($35–$70 each, 2 per panel, adding ~$70–$140/panel).",
+    seller:"ShopSolar", price:192.00,
+    url:"https://shopsolarkits.com/products/chikousa-lawn-lizard-adjustable-ground-mount-standard", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
+    reliability_note:"Browse-only Premium seasonal-tilt option: PE-stamped in all 50 states, 25-year warranty, 185 mph / 100 psf, but $384/panel before ground screws makes it costly." },
+
+  { id:"integrarack_ir45asaa", cat:"mount", mount_group:"economy_ground", mount_family:"integrarack_ir45asaa", catalog_primary:true, brand:"IntegraRack", model:"IntegraRack IR-45ASAA seasonally adjustable 15–45° BallastRack (aluminum, per frame; n+1 frames)", sku:"IR-45ASAA",
+    panels:1, frame_plus_one:true, snow_psf:100, wind_mph:200, snow_wind:"100 psf snow / 200 mph wind · UL 2703",
+    hidden_bom:"Needs EarthBallast kit (~$99.99 per 12 frames + fill) or ground screws + local 1\" EMT conduit. Fits panels up to ~550 W / 28 sq ft.",
+    seller:"The Solar Store", price:199.99,
+    url:"https://thesolarstore.com/products/integrarack-ir-45asaa-ballastrack%E2%84%A2-seasonably-adjustable-solar-module-rack-aircraft-grade-aluminum", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
+    reliability_note:"Browse-only cold-climate seasonal-tilt option: 3-ft ground clearance and 45° winter tilt help shed snow, 25-year warranty, 200 mph / 100 psf." },
+
+  { id:"eg4_brightmount", cat:"mount", mount_group:"economy_ground", mount_family:"eg4_brightmount", catalog_primary:true, brand:"EG4", model:"EG4 BrightMount V2.1 ground mount (3–4 panels per kit, surplus)", sku:"BrightMount V2.1",
+    panels:4, snow_psf:null, wind_mph:null, snow_wind:"20–40° tilt (surplus; no EG4 10-yr warranty)",
+    hidden_bom:"Needs local concrete pads/piers or ballast anchors; 20–40° tilt is shallow for heavy snow shedding.",
+    seller:"SanTan Solar", price:299.00,
     url:"https://www.santansolar.com/product/eg4-brightmount-v2-1-groundmount-with-extensions-3-4-panels/", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (surplus)", checked_at:"2026-12-19" },
+    stock:"in_stock", stock_label:"In stock (surplus)", checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch (surplus)", auto_eligible:false,
+    reliability_note:"Lowest-cost hardware per panel for mild climates, but surplus listing carries no EG4 10-year warranty (SanTan guarantees through installation) and 20–40° tilt sheds heavy snow poorly." },
+
+  { id:"tamarack_uni_pgrm_2", cat:"mount", mount_group:"pole_mount", mount_family:"tamarack_uni_pgrm", catalog_primary:true, brand:"Tamarack", model:"Tamarack UNI-PGRM portrait top-of-pole mount (2–6 panels, 72–96\" modules, 0–90° tilt)", sku:"UNI-PGRM-2P1-47",
+    panels:2, snow_psf:100, wind_mph:150, snow_wind:"Up to 100 psf snow / 150 mph wind (config dependent)",
+    hidden_bom:"Buyer supplies local 4\" Sch 40 vertical steel pole, 3\" Sch 40 horizontal beam, and frost-depth concrete footing. UPS-shippable hardware.",
+    seller:"ShopSolar", price:372.50,
+    url:"https://shopsolarkits.com/products/tamarack-pgrm-top-of-pole-portrait-mount", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Auto-selected for Pole mount: steep snow shedding and one-person seasonal tilt (0–90°), up to 150 mph / 100 psf. 2-mod $372.50, 4-mod $537.50 (1 post) / $674.38 (2 posts), 6-mod $831.25 (scales to multiple poles for >6 panels). Local 4\" Sch 40 steel pole, 3\" horizontal beam, and concrete footing required." },
+
+  { id:"tamarack_uni_pgrm_4", cat:"mount", mount_group:"pole_mount", mount_family:"tamarack_uni_pgrm", catalog_grouped:true, brand:"Tamarack", model:"Tamarack UNI-PGRM portrait top-of-pole mount (4 panels, 1 post)", sku:"UNI-PGRM-4P1-47",
+    panels:4, snow_psf:100, wind_mph:150, seller:"ShopSolar", price:537.50,
+    url:"https://shopsolarkits.com/products/tamarack-pgrm-top-of-pole-portrait-mount", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19", reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:false },
+
+  { id:"tamarack_uni_pgrm_6", cat:"mount", mount_group:"pole_mount", mount_family:"tamarack_uni_pgrm", catalog_grouped:true, brand:"Tamarack", model:"Tamarack UNI-PGRM portrait top-of-pole mount (6 panels, 2 posts)", sku:"UNI-PGRM-6P2-47",
+    panels:6, snow_psf:100, wind_mph:150, seller:"ShopSolar", price:831.25,
+    url:"https://shopsolarkits.com/products/tamarack-pgrm-top-of-pole-portrait-mount", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19", reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:false },
+
+  { id:"rocksolar_metal_roof_4", cat:"mount", mount_group:"roof_mount", mount_family:"rocksolar_metal_roof", catalog_primary:true, brand:"RockSolar / S-5!", model:"RockSolar Complete Railless Metal Roof Mount Package (S-5! clamps + PVKIT grabs, 4–16+ panels)", sku:"RS-METAL-04P",
+    panels:4, snow_psf:null, wind_mph:null, snow_wind:"Per S-5! engineering (roof structure governs)",
+    hidden_bom:"Buyer emails roof profile for custom S-5! clamp match (price can vary ±10%). Standing-seam clamps require zero roof penetrations.",
+    seller:"RockSolar", price:399.99,
+    url:"https://rocksolar.io/products/railless-metal-roof-mount-solar-panel", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Auto-selected for Roof mount (Standing-seam / ribbed metal roof): S-5! railless clamp + PVKIT hardware (4-panel $399.99, 8-panel $649.99, 16-panel $1,149.99). Buyer emails roof profile for clamp match; final price can vary ±10%." },
+
+  { id:"rocksolar_metal_roof_8", cat:"mount", mount_group:"roof_mount", mount_family:"rocksolar_metal_roof", catalog_grouped:true, brand:"RockSolar / S-5!", model:"RockSolar Complete Railless Metal Roof Mount Package (8 panels)", sku:"RS-METAL-08P",
+    panels:8, seller:"RockSolar", price:649.99,
+    url:"https://rocksolar.io/products/railless-metal-roof-mount-solar-panel", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19", reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false },
+
+  { id:"rocksolar_metal_roof_16", cat:"mount", mount_group:"roof_mount", mount_family:"rocksolar_metal_roof", catalog_grouped:true, brand:"RockSolar / S-5!", model:"RockSolar Complete Railless Metal Roof Mount Package (16 panels)", sku:"RS-METAL-16P",
+    panels:16, seller:"RockSolar", price:1149.99,
+    url:"https://rocksolar.io/products/railless-metal-roof-mount-solar-panel", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19", reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false },
+
+  { id:"toprack_trt01_8", cat:"mount", mount_group:"roof_mount", mount_family:"toprack_trt01", catalog_primary:true, brand:"Top Rack", model:"Top Rack TRT01 rail-less shingle roof mount package, 8 panels (UL 2703, fits up to 2278×1134 mm)", sku:"TRT01-KIT-08",
+    panels:8, snow_psf:null, wind_mph:null, snow_wind:"UL 2703 / Class A fire (roof structure governs)",
+    hidden_bom:"Includes flashing/mounts; verify roof rafter snow-load capacity and safe winter snow-clearing access.",
+    seller:"RockSolar", price:499.99,
+    url:"https://rocksolar.io/products/top-rack-trt01-rail-less-solar-mounting-package-for-shingle-roofs", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Auto-selected for Roof mount: UL 2703 rail-less shingle package (8-panel $499.99 / 16-panel $899.99, 25-year warranty) that fits large-format 450–580 W panels. For standing-seam or metal roofs, see the RockSolar S-5! package." },
+
+  { id:"toprack_trt01_16", cat:"mount", mount_group:"roof_mount", mount_family:"toprack_trt01", catalog_grouped:true, brand:"Top Rack", model:"Top Rack TRT01 rail-less shingle roof mount package, 16 panels (UL 2703, fits up to 2278×1134 mm)", sku:"TRT01-KIT-16",
+    panels:16, snow_psf:null, wind_mph:null, snow_wind:"UL 2703 / Class A fire (roof structure governs)",
+    hidden_bom:"Includes flashing/mounts; verify roof rafter snow-load capacity.",
+    seller:"RockSolar", price:899.99,
+    url:"https://rocksolar.io/products/top-rack-trt01-rail-less-solar-mounting-package-for-shingle-roofs", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true },
+
+  { id:"tamarack_gm_kit_a", cat:"mount", mount_group:"economy_ground", mount_family:"tamarack_gm_3in", catalog_primary:true, brand:"Tamarack", model:"Tamarack 3\" Pipe Ground Mount — Kit A (4-module starter column, 4 posts) + Kit B/C add-ons", sku:"91580-A",
+    panels:4, snow_psf:70, wind_mph:170, snow_wind:"70 psf conservative (up to 140 psf engineered) / 170 mph",
+    hidden_bom:"Hardware only: buyer supplies local 3\" Sch 40 steel pipe (posts, cross pipes, bracing) + concrete or ground screws. UPS-shippable hardware.",
+    seller:"Signature Solar", price:714.00,
+    url:"https://signaturesolar.com/tamarack-solar-ground-mount-kit-a-3in-4-module-4-posts-3-in-pipe-91580-a-kit/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Modular 3\" pipe ground mount ($714 Kit A starter + $560 Kit B / $400 Kit C per additional 4-panel column). Lower hardware cost than IronRidge for 4–16 panels with UPS parcel shipping." },
+
+  { id:"tamarack_gm_kit_b", cat:"mount", mount_group:"economy_ground", mount_family:"tamarack_gm_3in", catalog_grouped:true, brand:"Tamarack", model:"Tamarack 3\" Pipe Ground Mount — Kit B (4-module add-on column, 2 posts)", sku:"91597-A",
+    panels:4, snow_psf:70, wind_mph:170, seller:"Signature Solar", price:560.00,
+    url:"https://signaturesolar.com/tamarack-solar-ground-mount-kit-b-3in-4-module-2-posts-3-in-pipe-91597-a-kit/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19", reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true },
+
+  { id:"tamarack_gm_kit_c", cat:"mount", mount_group:"economy_ground", mount_family:"tamarack_gm_3in", catalog_grouped:true, brand:"Tamarack", model:"Tamarack 3\" Pipe Ground Mount — Kit C (4-module add-on column, 0 posts)", sku:"91603-A",
+    panels:4, snow_psf:70, wind_mph:170, seller:"Signature Solar", price:400.00,
+    url:"https://signaturesolar.com/tamarack-solar-gm-kit-c-3in-4-module-0-posts-3-in-pipe-91603-a/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19", reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true },
+
+  { id:"tamarack_ttp_a_4", cat:"mount", mount_group:"pole_mount", mount_family:"tamarack_ttp_a", catalog_primary:true, brand:"Tamarack", model:"Tamarack TTP-A heavy-duty top-of-pole mount (4-module / 6-module, 10–60° tilt)", sku:"TTP-A-4-93",
+    panels:4, snow_psf:null, wind_mph:null, snow_wind:"Heavy-duty 6\" pole top · 10–60° tilt",
+    hidden_bom:"Requires local 6\" Sch 40/80 vertical steel pole + horizontal pipe kit (~$766–$919) + deep concrete footing.",
+    seller:"ShopSolar", price:1621.88,
+    url:"https://shopsolarkits.com/products/tamarack-ttp-a-4-93-4-module-pole-top-mount", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
+    reliability_note:"Browse-only heavy-duty top-of-pole mount (4-mod $1,621.88 / 6-mod $1,880.62) for severe snow and wind sites willing to fund 6\" steel pole hardware." },
+
+  { id:"tamarack_ttp_a_6", cat:"mount", mount_group:"pole_mount", mount_family:"tamarack_ttp_a", catalog_grouped:true, brand:"Tamarack", model:"Tamarack TTP-A heavy-duty top-of-pole mount (6-module)", sku:"TTP-A-6-70",
+    panels:6, seller:"ShopSolar", price:1880.62,
+    url:"https://shopsolarkits.com/products/tamarack-ttp-a-6-70-top-of-pole-mount-6-module", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19", reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false },
+
+  { id:"solar_rackworks_6", cat:"mount", mount_group:"pole_mount", mount_family:"solar_rackworks", catalog_primary:true, brand:"Solar Rackworks", model:"Solar Rackworks top-of-pole mount for large modules (6-module, 41×81\" max)", sku:"SR-TPR6-T24",
+    panels:6, snow_psf:null, wind_mph:null, snow_wind:"Load ratings not published on listing",
+    hidden_bom:"Installer-supplied heavy steel pole + concrete footing; verify module dimensions (fits 360–460 W modules up to 81\" long).",
+    seller:"The Solar Store", price:2270.00,
+    url:"https://thesolarstore.com/products/top-of-pole-mount-for-6-modules-41-x-81-solar-rackworks", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch", auto_eligible:false,
+    reliability_note:"Browse-only: 6-module ($2,270) and 9-module ($3,150) top-of-pole mounts for mid-format panels, but wind/snow load ratings are not published on the listing." },
 
   // Reliability-review additions (Dec 19, 2026).
   { id:"richsolar_200_single", cat:"panel", brand:"Rich Solar", model:"Rich Solar MEGA 200 ONYX 200W solar panel (1 panel)", sku:"RS-M200B",
@@ -722,7 +1026,8 @@ const DEFAULT_INTAKE = {
   generator: "new_generator",           // new_generator | existing_generac_2wire | other_existing | none
   generator_other_text: "",             // free text for "Have another generator"
   budget_range: "any",                  // under_28k | 28_31k | 31_35k | 35k_plus | any
-  install_type: "ironridge_ground"      // ironridge_ground | brightmount | roof_existing
+  install_type: "high_quality_ground",  // economy_ground | high_quality_ground | pole_mount | roof_mount
+  roof_type: "shingle"                  // shingle | metal (used when install_type === "roof_mount")
 };
 let INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE);
 
@@ -742,9 +1047,10 @@ const QUESTIONS = [
       ["under_28k","Under $28k",""],["28_31k","$28k – $31k",""],["31_35k","$31k – $35k",""],
       ["35k_plus","$35k+ / No cap",""],["any","Show all, no budget chosen (sample default)",""] ] },
   { key:"install_type", title:"Installation type", options:[
-      ["ironridge_ground","High-snow-load ground mount — IronRidge (60 psf)","Rated 60 psf snow, 160 mph wind."],
-      ["brightmount","Small budget ground mount — EG4 BrightMount","20–40° tilt, up to 4 panels per kit, surplus."],
-      ["roof_existing","Roof / existing racking","No mount added to the bill of materials."] ] }
+      ["economy_ground","Economy ground mount","Auto-selects the lowest-cost reliability-reviewed ground mount sized to your array (IntegraRack IR-30, 100 psf / 150 mph, no concrete required; needs ballast/screws + 1\" EMT)."],
+      ["high_quality_ground","High-quality ground mount","Auto-selects IronRidge XR1000 (8–40 panel kits, 60 psf snow / 160 mph wind). Local 3\" Sch 40 pipe and concrete required."],
+      ["pole_mount","Pole mount","Auto-selects Tamarack UNI-PGRM top-of-pole (2/4/6-panel kits, 0–90° seasonal tilt, 150 mph / 100 psf). Local 4\" Sch 40 steel pole, 3\" horizontal beam, and concrete footing required."],
+      ["roof_mount","Roof mount","Auto-prices Shingle (Top Rack TRT01 UL 2703) or Standing-seam / ribbed metal roof (RockSolar S-5! railless) based on your roof type below."] ] }
 ];
 
 /* =====================================================================
@@ -798,30 +1104,282 @@ function chooseBattery(tier, intake, catalog, warnings, derived){
   return best.id;
 }
 
-/* Generator load bands for a new generator.
-   Describe mode with appliance rows: band from the summed running watts of the listed loads
-   (light <= 2,000 W, moderate <= 7,000 W, heavy > 7,000 W), raised to at least the daily-kWh band.
-   Guided mode, or a typed daily kWh total: light <= 8 kWh/day, moderate <= 30 kWh/day, heavy > 30 kWh/day. */
-const GEN_BAND_LABEL = { light:"Light loads", moderate:"Moderate loads", heavy:"Heavy loads" };
-function kwhBand(kwh){ return kwh <= 8 ? "light" : (kwh <= 30 ? "moderate" : "heavy"); }
-function generatorBand(intake){
-  const kwh = Number(intake.winter_kwh_per_day) || 0;
+/* ---- 4-Band Dynamic Generator Sizing Engine + Battery-Bank Recharge Step-Up ----
+   Base bands by sizing_kwh_per_day (and peak_load_w in Describe Your Load):
+   - light (small cabin): <= 8 kWh/day (<= 2,000 W running)
+   - moderate (mid-size home): > 8 to <= 25 kWh/day (<= 6,000 W running)
+   - large (large home): > 25 to <= 45 kWh/day (<= 10,000 W running)
+   - heavy (all-electric): > 45 kWh/day (> 10,000 W running)
+   Battery-bank recharge-time step-up: if nominal_kwh = sizing_kwh * days / 0.80 exceeds the
+   recharge threshold for the base band (>20 kWh on light, >75 kWh on moderate, >130 kWh on large),
+   automatically step up so a full recharge stays in a practical ~4–8 hr window. */
+const GEN_BAND_ORDER = ["light","moderate","large","heavy"];
+const GEN_BAND_LABEL = { light:"Small cabin (light)", moderate:"Mid-size home (moderate)", large:"Large home", heavy:"Heavy / all-electric" };
+function normalizeInstallType(v){
+  if (v === "ironridge_ground") return "high_quality_ground";
+  if (v === "brightmount") return "economy_ground";
+  if (v === "roof_existing") return "roof_mount";
+  return (v === "economy_ground" || v === "high_quality_ground" || v === "pole_mount" || v === "roof_mount") ? v : "high_quality_ground";
+}
+function normalizeRoofType(v){
+  return v === "metal" ? "metal" : "shingle";
+}
+function kwhBand(kwh){ return kwh <= 8 ? "light" : (kwh <= 25 ? "moderate" : (kwh <= 45 ? "large" : "heavy")); }
+function sizingKwhFor(intake){
+  return round1((Number(intake.winter_kwh_per_day) || 0) + (intake.include_idle_draw ? IDLE_DRAW_KWH_PER_DAY : 0));
+}
+function loadBand(intake){
+  const kwh = sizingKwhFor(intake);
   const kb = kwhBand(kwh);
   const peak = Number(intake.peak_load_w);
   if (intake.peak_load_w != null && peak > 0) {
-    const pb = peak <= 2000 ? "light" : (peak <= 7000 ? "moderate" : "heavy");
-    const order = ["light","moderate","heavy"];
-    const band = order[Math.max(order.indexOf(pb), order.indexOf(kb))];
-    return { band, basis: "listed loads total " + Math.round(peak).toLocaleString("en-US") + " W running" + (band !== pb ? ", raised by " + round1(kwh) + " kWh/day" : "") + " and " + round1(kwh) + " kWh/day" };
+    const pb = peak <= 2000 ? "light" : (peak <= 6000 ? "moderate" : (peak <= 10000 ? "large" : "heavy"));
+    const band = GEN_BAND_ORDER[Math.max(GEN_BAND_ORDER.indexOf(pb), GEN_BAND_ORDER.indexOf(kb))];
+    return { band, basis: "listed loads total " + Math.round(peak).toLocaleString("en-US") + " W running" + (band !== pb ? ", raised by " + kwh + " kWh/day" : "") + " and " + kwh + " kWh/day" };
   }
-  return { band: kb, basis: round1(kwh) + " kWh/day" };
+  return { band: kb, basis: kwh + " kWh/day" };
+}
+function generatorBand(intake){
+  const base = loadBand(intake);
+  const kwh = sizingKwhFor(intake);
+  const days = Number(intake.autonomy_days) || 3;
+  const nominalKwh = round1(kwh * days / USABLE_FRACTION);
+  let band = base.band;
+  let stepped = false;
+  if (band === "light" && nominalKwh > 20) { band = "moderate"; stepped = true; }
+  if (band === "moderate" && nominalKwh > 75) { band = "large"; stepped = true; }
+  if (band === "large" && nominalKwh > 130) { band = "heavy"; stepped = true; }
+  const stepReason = stepped ? ("Stepped up for " + nominalKwh + " kWh battery bank recharge time") : null;
+  const basis = stepped ? (base.basis + "; " + stepReason.toLowerCase()) : base.basis;
+  return { band, base_band: base.band, stepped, step_reason: stepReason, nominal_kwh: nominalKwh, basis };
+}
+function generatorSpecForTier(tier, band, inv, catalog){
+  const cat = catalog || CATALOG;
+  if (band === "light") {
+    const gen = byId(cat, tier === "budget" ? "wen_df280ix" : (tier === "mid" ? "champion_201319" : "honda_eu2200i"));
+    const extras = (inv && inv.output_120v_only) ? [] : [byId(cat, "eg4_chargeverter_plus")];
+    return { gen, extras };
+  }
+  if (band === "moderate") {
+    const gen = byId(cat, tier === "budget" ? "champion_201537" : (tier === "mid" ? "duromax_xp7000ih" : "kohler_14rca_qs6"));
+    return { gen, extras: [] };
+  }
+  if (band === "large") {
+    const gen = byId(cat, tier === "budget" ? "duromax_xp9500ih" : (tier === "mid" ? "duromax_xp11000ih" : "kohler_14rca_qs6"));
+    return { gen, extras: [] };
+  }
+  // heavy
+  if (tier === "budget") return { gen: byId(cat, "duromax_xp11000ih"), extras: [byId(cat, "eg4_chargeverter_plus")] };
+  if (tier === "mid") return { gen: byId(cat, "generac_18kw_7259"), extras: [byId(cat, "generac_2wire_g0071090")] };
+  return { gen: byId(cat, "generac_22kw_7260"), extras: [byId(cat, "generac_2wire_g0071090")] };
+}
+function rankedGenerators(catalog){
+  return (catalog || CATALOG).filter(x => x.cat === "generator" && !x.accessory).slice().sort((a, b) => a.price - b.price);
+}
+function estRechargeHours(gen, usableKwh){
+  const p = gen.charge_kw || gen.lp_kw || gen.kw || 2;
+  // Assume ~85% AC-to-DC efficiency (95% for direct 48V DC)
+  const eff = gen.gen_group === "dc_charger" ? 0.92 : 0.85;
+  return round1(usableKwh / (p * eff));
 }
 function generatorBandSummary(intake){
   const b = generatorBand(intake);
-  const pick = b.band === "light" ? "Budget: Generac GP2500i inverter (8251) $649.00; Mid-Range and Premium: Honda EU2200i $1,199.00; each plus EG4 Chargeverter-GC $1,088.98 because these are 120V-only"
-    : b.band === "moderate" ? "Champion 8.5kW home standby (100199) $2,469.00, 120/240V split-phase"
-    : "Generac Guardian 14kW (7223) $4,807.73 plus 2-wire start kit G0071090 $25.99";
+  const pick = b.band === "light" ? "Budget: WEN DF280iX ($479.99); Mid-Range: Champion 201319 ($959.00) + EG4 Chargeverter Plus ($941.00); Premium: Honda EU2200i ($1,199.00) + Chargeverter Plus ($941.00)"
+    : b.band === "moderate" ? "Budget: Champion 201537 StartLINK ($1,549.00); Mid-Range: DuroMax XP7000iH ($1,799.00); Premium: Kohler 14RCA-QS6 14kW standby ($4,999.00, 18-mo/1,000-hr off-grid warranty)"
+    : b.band === "large" ? "Budget: DuroMax XP9500iH ($1,999.00); Mid-Range: DuroMax XP11000iH ($2,599.00); Premium: Kohler 14RCA-QS6 14kW standby ($4,999.00, 18-mo/1,000-hr off-grid warranty)"
+    : "Budget: DuroMax XP11000iH ($2,599.00) + EG4 Chargeverter Plus ($941.00); Mid-Range: Generac 18kW 7259 ($5,599.00) + 2-wire kit; Premium: Generac 22kW 7260 ($6,189.00) + 2-wire kit";
   return GEN_BAND_LABEL[b.band] + " (" + b.basis + "): " + pick + ".";
+}
+function generatorAutoSummaryHtml(){
+  const b = generatorBand(INTAKE_STATE);
+  const usableKwh = round1(b.nominal_kwh * USABLE_FRACTION);
+  const budInv = byId(CATALOG, tierInverterId("budget", INTAKE_STATE));
+  const midInv = byId(CATALOG, tierInverterId("mid", INTAKE_STATE));
+  const preInv = byId(CATALOG, tierInverterId("premium", INTAKE_STATE));
+  const bSpec = generatorSpecForTier("budget", b.band, budInv, CATALOG);
+  const mSpec = generatorSpecForTier("mid", b.band, midInv, CATALOG);
+  const pSpec = generatorSpecForTier("premium", b.band, preInv, CATALOG);
+  const headline = bSpec.gen.brand + " " + bSpec.gen.sku + " / " + mSpec.gen.brand + " " + mSpec.gen.sku + " / " + pSpec.gen.brand + " " + pSpec.gen.sku;
+  const allCount = rankedGenerators(CATALOG).length;
+  const portableNote = (b.band === "moderate" || b.band === "large" || b.band === "heavy")
+    ? '<div class="note" style="margin-top:4px"><strong>Refueling &amp; shelter note:</strong> Portable 120/240V inverter generators (Champion 201537, DuroMax XP7000iH/9500iH/11000iH) are not permanently enclosed standbys — plan on a ventilated outdoor weather shelter with safe exhaust clearance and a plumbed LP tank or fresh stabilized gasoline supply.</div>' : '';
+  const tierRow = (lbl, spec) => {
+    const g = spec.gen;
+    const hrs = estRechargeHours(g, usableKwh);
+    const ex = spec.extras.length ? (' + ' + spec.extras.map(x => x.brand + ' ' + x.sku + ' (' + money(x.price) + ')').join(' + ')) : '';
+    const kwTxt = g.lp_kw ? (g.kw + ' kW gas / ' + g.lp_kw + ' kW LP') : (g.kw + ' kW');
+    return '<li><strong>' + lbl + ':</strong> ' + esc(g.brand + ' ' + g.sku) + ' (' + money(g.price) + ex + ') · ' + esc(kwTxt) + ' · ' + esc(g.start_type) + ' · ~' + hrs + ' hr to refill ' + usableKwh + ' kWh · <em>' + esc(g.offgrid_warranty) + '</em> · <a href="' + esc(g.affiliate_url || g.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(g.seller) + ' ↗</a></li>';
+  };
+  return '<div class="geninfo autogenerator" data-gen-band="' + esc(b.band) + '" data-stepped="' + (b.stepped ? "1" : "0") + '">' +
+    '<div class="autoheadline"><strong>Auto-selected generator (' + esc(GEN_BAND_LABEL[b.band]) + '):</strong> <span class="autogenerator-name">' + esc(headline) + '</span>' + (b.stepped ? ' <span class="pill warn">Stepped up for bank size</span>' : '') + '</div>' +
+    '<details class="whydetails genwhydetails"><summary>Why This Generator</summary>' +
+    '<div class="note" style="margin-top:4px"><strong>Sizing basis:</strong> ' + esc(GEN_BAND_LABEL[b.band]) + ' (' + esc(b.basis) + '). Target battery bank is ' + b.nominal_kwh + ' kWh nominal (' + usableKwh + ' kWh usable).' + (b.step_reason ? ' <strong>' + esc(b.step_reason) + '.</strong>' : '') + '</div>' +
+    '<ul style="margin:6px 0 4px 18px;padding:0">' + tierRow("Budget", bSpec) + tierRow("Mid-Range", mSpec) + tierRow("Premium", pSpec) + '</ul>' +
+    portableNote +
+    '<div class="note" style="margin-top:4px">Browse all ' + allCount + ' ranked backup generators &amp; 48V chargers (lowest to highest price) below the tier totals.</div>' +
+    '</details></div>';
+}
+
+/* ---- Dynamic Solar Mounting Engine ---- */
+function rankedMounts(catalog){
+  return (catalog || CATALOG).filter(x => x.cat === "mount" && !x.catalog_grouped).slice().sort((a, b) => a.price - b.price);
+}
+function mountPlanForFamily(family, panelCount, catalog){
+  const cat = catalog || CATALOG;
+  const n = Math.max(1, panelCount);
+  if (family === "ironridge_xr1000") {
+    const sizes = [8, 12, 16, 20, 24, 28, 32, 36, 40];
+    const items = [];
+    if (n <= 40) {
+      const s = sizes.find(x => x >= n) || 40;
+      items.push({ item: byId(cat, "ironridge_gm_" + s), qty: 1 });
+    } else {
+      const full = Math.floor(n / 40), rest = n % 40;
+      items.push({ item: byId(cat, "ironridge_gm_40"), qty: full });
+      if (rest > 0) items.push({ item: byId(cat, "ironridge_gm_" + (sizes.find(x => x >= rest) || 40)), qty: 1 });
+    }
+    const total = Math.round(items.reduce((s, x) => s + x.item.price * x.qty, 0) * 100) / 100;
+    const primary = items[0].item;
+    return { family, items, total, perPanel: total / n, primary, qtyText: items.map(x => x.qty + " × " + x.item.panels + "-panel kit").join(" + ") };
+  }
+  if (family === "integrarack_ir30" || family === "integrarack_ir40fsa" || family === "integrarack_ir45asaa") {
+    const it = byId(cat, family);
+    const frames = n + 1;
+    const total = Math.round(frames * it.price * 100) / 100;
+    return { family, items: [{ item: it, qty: frames }], total, perPanel: total / n, primary: it, qtyText: frames + " frames (n+1 per row)" };
+  }
+  if (family === "chikousa_lawn_lizard") {
+    const it = byId(cat, "chikousa_lawn_lizard");
+    const legs = n * 2;
+    const total = Math.round(legs * it.price * 100) / 100;
+    return { family, items: [{ item: it, qty: legs }], total, perPanel: total / n, primary: it, qtyText: legs + " legs (2 per panel)" };
+  }
+  if (family === "eg4_brightmount") {
+    const it = byId(cat, "eg4_brightmount");
+    const kits = Math.ceil(n / 4);
+    const total = Math.round(kits * it.price * 100) / 100;
+    return { family, items: [{ item: it, qty: kits }], total, perPanel: total / n, primary: it, qtyText: kits + " × 4-panel kit" + (kits === 1 ? "" : "s") };
+  }
+  if (family === "tamarack_gm_3in") {
+    const cols = Math.ceil(n / 4);
+    const kitA = byId(cat, "tamarack_gm_kit_a");
+    const kitB = byId(cat, "tamarack_gm_kit_b");
+    const items = cols === 1 ? [{ item: kitA, qty: 1 }] : [{ item: kitA, qty: 1 }, { item: kitB, qty: cols - 1 }];
+    const total = Math.round(items.reduce((s, x) => s + x.item.price * x.qty, 0) * 100) / 100;
+    return { family, items, total, perPanel: total / n, primary: kitA, qtyText: cols === 1 ? "1 × Kit A (4-mod)" : ("1 × Kit A + " + (cols - 1) + " × Kit B (" + (cols * 4) + "-mod)") };
+  }
+  if (family === "toprack_trt01") {
+    const k8 = byId(cat, "toprack_trt01_8"), k16 = byId(cat, "toprack_trt01_16");
+    const items = [];
+    if (n <= 8) items.push({ item: k8, qty: 1 });
+    else if (n <= 16) items.push({ item: k16, qty: 1 });
+    else {
+      const full16 = Math.floor(n / 16), rem = n % 16;
+      if (rem === 0) items.push({ item: k16, qty: full16 });
+      else if (rem <= 8) { items.push({ item: k16, qty: full16 }); items.push({ item: k8, qty: 1 }); }
+      else items.push({ item: k16, qty: full16 + 1 });
+    }
+    const total = Math.round(items.reduce((s, x) => s + x.item.price * x.qty, 0) * 100) / 100;
+    return { family, items, total, perPanel: total / n, primary: items[0].item, qtyText: items.map(x => x.qty + " × " + x.item.panels + "-panel kit").join(" + ") };
+  }
+  if (family === "rocksolar_metal_roof") {
+    const k4 = byId(cat, "rocksolar_metal_roof_4"), k8 = byId(cat, "rocksolar_metal_roof_8"), k16 = byId(cat, "rocksolar_metal_roof_16");
+    const items = [];
+    if (n <= 4) items.push({ item: k4, qty: 1 });
+    else if (n <= 8) items.push({ item: k8, qty: 1 });
+    else if (n <= 16) items.push({ item: k16, qty: 1 });
+    else {
+      const full16 = Math.floor(n / 16), rem = n % 16;
+      if (rem === 0) items.push({ item: k16, qty: full16 });
+      else if (rem <= 4) { items.push({ item: k16, qty: full16 }); items.push({ item: k4, qty: 1 }); }
+      else if (rem <= 8) { items.push({ item: k16, qty: full16 }); items.push({ item: k8, qty: 1 }); }
+      else items.push({ item: k16, qty: full16 + 1 });
+    }
+    const total = Math.round(items.reduce((s, x) => s + x.item.price * x.qty, 0) * 100) / 100;
+    return { family, items, total, perPanel: total / n, primary: items[0].item, qtyText: items.map(x => x.qty + " × " + x.item.panels + "-panel pkg").join(" + ") };
+  }
+  if (family === "tamarack_uni_pgrm") {
+    const k2 = byId(cat, "tamarack_uni_pgrm_2"), k4 = byId(cat, "tamarack_uni_pgrm_4"), k6 = byId(cat, "tamarack_uni_pgrm_6");
+    const poles6 = Math.floor(n / 6), rem = n % 6;
+    const items = [];
+    if (poles6 > 0) items.push({ item: k6, qty: poles6 });
+    if (rem > 0) {
+      if (rem <= 2) items.push({ item: k2, qty: 1 });
+      else if (rem <= 4) items.push({ item: k4, qty: 1 });
+      else items.push({ item: k6, qty: 1 });
+    }
+    const total = Math.round(items.reduce((s, x) => s + x.item.price * x.qty, 0) * 100) / 100;
+    return { family, items, total, perPanel: total / n, primary: k2, qtyText: items.map(x => x.qty + " × " + x.item.panels + "-mod pole").join(" + ") };
+  }
+  if (family === "tamarack_ttp_a") {
+    const k4 = byId(cat, "tamarack_ttp_a_4"), k6 = byId(cat, "tamarack_ttp_a_6");
+    const poles6 = Math.floor(n / 6), rem = n % 6;
+    const items = [];
+    if (poles6 > 0) items.push({ item: k6, qty: poles6 });
+    if (rem > 0) items.push({ item: rem <= 4 ? k4 : k6, qty: 1 });
+    const total = Math.round(items.reduce((s, x) => s + x.item.price * x.qty, 0) * 100) / 100;
+    return { family, items, total, perPanel: total / n, primary: k4, qtyText: items.map(x => x.qty + " × " + x.item.panels + "-mod HD pole").join(" + ") };
+  }
+  // solar_rackworks
+  const sr = byId(cat, "solar_rackworks_6");
+  const poles = Math.ceil(n / 6);
+  const total = Math.round(poles * sr.price * 100) / 100;
+  return { family, items: [{ item: sr, qty: poles }], total, perPanel: total / n, primary: sr, qtyText: poles + " × 6-mod pole" + (poles === 1 ? "" : "s") };
+}
+function mountPlan(intake, catalog, panelCount){
+  const itype = normalizeInstallType(intake.install_type);
+  const rtype = normalizeRoofType(intake.roof_type);
+  const family = itype === "economy_ground" ? "integrarack_ir30"
+    : itype === "pole_mount" ? "tamarack_uni_pgrm"
+    : itype === "roof_mount" ? (rtype === "metal" ? "rocksolar_metal_roof" : "toprack_trt01")
+    : "ironridge_xr1000";
+  const plan = mountPlanForFamily(family, panelCount, catalog);
+  const primaryBase = rankedMounts(catalog).find(m => m.mount_family === family) || plan.primary;
+  return Object.assign({ install_type: itype, roof_type: rtype, panels: panelCount, primaryBase }, plan);
+}
+function roofTypeSubHtml(suffix){
+  if (normalizeInstallType(INTAKE_STATE.install_type) !== "roof_mount") return "";
+  const rt = normalizeRoofType(INTAKE_STATE.roof_type);
+  const opts = [
+    ["shingle", "Shingle roof — Top Rack TRT01 (UL 2703)", "8-panel $499.99 / 16-panel $899.99 · fits up to 2278×1134 mm, 25-yr warranty."],
+    ["metal", "Standing-seam / ribbed metal roof — RockSolar S-5! railless", "4-panel $399.99 / 8-panel $649.99 / 16-panel $1,149.99 · email roof profile for clamp match (±10%)."]
+  ];
+  return '<div class="geninfo roof-subtype" data-roof-subtype="1" style="margin-top:6px"><div class="small" style="font-weight:700;margin-bottom:4px">Roof type (auto-prices roof racking):</div>' +
+    opts.map(([v, lbl, desc]) =>
+      '<label class="opt' + (rt === v ? " sel" : "") + '"><input type="radio" name="roof_type' + suffix + '" data-rooftype="1" value="' + v + '"' + (rt === v ? " checked" : "") + '>' +
+      esc(lbl) + '<div class="note" style="margin-left:24px">' + esc(desc) + '</div></label>'
+    ).join("") + '</div>';
+}
+function mountGroupLabel(g){
+  return g === "economy_ground" ? "Economy Ground" : g === "high_quality_ground" ? "High-Quality Ground" : g === "pole_mount" ? "Pole Mount" : "Roof Mount";
+}
+function mountAutoSummaryHtml(){
+  const kwh = (LAST_RESULT && LAST_RESULT.derived) ? LAST_RESULT.derived.sizing_kwh_per_day : panelLoadKwh();
+  const pPlan = panelPlan(INTAKE_STATE, CATALOG, kwh);
+  const mPlan = mountPlan(INTAKE_STATE, CATALOG, pPlan.panels);
+  const base = mPlan.primaryBase;
+  const relCls = batteryReliabilityClass(base.reliability_tier);
+  const relLbl = base.reliability_label || "Reviewed";
+  const allCount = rankedMounts(CATALOG).length;
+  const shortName = mPlan.family === "ironridge_xr1000" ? "XR1000"
+    : mPlan.family === "integrarack_ir30" ? "IR-30 BallastRack"
+    : mPlan.family === "tamarack_uni_pgrm" ? "UNI-PGRM Top-of-Pole"
+    : mPlan.family === "rocksolar_metal_roof" ? "S-5! Railless Metal Roof"
+    : "TRT01 Shingle";
+  const roofAlt = mPlan.install_type === "roof_mount"
+    ? '<div class="note" style="margin-top:4px"><strong>Roof type selected:</strong> ' + (mPlan.roof_type === "metal" ? "Standing-seam / ribbed metal roof (S-5! clamps; email roof profile, final price can vary ±10%). Switch to Shingle roof above for Top Rack TRT01." : "Shingle roof (Top Rack TRT01, UL 2703). Switch to Standing-seam / ribbed metal roof above for S-5! railless clamps.") + '</div>'
+    : (mPlan.install_type === "pole_mount" && mPlan.panels > 6
+      ? '<div class="note" style="margin-top:4px"><strong>Multi-pole scaling:</strong> Your ' + mPlan.panels + '-panel array scales across multiple Tamarack UNI-PGRM poles (' + esc(mPlan.qtyText) + '). For 12+ panels, compare IronRidge XR1000 or IntegraRack IR-30 ground mounts to reduce local steel pole &amp; concrete costs.</div>' : '');
+  return '<div class="geninfo automount" data-mount-type="' + esc(mPlan.install_type) + '" data-mount-family="' + esc(mPlan.family) + '">' +
+    '<div class="autoheadline"><strong>Auto-selected mount (' + esc(mountGroupLabel(mPlan.install_type)) + '):</strong> <span class="automount-name">' + esc(base.brand + " " + shortName) + '</span> (' + money(mPlan.total) + ')</div>' +
+    '<details class="whydetails mountwhydetails"><summary>Why This Mount</summary>' +
+    '<div class="note" style="margin-top:4px"><strong>Selected hardware:</strong> ' + esc(mPlan.qtyText) + ' for ' + mPlan.panels + ' panels = <strong>' + money(mPlan.total) + '</strong> ($' + mPlan.perPanel.toFixed(2) + '/panel) <span class="pill ' + relCls + '">' + esc(relLbl) + '</span></div>' +
+    '<div class="note" style="margin-top:4px"><strong>Ratings:</strong> ' + esc(base.snow_wind || "See manufacturer engineering") + '.</div>' +
+    '<div class="note" style="margin-top:4px"><strong>Hidden local BOM (not in hardware total):</strong> ' + esc(base.hidden_bom || "Check local structural hardware.") + '</div>' +
+    '<div class="note" style="margin-top:4px"><strong>Why this mount:</strong> ' + esc(base.reliability_note || "") + ' <span class="buylink"><a href="' + esc(base.affiliate_url || base.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(base.seller) + ' ↗</a></span></div>' +
+    roofAlt +
+    '<div class="note" style="margin-top:4px">Browse all ' + allCount + ' ranked solar mounts (including Tamarack 3\" pipe, seasonal-tilt, pole mounts, and S-5! metal roof kits) below the tier totals.</div>' +
+    '</details></div>';
 }
 
 // ---- Panel pool ranking & dynamic purchase quantity ---------------------------
@@ -929,15 +1487,16 @@ function batteryAutoSummaryHtml(){
     '</div>';
 }
 
-// Inverter ladder by load band (used only when the user has not named an inverter).
+// Inverter ladder by base load band (used only when the user has not named an inverter).
 const INVERTER_LADDER = {
   light:    { budget:"eg4_3000ehv_48", mid:"eg4_6000xp",      premium:"solark_8k" },
   moderate: { budget:"eg4_6000xp",     mid:"eg4_12000xp_v2",  premium:"solark_12k" },
+  large:    { budget:"eg4_12000xp_v2", mid:"eg4_18kpv",       premium:"solark_15k" },
   heavy:    { budget:"eg4_12000xp_v2", mid:"eg4_18kpv",       premium:"solark_15k" }
 };
 function tierInverterId(tier, intake){
   if (String(intake.inverter_query || "").trim()) return TIER_INVERTER[tier];
-  return INVERTER_LADDER[generatorBand(intake).band][tier];
+  return INVERTER_LADDER[loadBand(intake).band][tier];
 }
 
 function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
@@ -955,19 +1514,14 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   const units = strictUnits;
   lines.push(line(batt, units));
 
-  // Generator (new generator is sized to the load band: light / moderate / heavy)
+  // Generator (4-band dynamic sizing + battery-bank recharge step-up)
   let gen = null;
   const genBand = generatorBand(intake);
   if (intake.generator === "new_generator") {
-    if (genBand.band === "light") {
-      gen = byId(catalog, tier === "budget" ? "generac_gp2500i_8251" : "honda_eu2200i");
-      lines.push(line(gen, 1));
-      if (!inv.output_120v_only) lines.push(line(byId(catalog, "eg4_chargeverter_gc"), 1));
-    } else if (genBand.band === "moderate") {
-      gen = byId(catalog, "champion_85kw_100199"); lines.push(line(gen, 1));
-    } else {
-      gen = byId(catalog, "generac_guardian_14kw_7223"); lines.push(line(gen, 1)); lines.push(line(byId(catalog, "generac_2wire_g0071090"), 1));
-    }
+    const spec = generatorSpecForTier(tier, genBand.band, inv, catalog);
+    gen = spec.gen;
+    lines.push(line(gen, 1));
+    spec.extras.forEach(ex => lines.push(line(ex, 1)));
   }
   else if (intake.generator === "existing_generac_2wire") { gen = byId(catalog, "generac_2wire_g0071090"); lines.push(line(gen, 1)); }
 
@@ -981,21 +1535,15 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
     (plan.panels > plan.need ? "Buys " + plan.panels + " panels (" + money(plan.total) + ") because of the listing's minimum order or pack/pallet size." : "");
   lines.push(pl);
 
-  // Mount
-  if (intake.install_type === "ironridge_ground") {
-    // Scale the IronRidge kit to the panels actually bought: smallest kit that fits; above 40 panels, combine 40-panel kits plus one kit for the remainder.
-    const n = plan.panels;
-    const sizes = [16, 20, 24, 28, 32, 36, 40];
-    if (n <= 40) {
-      const s = sizes.find(x => x >= Math.max(n, 16));
-      lines.push(line(byId(catalog, "ironridge_gm_" + s), 1));
-    } else {
-      const full = Math.floor(n / 40), rest = n % 40;
-      lines.push(line(byId(catalog, "ironridge_gm_40"), full));
-      if (rest > 0) lines.push(line(byId(catalog, "ironridge_gm_" + sizes.find(x => x >= Math.max(rest, 16))), 1));
+  // Mount (Economy ground / High-quality ground / Roof mount)
+  const mPlan = mountPlan(intake, catalog, plan.panels);
+  mPlan.items.forEach((mi, idx) => {
+    const ml = line(mi.item, mi.qty);
+    if (idx === 0 && mPlan.primaryBase && mPlan.primaryBase.hidden_bom) {
+      ml.panel_note = "Local BOM not included: " + mPlan.primaryBase.hidden_bom;
     }
-  }
-  else if (intake.install_type === "brightmount") lines.push(line(byId(catalog, "eg4_brightmount"), Math.ceil(plan.panels / 4)));
+    lines.push(ml);
+  });
 
   const total = lines.reduce((s, l) => s + l.line_total, 0);
   const nominal = units * batt.kwh;
@@ -1009,11 +1557,33 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   if (batt.indoor_only) flags.push(batt.brand + " " + batt.sku + " is IP20 indoor: needs a dry indoor rack/space.");
   if (inv.id === "solark_15k" && batt.brand === "EG4") flags.push("Sol-Ark + EG4 battery: support risk (see warnings).");
   if (batt.id === "pytes_v10") flags.push("Pytes V10 capacity is inconsistent on the listing; confirm usable kWh before sizing.");
-  if (gen && gen.id === "generac_guardian_14kw_7223") flags.push("Guardian warranty: Generac's standard Guardian warranty excludes off-grid prime-power and battery-charging use. Ask a Generac dealer about coverage before buying. Cold-weather kit (G0071010 / G0071020 / G0071032) recommended for sub-zero winters; not priced here.");
-  if (gen && (gen.id === "generac_gp2500i_8251" || gen.id === "honda_eu2200i") && inv.output_120v_only) flags.push("Light-load generator: " + gen.model + ", " + money(gen.price) + ". The EG4 3000EHV-48 is a 120V inverter with a 120V AC input, so a 120V plug-in generator can feed it directly to run loads and charge the battery; no Chargeverter is needed. Manual recoil start (no automatic 2-wire start). Gasoline only: use fresh fuel and store it outdoors away from the house.");
-  else if (gen && (gen.id === "generac_gp2500i_8251" || gen.id === "honda_eu2200i")) flags.push("Light-load generator: " + gen.model + ", " + money(gen.price) + ". 120V-only plug-in output cannot feed the 240V split-phase GEN input of the tier inverters directly, so the EG4 Chargeverter-GC is included to charge the 48V battery bank from 120V. Manual recoil start (no automatic 2-wire start). Gasoline only: use fresh fuel or propane-compatible alternatives in deep cold, and store it outdoors away from the house.");
-  if (gen && gen.id === "champion_85kw_100199") flags.push("Moderate-load generator: Champion 8.5kW home standby (100199), $2,469.00, 120/240V split-phase, starts on LP/NG, 24V starting system rated -22°F to 104°F with no warming kit per Champion. Two-wire start from an inverter is not a documented factory feature; owners report Champion-supplied wiring instructions, so confirm with Champion. Starting batteries not included. Champion's warranty excludes prime-power use where no utility exists.");
-  if (intake.install_type === "brightmount" && intake.climate_zone !== "mild") flags.push("BrightMount tilts only 20–40°, a poor snow-shedder in snowy winters; surplus without EG4 warranty.");
+  if (gen && (gen.id === "generac_18kw_7259" || gen.id === "generac_22kw_7260" || gen.id === "generac_guardian_14kw_7223")) {
+    flags.push("Generac off-grid warranty caveat: Generac states that prime-power use and off-grid battery charging compromise the standard Guardian warranty. Confirm coverage with a dealer before buying, and add a Generac cold-weather kit for sub-zero winters (not priced here).");
+  }
+  if (gen && (gen.id === "kohler_14rca_qs6" || gen.id === "kohler_12res_qs11")) {
+    flags.push("Kohler off-grid warranty: " + gen.brand + " " + gen.sku + " carries an explicit 18-month / 1,000-hour off-grid warranty (vs. 5-yr on-grid). Confirm 2-wire start wiring with your Kohler dealer and add a Kohler cold-weather kit for sub-zero winters.");
+  }
+  if (gen && (gen.id === "wen_df280ix" || gen.id === "champion_201319" || gen.id === "honda_eu2200i") && inv.output_120v_only) {
+    flags.push("Light-load generator: " + gen.brand + " " + gen.sku + " (" + money(gen.price) + ") feeds the 120V AC input of the EG4 3000EHV-48 directly — no Chargeverter is needed. Run outdoors well away from the cabin.");
+  } else if (gen && (gen.id === "wen_df280ix" || gen.id === "champion_201319" || gen.id === "honda_eu2200i")) {
+    flags.push("Light-load generator: " + gen.brand + " " + gen.sku + " (" + money(gen.price) + ") is 120V-only, so EG4 Chargeverter Plus ($941.00) is included to charge the 48V battery bank directly without feeding 120V into a 240V split-phase GEN port.");
+  }
+  if (gen && (gen.id === "champion_201537" || gen.id === "duromax_xp7000ih" || gen.id === "duromax_xp9500ih" || gen.id === "duromax_xp11000ih")) {
+    flags.push("Portable 120/240V inverter generator (" + gen.brand + " " + gen.sku + "): plan on a ventilated outdoor weather shelter with safe exhaust clearance and LP/gas refueling access." + (gen.id === "champion_201537" ? " Supports StartLINK wired ESS auto-start/stop." : " Remote/electric start (no factory 2-wire standby auto-start)."));
+  }
+  if (normalizeInstallType(intake.install_type) === "economy_ground") {
+    flags.push("Economy ground mount (IntegraRack IR-30): hardware total covers n+1 frames ($125 each); budget extra for EarthBallast kit (~$99.99 per 12 frames) or ground screws plus local 1\" EMT conduit and ballast fill.");
+  }
+  if (normalizeInstallType(intake.install_type) === "pole_mount") {
+    flags.push("Pole mount (Tamarack UNI-PGRM): hardware total excludes locally sourced 4\" Sch 40 vertical steel pole, 3\" Sch 40 horizontal beam, and frost-depth concrete footing." + (plan.panels > 6 ? " Scaled across multiple poles for " + plan.panels + " panels — compare ground mounts for 12+ panel arrays." : ""));
+  }
+  if (normalizeInstallType(intake.install_type) === "roof_mount") {
+    if (normalizeRoofType(intake.roof_type) === "metal") {
+      flags.push("Roof mount (RockSolar S-5! railless metal roof package): buyer emails roof profile for exact S-5! clamp match; final price can vary ±10%. Verify roof structural snow-load capacity.");
+    } else {
+      flags.push("Roof mount (Top Rack TRT01 shingle package, UL 2703): verify roof rafter snow-load capacity and winter snow-clearing access.");
+    }
+  }
   if (usable + 1e-9 < derived.nominal_battery_kwh_target * USABLE_FRACTION) {
     flags.push("Usable " + round1(usable) + " kWh is below the " + round1(derived.nominal_battery_kwh_target * USABLE_FRACTION) +
       " kWh needed for " + intake.autonomy_days + " days at 80% depth of discharge (benchmark build kept " + units + " units). Size up to " + strictUnits + " units for full autonomy.");
@@ -1163,16 +1733,17 @@ function evaluateSystem(intake, catalog){
   warnings.push({ code:"SOLARK_EG4_GENERAL", text:"Sol-Ark + EG4 battery pairing: EG4 says its AllWeather pairs with Sol-Ark, but Sol-Ark's own supported-battery guide reportedly does not list EG4. Treat EG4 batteries on a Sol-Ark as a support risk unless Sol-Ark confirms." });
   if (intake.generator === "new_generator") {
     const gb = generatorBand(intake);
-    warnings.push({ code:"GENERATOR_SIZED", text:"New generator sized to your load. " + generatorBandSummary(intake) + " Bands: light = listed loads up to 2,000 W running or up to 8 kWh/day; moderate = up to 7,000 W or up to 30 kWh/day; heavy = above that. Also check motor starting surge (well pumps) and battery charging when choosing a generator." });
+    warnings.push({ code:"GENERATOR_SIZED", text:"New generator sized across 4 load bands with battery-bank recharge step-up. " + generatorBandSummary(intake) + " Base bands: light <= 8 kWh/day (<= 2,000 W), moderate <= 25 kWh/day (<= 6,000 W), large <= 45 kWh/day (<= 10,000 W), heavy > 45 kWh/day; banks over 20 / 75 / 130 kWh nominal step up automatically." });
     if (gb.band === "light") {
-      warnings.push({ code:"LIGHT_GEN_120V", text:"Light-load generator: a 120V-only plug-in inverter generator (Generac GP2500i in Budget, Honda EU2200i in Mid-Range and Premium). Sol-Ark 12K/15K GEN terminals support only 120/240V split-phase generators, and the EG4 18kPV and 12000XP generator inputs specify 120/240V (L1/L2/N), so a 120V generator cannot feed those GEN ports directly. The included EG4 Chargeverter-GC (EG4CV48V100AV3) accepts 120V, 208V or 240V and charges the 48V battery bank directly, keeping rough generator power away from the inverter. These generators are manual recoil start, so there is no automatic generator start. The EG4 6000XP manual allows 120V AC input on L1 and N at reduced charging and output." });
-      warnings.push({ code:"LIGHT_GEN_COLD", text:"Cold weather: small gasoline inverter generators can be hard to recoil-start in deep cold. Run the generator outdoors, well away from the house, use fresh stabilized fuel, and follow the manual's cold-weather oil guidance." });
-    } else if (gb.band === "moderate") {
-      warnings.push({ code:"MODERATE_GEN", text:"Moderate-load generator: Champion 8.5kW home standby (100199), $2,469.00 at NoOutage.com (seller price updated Dec 4, 2026), 8.5 kW on LP / 7.5 kW on NG, 120/240V split-phase, under 5% THD. Champion rates its 24V starting system for -22°F to 104°F with no warming kit. Two 12V starting batteries are required and not included. Two-wire start from an inverter is not documented as a factory feature; confirm with Champion. Champion's warranty excludes prime-power use where utility power does not normally exist." });
+      warnings.push({ code:"LIGHT_GEN_120V", text:"Light-load generators (WEN DF280iX, Champion 201319, Honda EU2200i) are 120V-only. Budget's 120V EG4 3000EHV-48 accepts 120V directly; Mid-Range and Premium 240V split-phase inverters include the EG4 Chargeverter Plus ($941.00, 90–264 VAC, UL 1012) to charge the 48V battery bank directly." });
+      warnings.push({ code:"LIGHT_GEN_COLD", text:"Cold weather: small 20-lb propane cylinders can lose vapor pressure in deep cold, and recoil-start gasoline units need fresh stabilized fuel and cold-rated oil. Always run portable generators outdoors well away from living spaces." });
+    } else if (gb.band === "moderate" || gb.band === "large") {
+      warnings.push({ code:"PORTABLE_SHELTER_NOTE", text:"Budget & Mid-Range use 120/240V dual/tri-fuel portable inverter generators (Champion 201537 with StartLINK or DuroMax XP7000iH / XP9500iH / XP11000iH). Plan on a ventilated outdoor weather shelter, exhaust clearance, and LP/gas refueling." });
+      warnings.push({ code:"KOHLER_OFFGRID_WARRANTY", text:"Premium standby auto-pick: Kohler 14RCA-QS6 ($4,999.00, Mowers at Jacks) carries an explicit 18-month / 1,000-hour off-grid warranty (unlike standard Generac, Champion, Cummins, Briggs, and Winco residential standbys which exclude or compromise off-grid warranty). Add a Kohler cold-weather kit for sub-zero winters." });
     } else {
-      warnings.push({ code:"GUARDIAN_NEW", text:"New generator: Generac Guardian 14kW (7223), $4,807.73, in stock at Service Electric Supply on Dec 19, 2026, plus the Generac 2-Wire Start Kit G0071090 ($25.99, in stock). Add a cold-weather kit for sub-zero winters: G0071010 battery pad heater, G0071020 oil heater, G0071032 breather heater (fit listed for units built 2008-2025; confirm fit), and use 5W-30 synthetic oil with the kit. Another 14kW option verified in stock: Generac 14kW cellular standby 7258 at Abt, $4,799." });
+      warnings.push({ code:"HEAVY_GEN_NEW", text:"Heavy / all-electric backup: Budget pairs DuroMax XP11000iH ($2,599.00) + EG4 Chargeverter Plus ($941.00); Mid-Range uses Generac 18kW 7259 ($5,599.00) + G0071090 2-wire start kit; Premium uses Generac 22kW 7260 ($6,189.00) + G0071090 2-wire start kit. Add cold-weather kits for sub-zero winters." });
       warnings.push({ code:"TWO_WIRE_WARRANTY_DISCLAIMER", amber:true, text: TWO_WIRE_DISCLAIMER });
-      warnings.push({ code:"GUARDIAN_WARRANTY", text:"Guardian warranty trade-off: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian. Guardians are still widely used in rural cold-climate off-grid builds with cold-weather kits and 2-wire start, but buyers should understand this trade-off and ask a Generac dealer about coverage or dealer-confirmed alternatives." });
+      warnings.push({ code:"GUARDIAN_WARRANTY", text:"Generac off-grid warranty trade-off: Generac states that prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the standard Guardian warranty. No off-grid-warranted 18–22 kW consumer AC standby is currently confirmed." });
     }
   }
   if (intake.generator === "existing_generac_2wire") {
@@ -1199,8 +1770,8 @@ function evaluateSystem(intake, catalog){
     if (surge.length) warnings.push({ code:"SURGE_LOADS", text:"Described surge loads: " + surge.map(l => l.name).join(", ") + ". Compare startup surge with the inverter's surge rating; consider a soft-start or VFD well pump if margins are tight." });
     if (v240.length) warnings.push({ code:"LOADS_240V", text:"Described 240 V loads: " + v240.map(l => l.name).join(", ") + ". All three tier inverters are 120/240 V split-phase; confirm a custom inverter is split-phase too." });
   }
-  if (intake.install_type === "roof_existing")
-    warnings.push({ code:"ROOF_SNOW", text:"Roof mount: snow-covered panels produce nothing. Check roof snow load and safe snow removal." });
+  if (normalizeInstallType(intake.install_type) === "roof_mount")
+    warnings.push({ code:"ROOF_SNOW", text:"Roof mount: snow-covered panels produce nothing. Check roof structural snow load and safe winter snow removal." });
 
   return {
     intake: Object.assign({}, intake),
@@ -1412,10 +1983,10 @@ function renderQuestions(){
         '</select></label></div>';
     } else {
       body = q.options.map(([v, label, desc]) => {
-        const sel = INTAKE_STATE[q.key] === v;
+        const sel = (q.key === "install_type" ? normalizeInstallType(INTAKE_STATE[q.key]) : INTAKE_STATE[q.key]) === v;
         return '<label class="opt' + (sel ? " sel" : "") + '"><input type="radio" name="' + q.key + '" value="' + v + '"' + (sel ? " checked" : "") + '>' +
           esc(label) + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
-      }).join("");
+      }).join("") + (q.key === "install_type" ? roofTypeSubHtml("") + mountAutoSummaryHtml() : "");
     }
     const hidden = stepMode && i !== stepIndex ? " hidden" : "";
     return '<div class="q" data-q="' + i + '"' + hidden + '><div class="qlabel"><span><span class="qnum">' + (i+1) + '.</span>' + esc(q.title) + '</span></div>' +
@@ -1500,15 +2071,21 @@ function replaceAutoSummary(el, html){
   const det = neu && neu.querySelector("details.whydetails");
   if (det) det.open = wasOpen;
 }
+function autoSummaryKind(el){
+  if (el.classList.contains("autobattery")) return "autobattery";
+  if (el.classList.contains("autogenerator")) return "autogenerator";
+  if (el.classList.contains("automount")) return "automount";
+  return "autopanel";
+}
 function captureAutoOpen(){
-  return Array.prototype.map.call(document.querySelectorAll(".autopanel, .autobattery"), el => {
+  return Array.prototype.map.call(document.querySelectorAll(".autopanel, .autobattery, .autogenerator, .automount"), el => {
     const d = el.querySelector("details.whydetails");
-    return { describe: !!el.closest("#describePanel"), battery: el.classList.contains("autobattery"), open: !!(d && d.open) };
+    return { describe: !!el.closest("#describePanel"), kind: autoSummaryKind(el), open: !!(d && d.open) };
   });
 }
 function restoreAutoOpen(saved){
   saved.forEach(s => {
-    const el = Array.prototype.find.call(document.querySelectorAll(s.battery ? ".autobattery" : ".autopanel"), e => (!!e.closest("#describePanel")) === s.describe);
+    const el = Array.prototype.find.call(document.querySelectorAll("." + s.kind), e => (!!e.closest("#describePanel")) === s.describe);
     const d = el && el.querySelector("details.whydetails");
     if (d) d.open = s.open;
   });
@@ -1516,6 +2093,8 @@ function restoreAutoOpen(saved){
 function refreshPanelUI(){
   document.querySelectorAll(".autopanel").forEach(el => replaceAutoSummary(el, panelAutoSummaryHtml()));
   document.querySelectorAll(".autobattery").forEach(el => replaceAutoSummary(el, batteryAutoSummaryHtml()));
+  document.querySelectorAll(".autogenerator").forEach(el => replaceAutoSummary(el, generatorAutoSummaryHtml()));
+  document.querySelectorAll(".automount").forEach(el => replaceAutoSummary(el, mountAutoSummaryHtml()));
 }
 
 function tierCard(T, best, r){
@@ -1547,6 +2126,8 @@ function renderRest(r){
 
   renderPanelCatalog(r);
   renderBatteryCatalog(r);
+  renderGeneratorCatalog(r);
+  renderMountCatalog(r);
   renderReliabilityAlternatives(r);
 
 }
@@ -1661,7 +2242,134 @@ function renderBatteryCatalog(r){
   }).join("");
 }
 
-document.addEventListener("click", e => { const bf = e.target && e.target.closest && e.target.closest("[data-bform]"); if (bf) { BATTERY_FORM_FILTER = bf.dataset.bform; renderResults(); return; } const pf = e.target && e.target.closest && e.target.closest("[data-pform]"); if (pf) { PANEL_FORM_FILTER = pf.dataset.pform; renderResults(); } });
+let GEN_FORM_FILTER = "all";
+function renderGeneratorCatalog(r){
+  const listEl = $("generatorCatalogList");
+  const filterEl = $("generatorFilterBar");
+  const sumEl = $("generatorCatalogSummary");
+  if (!listEl || !filterEl) return;
+  const all = rankedGenerators(CATALOG);
+  const gb = generatorBand(INTAKE_STATE);
+  const usableKwh = round1(r.derived.nominal_battery_kwh_target * USABLE_FRACTION);
+  const autoIds = new Set();
+  if (INTAKE_STATE.generator === "new_generator") {
+    TIER_ORDER.forEach(t => {
+      const inv = byId(CATALOG, tierInverterId(t, INTAKE_STATE));
+      const spec = generatorSpecForTier(t, gb.band, inv, CATALOG);
+      autoIds.add(spec.gen.id);
+      spec.extras.forEach(ex => autoIds.add(ex.id));
+    });
+  }
+  if (sumEl) sumEl.textContent = "Browse all " + all.length + " ranked backup generators & 48V chargers (lowest to highest price)";
+  const counts = {
+    all: all.length,
+    portable: all.filter(g => g.gen_group === "portable").length,
+    standby: all.filter(g => g.gen_group === "standby").length,
+    dc_charger: all.filter(g => g.gen_group === "dc_charger").length
+  };
+  const filters = [
+    ["all", "All (" + counts.all + ")"],
+    ["portable", "Portable Inverter (" + counts.portable + ")"],
+    ["standby", "Home Standby (" + counts.standby + ")"],
+    ["dc_charger", "48V DC / Chargers (" + counts.dc_charger + ")"]
+  ];
+  filterEl.innerHTML = filters.map(([k, lbl]) =>
+    '<button type="button" class="batt-filter-btn' + (GEN_FORM_FILTER === k ? " sel" : "") + '" data-gform="' + k + '">' + esc(lbl) + '</button>'
+  ).join("");
+  const shown = GEN_FORM_FILTER === "all" ? all : all.filter(g => g.gen_group === GEN_FORM_FILTER);
+  listEl.innerHTML = shown.map(g => {
+    const rank = all.indexOf(g) + 1;
+    const isAuto = autoIds.has(g.id);
+    const relCls = batteryReliabilityClass(g.reliability_tier);
+    const grpLbl = g.gen_group === "portable" ? "Portable Inverter" : g.gen_group === "standby" ? "Home Standby" : "48V DC / Charger";
+    const warCls = /Allowed/i.test(g.offgrid_warranty || "") ? "ok" : (/Excluded|Compromised/i.test(g.offgrid_warranty || "") ? "bad" : "info");
+    const hrs = estRechargeHours(g, usableKwh);
+    const kwTxt = g.lp_kw ? (g.kw + " kW gas / " + g.lp_kw + " kW LP") : (g.kw + " kW");
+    return '<article class="batt-card' + (isAuto ? " is-auto" : "") + '" data-gen-id="' + esc(g.id) + '" data-price="' + g.price + '" data-ggroup="' + esc(g.gen_group) + '">' +
+      '<div class="batt-card-head">' +
+        '<span class="batt-rank">#' + rank + '</span>' +
+        '<span class="batt-price">' + money(g.price) + '</span>' +
+      '</div>' +
+      '<div class="batt-title">' + esc(g.model) + '</div>' +
+      '<div class="batt-badges">' +
+        '<span class="pill info">' + esc(grpLbl) + '</span>' +
+        '<span class="pill ' + relCls + '">' + esc(g.reliability_label || "Reviewed") + '</span>' +
+        '<span class="pill ' + warCls + '">' + esc(g.offgrid_warranty || "Check warranty") + '</span>' +
+        (isAuto ? '<span class="bestpill">Auto-selected for your load</span>' : '') +
+      '</div>' +
+      '<div class="batt-meta">' + esc(kwTxt) + ' · ' + esc(g.voltage || "") + ' · THD: ' + esc(g.thd || "Not stated") + ' · ' + esc(g.start_type || "") + ' · SKU ' + esc(g.sku) + '</div>' +
+      '<div class="batt-bank-est"><strong>For your bank (' + usableKwh + ' kWh usable):</strong> est. ~<strong>' + hrs + ' hr</strong> recharge at continuous rating</div>' +
+      '<div class="batt-rel">' + esc(g.reliability_note || "") + '</div>' +
+      '<div class="buylink"><a href="' + esc(g.affiliate_url || g.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(g.seller) + ' ↗</a></div>' +
+    '</article>';
+  }).join("");
+}
+
+let MOUNT_FORM_FILTER = "all";
+function renderMountCatalog(r){
+  const listEl = $("mountCatalogList");
+  const filterEl = $("mountFilterBar");
+  const sumEl = $("mountCatalogSummary");
+  if (!listEl || !filterEl) return;
+  const all = rankedMounts(CATALOG);
+  const kwh = r.derived.sizing_kwh_per_day;
+  const pPlan = panelPlan(INTAKE_STATE, CATALOG, kwh);
+  const activeMount = mountPlan(INTAKE_STATE, CATALOG, pPlan.panels);
+  if (sumEl) sumEl.textContent = "Browse all " + all.length + " ranked solar mounts (lowest to highest price)";
+  const counts = {
+    all: all.length,
+    economy_ground: all.filter(m => m.mount_group === "economy_ground").length,
+    high_quality_ground: all.filter(m => m.mount_group === "high_quality_ground").length,
+    pole_mount: all.filter(m => m.mount_group === "pole_mount").length,
+    roof_mount: all.filter(m => m.mount_group === "roof_mount").length
+  };
+  const filters = [
+    ["all", "All (" + counts.all + ")"],
+    ["economy_ground", "Economy Ground (" + counts.economy_ground + ")"],
+    ["high_quality_ground", "High-Quality Ground (" + counts.high_quality_ground + ")"],
+    ["pole_mount", "Pole Mount (" + counts.pole_mount + ")"],
+    ["roof_mount", "Roof Mount (" + counts.roof_mount + ")"]
+  ];
+  filterEl.innerHTML = filters.map(([k, lbl]) =>
+    '<button type="button" class="batt-filter-btn' + (MOUNT_FORM_FILTER === k ? " sel" : "") + '" data-mform="' + k + '">' + esc(lbl) + '</button>'
+  ).join("");
+  const shown = MOUNT_FORM_FILTER === "all" ? all : all.filter(m => m.mount_group === MOUNT_FORM_FILTER);
+  listEl.innerHTML = shown.map(m => {
+    const rank = all.indexOf(m) + 1;
+    const isAuto = m.mount_family === activeMount.family;
+    const relCls = batteryReliabilityClass(m.reliability_tier);
+    const est = mountPlanForFamily(m.mount_family, pPlan.panels, CATALOG);
+    return '<article class="batt-card' + (isAuto ? " is-auto" : "") + '" data-mount-id="' + esc(m.id) + '" data-mount-family="' + esc(m.mount_family) + '" data-price="' + m.price + '" data-mgroup="' + esc(m.mount_group) + '">' +
+      '<div class="batt-card-head">' +
+        '<span class="batt-rank">#' + rank + '</span>' +
+        '<span class="batt-price">' + money(m.price) + '</span>' +
+      '</div>' +
+      '<div class="batt-title">' + esc(m.model) + '</div>' +
+      '<div class="batt-badges">' +
+        '<span class="pill info">' + esc(mountGroupLabel(m.mount_group)) + '</span>' +
+        '<span class="pill ' + relCls + '">' + esc(m.reliability_label || "Reviewed") + '</span>' +
+        '<span class="pill ' + stockClass(m.stock) + '">' + esc(m.stock_label) + '</span>' +
+        (isAuto ? '<span class="bestpill">Auto-selected for your array</span>' : '') +
+      '</div>' +
+      '<div class="batt-meta">' + esc(m.snow_wind || "Check engineering specs") + ' · SKU ' + esc(m.sku) + '</div>' +
+      '<div class="batt-bank-est"><strong>For your array (' + pPlan.panels + ' panels):</strong> ' + esc(est.qtyText) + ' = <strong>' + money(est.total) + '</strong> ($' + est.perPanel.toFixed(2) + '/panel)</div>' +
+      '<div class="batt-rel"><strong>Local BOM:</strong> ' + esc(m.hidden_bom || "See listing.") + '</div>' +
+      '<div class="batt-rel">' + esc(m.reliability_note || "") + '</div>' +
+      '<div class="buylink"><a href="' + esc(m.affiliate_url || m.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(m.seller) + ' ↗</a></div>' +
+    '</article>';
+  }).join("");
+}
+
+document.addEventListener("click", e => {
+  const bf = e.target && e.target.closest && e.target.closest("[data-bform]");
+  if (bf) { BATTERY_FORM_FILTER = bf.dataset.bform; renderResults(); return; }
+  const pf = e.target && e.target.closest && e.target.closest("[data-pform]");
+  if (pf) { PANEL_FORM_FILTER = pf.dataset.pform; renderResults(); return; }
+  const gf = e.target && e.target.closest && e.target.closest("[data-gform]");
+  if (gf) { GEN_FORM_FILTER = gf.dataset.gform; renderResults(); return; }
+  const mf = e.target && e.target.closest && e.target.closest("[data-mform]");
+  if (mf) { MOUNT_FORM_FILTER = mf.dataset.mform; renderResults(); }
+});
 
 // Public page no longer renders the affiliate program cards, the FTC disclosure box, or the
 // developer JSON drawer. AFFILIATES, CATALOG (with affiliate_url), PRICES_CHECKED and
@@ -1670,7 +2378,7 @@ document.addEventListener("click", e => { const bf = e.target && e.target.closes
 function rerender(){ INTAKE_STATE.peak_load_w = describePeakW(); renderQuestions(); renderResults(); renderDescribe(); applyMode(); }
 
 const GENERATOR_OPTIONS = [
-  ["new_generator","Include a new backup generator (sized to your load: plug-in inverter, mid-size, or 14kW standby)","Light loads: 120V plug-in inverter generator plus EG4 Chargeverter-GC. Moderate loads: Champion 8.5kW standby. Heavy loads: Generac Guardian 14kW (7223) plus 2-wire start kit G0071090."],
+  ["new_generator","Include a new backup generator (4-band dynamic sizing + battery recharge step-up)","Small cabins: WEN DF280iX / Champion 201319 / Honda EU2200i (+ Chargeverter Plus on 240V inverters). Mid/large homes: 240V dual/tri-fuel inverter portables in Budget/Mid, Kohler 14RCA standby (off-grid warranted) in Premium. Heavy: DuroMax XP11000iH + Chargeverter Plus / Generac 18kW / 22kW."],
   ["existing_generac_2wire","Have an existing Generac that needs two-wire start","Adds the G0071090 2-wire start kit ($25.99) and integration guidance."],
   ["other_existing","Have another generator","Enter the brand/model for generic integration guidance. No generator purchase added."],
   ["none","No generator","No generator in the bill of materials."]
@@ -1706,7 +2414,7 @@ function generatorSectionHtml(suffix){
         '<li>Charge current: size it to cover house loads plus battery charging, within the generator rating.</li></ul></div>';
     }
     if (v === "new_generator" && sel) {
-      extra = '<div class="geninfo">Sized to your load. ' + esc(generatorBandSummary(INTAKE_STATE)) + ' Each tier lists its chosen generator in the bill of materials. Standby generators may need a cold-weather kit in sub-zero winters.</div>';
+      extra = generatorAutoSummaryHtml();
     }
     if (v === "none" && sel) {
       extra = '<div class="geninfo">No generator is added. Winter autonomy then depends on battery capacity and solar production during cloudy stretches.</div>';
@@ -1737,7 +2445,7 @@ function describeSecondaryHtml(){
           esc(label) + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
       }).join("");
       return '<div class="q" data-dq="' + key + '"><div class="qlabel"><span>' + esc(key === "install_type" ? "Mount / installation type" : q.title) + '</span></div>' +
-        body + (q.note ? '<div class="note"><strong>Note:</strong> ' + esc(q.note) + '</div>' : "") + '</div>';
+        body + (key === "install_type" ? roofTypeSubHtml("D") + mountAutoSummaryHtml() : "") + (q.note ? '<div class="note"><strong>Note:</strong> ' + esc(q.note) + '</div>' : "") + '</div>';
     }).join("") + '</div>';
 }
 
@@ -1896,6 +2604,7 @@ document.addEventListener("input", (e) => {
     refreshLoadTotals();
   }
   else if (el.dataset && el.dataset.genradio) { INTAKE_STATE.generator = el.value; renderQuestions(); renderDescribe(); renderResults(); }
+  else if (el.dataset && el.dataset.rooftype) { INTAKE_STATE.roof_type = normalizeRoofType(el.value); renderQuestions(); renderDescribe(); renderResults(); }
   else if (el.type === "radio" && el.dataset && el.dataset.dkey) { INTAKE_STATE[el.dataset.dkey] = el.value; renderQuestions(); renderDescribe(); renderResults(); }
   else if (el.type === "radio" && el.name in INTAKE_STATE) { INTAKE_STATE[el.name] = el.value; renderQuestions(); renderResults(); if (isGuidedQ6Option(el) && e.isTrusted) scrollToBudgetBreakdown(); }
 });
@@ -1983,10 +2692,10 @@ function renderReliabilityAlternatives(r){
       (p.reliability_note ? '<div class="note">' + esc(p.reliability_note) + '</div>' : (p.alt_note ? '<div class="note">' + esc(p.alt_note) + '</div>' : '')) +
       '<div class="buylink"><a href="' + esc(p.affiliate_url || p.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(p.seller) + ' ↗</a></div></li>'; }).join("") + '</ul>').join("") +
     '<div class="note" style="margin-top:8px">Victron MultiPlus-II units are 120 V inverter/chargers without a built-in solar charge controller, so budget for a separate MPPT (for example Victron SmartSolar MPPT 150/70, $435.20 at Current Connected). 120/240 V split-phase needs two units or an autotransformer. They are listed for comparison only and are not priced into any tier.</div>' +
-    '<div class="note" style="margin-top:6px"><strong>Current load (' + kwh.toFixed(1) + ' kWh/day):</strong> Auto-selected panel is <strong>' + esc(plan.item.model) + '</strong> (' + plan.panels + ' panels, ' + money(plan.total) + ') and auto-selected battery is <strong>' + esc(batt.model) + '</strong>. All ' + rankedPanels(CATALOG).length + ' solar panels and ' + rankedBatteries(CATALOG).length + ' LiFePO4 batteries are browsable in the ranked lists above.</div>';
+    '<div class="note" style="margin-top:6px"><strong>Current load (' + kwh.toFixed(1) + ' kWh/day):</strong> Auto-selected panel is <strong>' + esc(plan.item.model) + '</strong> (' + plan.panels + ' panels, ' + money(plan.total) + ') and auto-selected battery is <strong>' + esc(batt.model) + '</strong>. All ' + rankedPanels(CATALOG).length + ' solar panels, ' + rankedBatteries(CATALOG).length + ' LiFePO4 batteries, ' + rankedGenerators(CATALOG).length + ' backup generators &amp; 48V chargers, and ' + rankedMounts(CATALOG).length + ' solar mounts are browsable in the ranked lists above.</div>';
 }
 
-window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, rankedBatteries, rankedPanels, chooseBattery, panelPlan, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
+window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, rankedBatteries, rankedPanels, rankedGenerators, rankedMounts, chooseBattery, panelPlan, generatorBand, mountPlan, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
 </script>
 </body>
 </html>
