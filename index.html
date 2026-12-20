@@ -442,7 +442,7 @@ const QUESTIONS = [
   { key:"inverter_query", title:"Inverter brand / model (type any)", type:"text",
     note:"Type any brand or model, or leave blank for no preference. Cataloged models keep their real price, SKU, stock and link. Anything else is shown as an unpriced custom item with a \"Verify compatibility\" caveat." },
   { key:"battery_setup", title:"Battery chemistry / setup", options:[
-      ["tier_default","Tier default (sample builds)","Budget: SOK heated rack · Mid: EG4 AllWeather · Premium: Pytes V10."],
+      ["tier_default","Tier default (sample builds)","Budget: SOK heated rack · Mid: EG4 AllWeather · Premium: Pytes V10 at light loads, EG4 AllWeather at moderate and heavy loads."],
       ["heated_outdoor","Heated LiFePO4, outdoor IP65+","Wall-mount, weather-rated, self-heating."],
       ["heated_rack","Heated LiFePO4, indoor rack","Server-rack modules in a dry indoor space."],
       ["unheated_indoor","Unheated indoor LiFePO4","Only safe where the space always stays above freezing."] ],
@@ -469,7 +469,7 @@ const IDLE_DRAW_KWH_PER_DAY = 2.0;
 const TIER_ORDER = ["budget","mid","premium"];
 const TIER_LABEL = { budget:"Budget", mid:"Mid-Range", premium:"Premium" };
 const TIER_INVERTER = { budget:"eg4_12000xp_v2", mid:"eg4_18kpv", premium:"solark_15k" };
-const BENCHMARK_BATTERY = { budget:"sok_sk48v100n", mid:"eg4_aw_280", premium:"pytes_v10" };
+const BENCHMARK_BATTERY = { budget:"sok_sk48v100n", mid:"eg4_aw_280", premium:"eg4_aw_280" };
 const BUDGET_CAPS = { under_28k:28000, "28_31k":31000, "31_35k":35000, "35k_plus":Infinity, any:Infinity };
 
 function byId(catalog, id){ const p = catalog.find(x => x.id === id); if(!p) throw new Error("Catalog item missing: " + id); return p; }
@@ -493,7 +493,6 @@ function chooseBattery(tier, intake, catalog, warnings, derived){
   }
   if (setup === "heated_rack") return "sok_sk48v100n";
   // heated_outdoor
-  if (tier === "premium") return "pytes_v10";
   return "eg4_aw_280";
 }
 
