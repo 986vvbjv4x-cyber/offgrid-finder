@@ -178,8 +178,8 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Type <em>“cabin: fridge, chest freezer, LED lights, Starlink”</em> into Describe Your Load. The tool recognizes 4 loads totaling <strong>4.10 kWh/day</strong> and 430 W of running load, a light load.</p>
-  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (1 × EG4 WallMount Indoor 314Ah 16 kWh in every tier; auto-selected from the reliability-reviewed catalog as the best-value UL 1973 self-heated fit at 15.4 kWh, saving $2,509.99 over 2 × 14.3 kWh packs, while all 10 ranked batteries stay browsable below the tier totals), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 9 × Rich Solar MEGA 200 ONYX 200W panels ($239.99 each, RS-M200B, ships one panel at a time; auto-selected for its UL certification and stated 25-year output / 10-year workmanship warranty), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
-  <p>Equipment totals: <strong>Budget $9,970.88</strong> · <strong>Mid-Range $12,409.86</strong> · <strong>Premium $16,058.87</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
+  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (1 × EG4 WallMount Indoor 314Ah 16 kWh in every tier; auto-selected from the reliability-reviewed catalog as the lowest-cost proven UL 1973 self-heated fit at 15.4 kWh, while all 14 ranked batteries stay browsable below the tier totals), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 9 × Renogy 200W N-Type panels ($179.99 each, RSP200DC-US, ships one panel at a time; dynamically auto-selected as the lowest-cost reliability-reviewed panel purchase at 4.10 kWh/day, while all 22 ranked panels stay browsable below), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
+  <p>Equipment totals: <strong>Budget $9,430.88</strong> · <strong>Mid-Range $11,869.86</strong> · <strong>Premium $15,518.87</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -216,9 +216,16 @@
 
     <div class="callout" id="idleCaveat"></div>
 
+    <details class="card battery-catalog panel-catalog" id="panelCatalog">
+      <summary id="panelCatalogSummary">Browse all 22 ranked solar panels (lowest to highest price)</summary>
+      <p class="note" style="margin-top:6px">New solar panels checked Dec 19, 2026, ranked lowest to highest listing price across single panels, small packs, 8–15 panel minimums, and 36-panel pallets. Dynamic auto-selection evaluates every reliability-approved listing against your daily load and true shipping minimum to pick the lowest total purchase cost; watch-list and comparison-only models remain browse-only.</p>
+      <div class="batt-filter-bar" id="panelFilterBar" role="group" aria-label="Filter solar panels by purchase minimum"></div>
+      <div class="batt-grid" id="panelCatalogList"></div>
+    </details>
+
     <details class="card battery-catalog" id="batteryCatalog">
-      <summary id="batteryCatalogSummary">Browse all 10 ranked LiFePO4 batteries (lowest to highest price)</summary>
-      <p class="note" style="margin-top:6px">Grade A new LiFePO4 cells only, checked Dec 19, 2026, ranked lowest to highest unit price across Drop-in, Server-Rack, and Wall-Mount form factors. Reliability standings come from the Solar Hardware Quality Review audit and DIY Solar Forum / warranty checks. Only high-reliability, UL 1973-listed, self-heated models are eligible for automatic cold-weather off-grid selection.</p>
+      <summary id="batteryCatalogSummary">Browse all 14 ranked LiFePO4 batteries (lowest to highest price)</summary>
+      <p class="note" style="margin-top:6px">Grade A new LiFePO4 cells only, checked Dec 19, 2026, ranked lowest to highest unit price across Drop-in, Server-Rack, Wall-Mount, and Floor-Standing form factors. Reliability standings come from the Solar Hardware Quality Review audit and DIY Solar Forum / warranty checks. Only proven, UL-listed, self-heated models are eligible for automatic cold-weather off-grid selection (new or watch-list units stay browse-only).</p>
       <div class="batt-filter-bar" id="batteryFilterBar" role="group" aria-label="Filter batteries by form factor"></div>
       <div class="batt-grid" id="batteryCatalogList"></div>
     </details>
@@ -326,14 +333,50 @@ const CATALOG = [
     reliability_tier:"watch", reliability_label:"Watch", auto_eligible:false,
     reliability_note:"DIY Solar Forum owners report consistent 24-hour email warranty turnaround and plug-and-play Victron comms, but 5-year warranty, no internal heating, and no UL 1973 pack listing." },
 
-  { id:"eg4_lifepower4_v2", cat:"battery", brand:"EG4", model:"EG4 LifePower4 V2 48V 100Ah Server-Rack Battery", sku:"1511105",
-    kwh:5.12, heated:false, ip_rating:"IP20", form:"rack", form_label:"Server-Rack", listings:["UL1973","UL9540A","UL9540"],
-    closed_loop:["EG4","Sol-Ark","Victron","Schneider"], warranty:"10-year", cell_grade:"Grade A (new)",
-    seller:"Signature Solar", price:1470.99,
-    url:"https://signaturesolar.com/eg4-lifepower4-v2-lithium-battery-48v-100ah-server-rack-battery/", affiliate_url:null,
-    stock:"purchasable", stock_label:"Purchasable", indoor_only:true, checked_at:"2026-12-19",
-    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
-    reliability_note:"Updated V2 5.12 kWh server-rack pack with UL 1973 / UL 9540A listing, auto-addressing, and 10-year warranty backed by Signature Solar; unheated (conditioned indoor space only)." },
+  { id:"ecoworthy_cubix100_v3", cat:"battery", brand:"ECO-WORTHY", model:"ECO-WORTHY Cubix100 Pro V3 48V 100Ah Self-Heating Server-Rack Battery (5.12 kWh)", sku:"GW-L13L100AHCUBIXV3-1",
+    kwh:5.12, heated:true, ip_rating:"IP20", form:"rack", form_label:"Server-Rack", listings:["UL1973 (Intertek)"],
+    closed_loop:["CAN","RS485"], warranty:"10-year", cell_grade:"Grade A (new)",
+    seller:"ECO-WORTHY", price:970.00,
+    url:"https://www.eco-worthy.com/products/eco-worthy-cubix100-pro-v3-48v-100ah-self-heating-server-rack-battery-active-balancing-low-temp-charge-10-years-warranty-ul1973", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch (Browse-only)", auto_eligible:false,
+    reliability_note:"Browse-only for now: UL 1973 (Intertek), 10-year warranty, 3A active balancing, self-heating below 32°F, and strong Will Prowse cell/capacity cycle tests ($189.45/kWh), but the self-heating V3 revision only started shipping Dec 3, 2026 so it has thin field history." },
+
+  { id:"trophy_51_100e_3ul", cat:"battery", brand:"Trophy Battery", model:"Trophy Battery 51.2V 100Ah Heated Rack-Mount Battery (5.12 kWh)", sku:"51.2V100E-3UL",
+    kwh:5.12, heated:true, ip_rating:"IP20", form:"rack", form_label:"Server-Rack", listings:["UL1973","UL9540A (ETL/Intertek)"],
+    closed_loop:["CAN","RS485"], warranty:"10-year non-prorated", cell_grade:"Grade A (new, EVE cells)",
+    seller:"Trophy Battery", price:995.00,
+    url:"https://trophybattery.com/product/51-2v100e-3ul-battery/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (sale $995; reg $1,695)", indoor_only:true, checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"19\" rack-mount with ears, internal heaters, DC breaker, EVE cells, UL 1973/9540A, and 10-year non-prorated US-supported warranty ($194.34/kWh at $995 sale vs $1,695 regular). Early 2022 CATL-cell units had forum SOC/failure reports handled promptly under warranty; current EVE-cell UL units are later revisions. Sale price may end." },
+
+  { id:"pytes_v5", cat:"battery", brand:"Pytes", model:"Pytes V5 48V 100Ah Heated Server-Rack Battery (5.12 kWh)", sku:"1650001 (PY-V5)",
+    kwh:5.12, heated:true, ip_rating:"IP20", form:"rack", form_label:"Server-Rack", listings:["UL1973","UL9540 (w/ EG4 18kPV/12kPV)"],
+    closed_loop:["CAN","RS485","EG4","Victron","Sol-Ark"], warranty:"10-year", cell_grade:"Grade A (new)",
+    seller:"Signature Solar", price:1450.00,
+    url:"https://signaturesolar.com/pytes-v5-lifepo4-battery/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Replaces the discontinued Pytes E-BOX 48100R and unavailable EG4 LifePower4 V2. Self-heating confirmed by owners down to -10°C, UL 1973 / UL 9540 listed, 10-year warranty ($283.20/kWh). One Victron SOC cycling report was fixed via Pytes firmware update." },
+
+  { id:"trophy_51_220e_2ul", cat:"battery", brand:"Trophy Battery", model:"Trophy Battery 51.2V 220Ah Heated Floor-Standing Battery (11.264 kWh)", sku:"51.2V220E-2UL",
+    kwh:11.264, heated:true, ip_rating:"IP20", form:"floor", form_label:"Floor-Standing", listings:["UL certified (UL Standards)"],
+    closed_loop:["CAN","RS485"], warranty:"10-year non-prorated", cell_grade:"Grade A (new, EVE 230Ah cells)",
+    seller:"Trophy Battery", price:1990.00,
+    url:"https://trophybattery.com/product/51-2v220e-2ul-trophy-battery/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (sale $1,990; reg $3,695)", indoor_only:true, checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Lowest $/kWh among heated UL-certified candidates ($176.67/kWh at $1,990 sale vs $3,695 regular). Steel floor-standing enclosure with internal heaters, DC breaker, EVE 230Ah cells, and 10-year non-prorated warranty. DIY Solar Forum owners praised build quality; same 2022 early-revision caveat as the 100Ah model. Sale price may end." },
+
+  { id:"eg4_aw_314", cat:"battery", brand:"EG4", model:"EG4 WallMount All-Weather 314Ah 16 kWh Outdoor Battery", sku:"1510983",
+    kwh:16.0, heated:true, ip_rating:"IP65", form:"wall", form_label:"Wall-Mount", listings:["UL1973","UL9540A"],
+    closed_loop:["EG4","Sol-Ark (EG4-stated)"], warranty:"10-year", cell_grade:"Grade A (new)",
+    seller:"Signature Solar", price:3835.00,
+    url:"https://signaturesolar.com/eg4-allweather-wallmount-battery-48v-314ah-16kwh/", affiliate_url:null,
+    stock:"purchasable", stock_label:"In stock, purchasable", indoor_only:false, checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Outdoor-rated IP65 heated 16 kWh model in the EG4 AllWeather family ($239.69/kWh). Higher capacity per enclosure than the AllWeather 280Ah (14.3 kWh, $218.53/kWh) for outdoor installs that want 16 kWh per unit." },
 
   { id:"epoch_rack_100", cat:"battery", brand:"Epoch", model:"Epoch 48V 100Ah Self-Heating Server-Rack Battery", sku:"SR48100H",
     kwh:5.12, heated:true, ip_rating:"IP20", form:"rack", form_label:"Server-Rack", listings:["UL1973 (ETL)"],
@@ -427,53 +470,173 @@ const CATALOG = [
     alt_note:"Generator only, no transfer switch. Needs two 12V starting batteries (not included). Larger Champion 12.5kW 100136 is $3,103 at the same seller." },
 
   { id:"solarspace_580_pallet", cat:"panel", brand:"SolarSpace", model:"SolarSpace 580W bifacial pallet (36 panels, 20.88 kW)", sku:"SS8-72HD-580-N",
-    watts:580, panels:36, seller:"A1 SolarStore", price:5612.40,
+    watts:580, panels:36, min_order:1, warranty:"12-yr product / 30-yr output", seller:"A1 SolarStore", price:5612.40,
     url:"https://a1solarstore.com/solarspace-580w-solar-panel-144-cell-bifacial-ss8-72hd-580n-wholesale-36-panels-per-pallet.html", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (36-panel minimum)", checked_at:"2026-12-19",
-    purchase:"Pallet-only (36 panels per pallet)" },
+    stock:"in_stock", stock_label:"In stock (36-panel pallet)", checked_at:"2026-12-19",
+    purchase:"Pallet-only (36 panels per pallet)",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Lowest $/W new pallet in the catalog ($0.27/W, 20.88 kW per pallet). No panel watch items found; ideal for large off-grid arrays." },
 
   { id:"seraphim_450_pallet", cat:"panel", brand:"Seraphim", model:"Seraphim 450W bifacial pallet (36 panels, 16.2 kW)", sku:"SRP-450-BTE-BG",
-    watts:450, panels:36, seller:"Signature Solar", price:5670.00,
+    watts:450, panels:36, min_order:1, warranty:"15-yr product / 30-yr output", seller:"Signature Solar", price:5670.00,
     url:"https://signaturesolar.com/pallet-of-seraphim-450w-bifacial-solar-panels", affiliate_url:null,
-    stock:"purchasable", stock_label:"Purchasable", checked_at:"2026-12-19",
+    stock:"purchasable", stock_label:"Purchasable (36-panel pallet)", checked_at:"2026-12-19",
     alt_note:"Other Signature mid-size pallets: Aptos 550W ×31 $6,291.45; ZNShine 550W ×36 $6,732.",
-    purchase:"Pallet-only (36 panels per pallet)" },
+    purchase:"Pallet-only (36 panels per pallet)",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Established Tier-1 bifacial pallet from Signature Solar ($0.35/W, 16.2 kW per pallet)." },
 
   { id:"regitec_415_pallet", cat:"panel", brand:"Regitec", model:"Regitec 415W monofacial PERC pallet (36 panels, 14.94 kW)", sku:"RMH54/415B1",
-    watts:415, panels:36, seller:"A1 SolarStore", price:4342.32,
+    watts:415, panels:36, min_order:1, warranty:"12-yr product / 25-yr output", seller:"A1 SolarStore", price:4342.32,
     url:"https://a1solarstore.com/regitec-415w-solar-panel-108-cell-rmh54-415b1-wholesale-36-panels-per-pallet.html", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (36-panel minimum)", checked_at:"2026-12-19",
-    purchase:"Pallet-only (36 panels per pallet)", alt_note:"$120.62 per panel, $0.29/W on the pallet listing." },
+    stock:"in_stock", stock_label:"In stock (36-panel pallet)", checked_at:"2026-12-19",
+    purchase:"Pallet-only (36 panels per pallet)", alt_note:"$120.62 per panel, $0.29/W on the pallet listing.",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Lowest total-price full pallet ($4,342.32 for 36 panels / 14.94 kW, $0.29/W). Strong value for ~28–35 kWh/day arrays." },
+
+  { id:"cw_450_small", cat:"panel", brand:"CW Energy", model:"CW Energy 450W Monofacial Solar Panel", sku:"1400083 (CWT450 108TNFB10)",
+    watts:450, panels:1, min_order:10, warranty:"25-yr product / 30-yr output", seller:"Signature Solar", price:175.50,
+    url:"https://signaturesolar.com/cw-energy-450w-monofacial-solar-panel/", affiliate_url:null,
+    stock:"purchasable", stock_label:"In stock (10-panel minimum)", checked_at:"2026-12-19",
+    purchase:"Small quantity (10-panel minimum)",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Lowest $/W among 10-panel-minimum listings carrying a 25-year product / 30-year output warranty ($0.39/W, $1,755 for 10 panels / 4.5 kW)." },
+
+  { id:"aptos_460_small", cat:"panel", brand:"Aptos", model:"Aptos 460W Monofacial Solar Panel", sku:"1503999 (DNA-120-MF10-460W)",
+    watts:460, panels:1, min_order:10, warranty:"30-yr product / 30-yr output", seller:"Signature Solar", price:188.60,
+    url:"https://signaturesolar.com/aptos-460w-monofacial-solar-panel/", affiliate_url:null,
+    stock:"purchasable", stock_label:"In stock (10-panel minimum)", checked_at:"2026-12-19",
+    purchase:"Small quantity (10-panel minimum)",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Same Aptos DNA line as the 415W model with more watts at a lower $/W ($0.41/W vs $0.46/W) and a 30-year product / 30-year performance warranty." },
+
+  { id:"aptos_440_small", cat:"panel", brand:"Aptos", model:"Aptos 440W Monofacial N-Type Solar Panel", sku:"1400087 (DNA-108-MFN10-440W)",
+    watts:440, panels:1, min_order:10, warranty:"30-yr product / 30-yr output", seller:"Signature Solar", price:189.20,
+    url:"https://signaturesolar.com/aptos-440w-monofacial-n-type-technology-solar-panel/", affiliate_url:null,
+    stock:"purchasable", stock_label:"In stock (10-panel minimum)", checked_at:"2026-12-19",
+    purchase:"Small quantity (10-panel minimum)",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Aptos N-Type cells with a 30-year product / 30-year performance warranty ($0.43/W)." },
 
   { id:"aptos_415_small", cat:"panel", brand:"Aptos", model:"Aptos 415W monofacial PERC panel (clearance)", sku:"DNA-108-MF10-415W",
-    watts:415, panels:1, seller:"A1 SolarStore", price:189.36,
+    watts:415, panels:1, min_order:10, warranty:"30-yr warranty", seller:"A1 SolarStore", price:189.36,
     url:"https://a1solarstore.com/aptos-solar-415w-solar-panel-108-cells-bob-dna-108-mf10-415w-clearance.html", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (10-panel minimum)", checked_at:"2026-12-19",
-    purchase:"Small quantity (10-panel minimum)", alt_note:"$0.46/W. 30-year warranty listed by A1 SolarStore." },
+    purchase:"Small quantity (10-panel minimum)", alt_note:"$0.46/W. 30-year warranty listed by A1 SolarStore.",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Established Aptos DNA line with 30-year warranty listed by A1 SolarStore ($0.46/W; Aptos 460W at Signature Solar offers more watts for less)." },
+
+  { id:"hyundai_440_small", cat:"panel", brand:"Hyundai", model:"Hyundai 440W Bifacial N-Type TOPCon Solar Panel", sku:"1400071 (HiN-T440NF(BK))",
+    watts:440, panels:1, min_order:10, warranty:"25-yr product / 30-yr output", seller:"Signature Solar", price:228.80,
+    url:"https://signaturesolar.com/hyundai-440w-bifacial-solar-panel/", affiliate_url:null,
+    stock:"purchasable", stock_label:"In stock (10-panel minimum)", checked_at:"2026-12-19",
+    purchase:"Small quantity (10-panel minimum)",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Tier-1 brand, dual-glass N-Type TOPCon bifacial with 25-year product / 30-year output warranty ($0.52/W). Premium small-quantity option." },
+
+  { id:"mission_435_small", cat:"panel", brand:"Mission Solar", model:"Mission Solar 435W Monofacial N-Type TOPCon Panel (US-Made)", sku:"1400064 (MSX10-435HN0B)",
+    watts:435, panels:1, min_order:10, warranty:"25-yr workmanship / 30-yr output", seller:"Signature Solar", price:235.00,
+    url:"https://signaturesolar.com/mission-solar-435w-monofacial-solar-panel-domestic-content/", affiliate_url:null,
+    stock:"purchasable", stock_label:"In stock (10-panel minimum)", checked_at:"2026-12-19",
+    purchase:"Small quantity (10-panel minimum)",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Made in San Antonio, TX with 25-year workmanship / 30-year performance warranty ($0.54/W). Premium domestic-content option." },
 
   { id:"solarspace_580_small", cat:"panel", brand:"SolarSpace", model:"SolarSpace 580W bifacial TOPCon panel (clearance)", sku:"SS8-72HD-580-N",
-    watts:580, panels:1, seller:"A1 SolarStore", price:255.37,
+    watts:580, panels:1, min_order:10, warranty:"12-yr product / 30-yr output", seller:"A1 SolarStore", price:255.37,
     url:"https://a1solarstore.com/solarspace-580w-solar-panel-144-cell-bifacial-ss8-72hd-580n.html", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (10-panel minimum)", checked_at:"2026-12-19",
-    purchase:"Small quantity (10-panel minimum)", alt_note:"$0.44/W." },
+    purchase:"Small quantity (10-panel minimum)", alt_note:"$0.44/W.",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"High-wattage 580W bifacial TOPCon panel sold down to 10 panels ($0.44/W) — fewer rails and mounts for medium-large arrays." },
 
   { id:"seraphim_450_small", cat:"panel", brand:"Seraphim", model:"Seraphim 450W N-type bifacial panel", sku:"1400035 (SRP-450-BTE-BG)",
-    watts:450, panels:1, seller:"Signature Solar", price:162.00,
+    watts:450, panels:1, min_order:15, warranty:"15-yr product / 30-yr output", seller:"Signature Solar", price:162.00,
     url:"https://signaturesolar.com/seraphim-450w-bifacial-solar-panel/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (15-panel minimum)", checked_at:"2026-12-19",
-    purchase:"Small quantity (15-panel minimum)", alt_note:"$0.36/W." },
+    purchase:"Small quantity (15-panel minimum)", alt_note:"$0.36/W.",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Lowest $/W among reliability-approved non-pallet listings ($0.36/W, $2,430 for 15 panels / 6.75 kW). Best value in the ~14–27 kWh/day band." },
+
+  { id:"richsolar_400_8pack", cat:"panel", brand:"Rich Solar", model:"Rich Solar MEGA 400 400W Solar Panel (8-Pack, 3.2 kW)", sku:"RS-M400-8",
+    watts:400, panels:8, min_order:1, warranty:"12-yr workmanship / 25-yr output · UL 61730", seller:"Rich Solar", price:2699.99,
+    url:"https://richsolar.com/products/mega-400-400-watt-24-volt-solar-panel", affiliate_url:null,
+    stock:"available", stock_label:"Available (8-panel pack)", checked_at:"2026-12-19",
+    purchase:"8-panel pack ($337.50/panel)",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"UL 61730 listed with 12-yr workmanship / 25-yr output warranty ($0.84/W). Fills the 8–9 panel gap where 10-panel minimums overshoot, though 10-panel bulk listings cost less total." },
+
+  { id:"richsolar_410_8pack", cat:"panel", brand:"Rich Solar", model:"Rich Solar MEGA 410 410W Solar Panel (8-Pack, 3.28 kW)", sku:"RS-M410-8",
+    watts:410, panels:8, min_order:1, warranty:"12-yr workmanship / 25-yr output · UL 61730", seller:"Rich Solar", price:2799.99,
+    url:"https://richsolar.com/products/mega-410-410-watt-24-volt-solar-panel", affiliate_url:null,
+    stock:"available", stock_label:"Available (8-panel pack)", checked_at:"2026-12-19",
+    purchase:"8-panel pack ($350.00/panel)",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"UL 61730 listed 8-panel pack with 12-yr workmanship / 25-yr output warranty ($0.85/W). Same 8–9 panel gap-filler role as MEGA 400." },
 
   { id:"alexus_400_single", cat:"panel", brand:"Alexus Solar", model:"Alexus Solar 400W monofacial PERC half-cell panel (full black)", sku:"ALEX-400-B-54-S-N",
-    watts:400, panels:1, seller:"SanTan Solar", price:145.00,
+    watts:400, panels:1, min_order:10, warranty:"Manufacturer warranty (no stated term)", seller:"SanTan Solar", price:145.00,
     url:"https://www.santansolar.com/product/alexus-solar-400w-mono-solar-panel/", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (10-panel minimum for shipped orders)", checked_at:"2026-12-19",
-    purchase:"10-panel minimum for shipped orders", alt_note:"$0.36/W. Listed as a new solar panel. Reliability watch: lesser-known house brand (made in Cambodia), SanTan lists only Manufacture Warranty with no stated term; DIY Solar Forum owners report normal output over a few months but little long-term data. SanTan FAQ: minimum of 10 panels per shipped order, fewer only by local pickup." },
+    stock:"in_stock", stock_label:"In stock (10-panel minimum shipped)", checked_at:"2026-12-19",
+    purchase:"10-panel minimum for shipped orders", alt_note:"$0.36/W. Listed as a new solar panel. SanTan FAQ: minimum of 10 panels per shipped order, fewer only by local pickup.",
+    reliability_tier:"watch", reliability_label:"Watch (Browse-only)", auto_eligible:false,
+    reliability_note:"Reliability watch: lesser-known house brand (made in Cambodia), SanTan lists only Manufacture Warranty with no stated term, and SanTan Solar requires a 10-panel minimum for shipped orders (fewer only by local pickup)." },
 
   { id:"renogy_200_single", cat:"panel", brand:"Renogy", model:"Renogy 200W N-Type solar panel (1 piece)", sku:"RSP200DC-US",
-    watts:200, panels:1, seller:"Renogy", price:179.99,
+    watts:200, panels:1, min_order:1, warranty:"10-yr materials / 25-yr output", seller:"Renogy", price:179.99,
     url:"https://www.renogy.com/products/200w-n-type-high-efficiency-solar-panel", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19",
-    purchase:"Sold individually (ships one panel at a time)", alt_note:"$0.90/W. Established brand, sold as 1 piece; lower $/W than other true single-panel listings." },
+    purchase:"Sold individually (ships one panel at a time)", alt_note:"$0.90/W. Established brand, sold as 1 piece; lower $/W than other true single-panel listings.",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Lowest-cost reliability-reviewed single panel ($0.90/W) from an established brand with a stated 10-year materials / 25-year output warranty; ships one panel at a time for small arrays." },
+
+  { id:"renogy_200_bifacial", cat:"panel", brand:"Renogy", model:"Renogy 200W N-Type Bifacial Solar Panel (1 piece)", sku:"RSP200DCT-US",
+    watts:200, panels:1, min_order:1, warranty:"10-yr materials / 25-yr output", seller:"Renogy", price:199.99,
+    url:"https://www.renogy.com/products/100-200w-n-type-bifacial-solar-panel", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19",
+    purchase:"Sold individually (ships one panel at a time)",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"True single-panel N-Type bifacial option ($1.00/W) with 10-yr materials / 25-yr output warranty. Helpful rear-side gain over snow or raised ground mounts." },
+
+  { id:"renogy_320_2pack", cat:"panel", brand:"Renogy", model:"Renogy 320W N-Type Monocrystalline Solar Panel (2-Pack, 640W)", sku:"RSP320DC-BKx2-US",
+    watts:320, panels:2, min_order:1, warranty:"10-yr workmanship / 25-yr output", seller:"Renogy", price:599.99,
+    url:"https://www.renogy.com/products/renogy-n-type-320-watt-monocrystalline-solar-panel", affiliate_url:null,
+    stock:"in_stock", stock_label:"Available (2-panel pack)", checked_at:"2026-12-19",
+    purchase:"2-panel pack ($300.00/panel)",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Larger 320W format sold in small packs (2/4/6/8/10) from an established brand ($0.94/W, 10/25-yr warranty). Fewer panels and mounts than 200W singles for 2–8 panel shipped arrays." },
+
+  { id:"richsolar_250_single", cat:"panel", brand:"Rich Solar", model:"Rich Solar MEGA 250 ONYX 250W Solar Panel (1 panel)", sku:"RS-M250B",
+    watts:250, panels:1, min_order:1, warranty:"10-yr workmanship / 25-yr output · UL 61730", seller:"Rich Solar", price:299.99,
+    url:"https://richsolar.com/products/mega-250-onyx-250-watt-solar-panel-premier-12v-off-grid-solar-panel-for-rvs-vans-boats-25-year-output-warranty", affiliate_url:null,
+    stock:"in_stock", stock_label:"Available (sold individually)", checked_at:"2026-12-19",
+    purchase:"Sold individually (ships one panel at a time)",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"True single-panel UL 61730 option ($1.20/W) with the same 25-yr output / 10-yr workmanship warranty as MEGA 200 ONYX and more watts per panel." },
+
+  { id:"bougerv_200_shadepower", cat:"panel", brand:"BougeRV", model:"BougeRV 200W N-Type ShadePower Rigid Solar Panel (1 panel)", sku:"SP005-BK",
+    watts:200, panels:1, min_order:1, warranty:"10-yr workmanship / 30-yr output", seller:"BougeRV", price:219.99,
+    url:"https://www.bougerv.com/products/200-watt-n-type-shade-power-rigid-solar-panel", affiliate_url:null,
+    stock:"in_stock", stock_label:"Available (sold individually)", checked_at:"2026-12-19",
+    purchase:"Sold individually (comparison-only)",
+    reliability_tier:"watch", reliability_label:"Comparison-only", auto_eligible:false,
+    reliability_note:"Comparison-only: true single panel ($1.10/W) with stated 10/30-yr warranty, but carries minor owner QC caveats (support sent replacements) and costs more per watt than Renogy 200W." },
+
+  { id:"battleborn_230_single", cat:"panel", brand:"Battle Born", model:"Battle Born Elite 230W Rigid Solar Panel (1 panel)", sku:"BBPV-12-230",
+    watts:230, panels:1, min_order:1, warranty:"10-yr product / 25-yr output", seller:"Battle Born Batteries", price:229.99,
+    url:"https://www.battlebornbatteries.com/products/battle-born-elite-230w-12v-rigid-solar-panel", affiliate_url:null,
+    stock:"in_stock", stock_label:"Available (sold individually)", checked_at:"2026-12-19",
+    purchase:"Sold individually (comparison-only)",
+    reliability_tier:"strong", reliability_label:"Comparison-only", auto_eligible:false,
+    reliability_note:"Comparison-only: true single panel ($1.00/W) from a US brand with strong battery support and 10/25-yr warranty." },
+
+  { id:"bougerv_400_bifacial", cat:"panel", brand:"BougeRV", model:"BougeRV 400W N-Type Rigid Bifacial Solar Panel (1 panel)", sku:"ISE240N",
+    watts:400, panels:1, min_order:1, warranty:"10-yr workmanship / 30-yr output", seller:"BougeRV", price:499.99,
+    url:"https://www.bougerv.com/products/bougerv-400-watt-16bb-mono-solar-panel", affiliate_url:null,
+    stock:"in_stock", stock_label:"Available (sold individually)", checked_at:"2026-12-19",
+    purchase:"Sold individually (comparison-only)",
+    reliability_tier:"watch", reliability_label:"Comparison-only", auto_eligible:false,
+    reliability_note:"Comparison-only: true single 400W panel that ships alone (unlike 10-panel minimums), but poor $/W ($1.25/W) and minor BougeRV QC/support caveat." },
 
   { id:"ironridge_gm_36", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 36 panels (pipe not included)", sku:"IR-GM-36P (36-panel size)",
     panels:36, snow_psf:60, seller:"RockSolar", price:5879.99,
@@ -516,13 +679,14 @@ const CATALOG = [
     url:"https://www.santansolar.com/product/eg4-brightmount-v2-1-groundmount-with-extensions-3-4-panels/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (surplus)", checked_at:"2026-12-19" },
 
-  // Reliability-review additions (Dec 19, 2026). alternative_only: shown in "Reliability-reviewed alternatives", never auto-selected into tier totals.
+  // Reliability-review additions (Dec 19, 2026).
   { id:"richsolar_200_single", cat:"panel", brand:"Rich Solar", model:"Rich Solar MEGA 200 ONYX 200W solar panel (1 panel)", sku:"RS-M200B",
-    watts:200, panels:1, seller:"Rich Solar", price:239.99,
+    watts:200, panels:1, min_order:1, warranty:"10-yr workmanship / 25-yr output · UL certified", seller:"Rich Solar", price:239.99,
     url:"https://richsolar.com/products/mega-200-onyx-200-watt-solar-panel-premier-12v-off-grid-solar-panel-for-rvs-cabins-boats-25-year-output-warranty", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19", alternative_only:true,
+    stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19",
     purchase:"Sold individually (ships one panel at a time)", alt_note:"$1.20/W. 25-year power output / 10-year workmanship warranty per Rich Solar; UL certified.",
-    reliability_note:"Premium-priced true single-panel option from an established brand with a stated warranty, for buyers who want one or a few panels shipped." },
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"UL-certified true single-panel option ($1.20/W) from an established brand with a stated 25-year output / 10-year workmanship warranty, for buyers who want one or a few panels shipped." },
 
   { id:"victron_mp2_48_3000", cat:"inverter", brand:"Victron", model:"Victron MultiPlus-II 48/3000/35-50 120V inverter/charger (UL 1741)", sku:"PMP482305102",
     kw:2.4, battery_voltage:48, seller:"Current Connected", price:942.65,
@@ -611,7 +775,7 @@ function rankedBatteries(catalog){
   return (catalog || CATALOG).filter(x => x.cat === "battery").slice().sort((a, b) => a.price - b.price || (a.price / a.kwh) - (b.price / b.kwh));
 }
 function batteryFormLabel(b){
-  return b.form_label || (b.form === "dropin" ? "Drop-in" : b.form === "rack" ? "Server-Rack" : "Wall-Mount");
+  return b.form_label || (b.form === "dropin" ? "Drop-in" : b.form === "rack" ? "Server-Rack" : b.form === "floor" ? "Floor-Standing" : "Wall-Mount");
 }
 function batteryReliabilityClass(tier){
   return tier === "top" ? "ok" : tier === "strong" ? "info" : "warn";
@@ -660,89 +824,77 @@ function generatorBandSummary(intake){
   return GEN_BAND_LABEL[b.band] + " (" + b.basis + "): " + pick + ".";
 }
 
-// ---- Panel type & purchase quantity -------------------------------------------
+// ---- Panel pool ranking & dynamic purchase quantity ---------------------------
 // Rough array sizing: daily kWh / 3 winter peak-sun hours / 0.80 system efficiency.
 const PANEL_SUN_HOURS = 3, PANEL_EFF = 0.80;
-const PANEL_TYPES = {
-  solarspace_580: { pallet:"solarspace_580_pallet", small:"solarspace_580_small", min_small:10, watts:580 },
-  signature_mid:  { pallet:"seraphim_450_pallet",   small:"seraphim_450_small",   min_small:15, watts:450 },
-  mono_415:       { pallet:"regitec_415_pallet",    small:"aptos_415_small",     min_small:10, watts:415 },
-  single_400:     { single:"alexus_400_single", watts:400, min_single:10 },  // SanTan Solar: 10-panel minimum per shipped order
-  single_200:     { single:"renogy_200_single", watts:200 },
-  single_200_rich:{ single:"richsolar_200_single", watts:200 }
-};
 function panelsNeeded(kwh, watts){ return Math.max(1, Math.ceil(kwh * 1000 / (PANEL_SUN_HOURS * PANEL_EFF * watts) - 1e-9)); }
 function panelLoadKwh(){
   return Number(INTAKE_STATE.winter_kwh_per_day) + (INTAKE_STATE.include_idle_draw ? IDLE_DRAW_KWH_PER_DAY : 0);
 }
-// Panel selection is fully automatic (no manual panel picker), reliability-first, per the
-// Solar Hardware Quality Review inaugural audit (Dec 19, 2026) and real shipping minimums:
-//  - Small arrays that need fewer than 10 x 415W panels (below about 9.0 kWh/day): Rich Solar MEGA 200 ONYX 200W
-//    singles, which ship one panel at a time. The audit: established brand, 25-year power / 10-year workmanship
-//    warranty, UL certified; gives shipped orders under 10 panels an option with a stated warranty.
-//  - 10+ x 415W panels up to 15 kWh/day: Aptos 415W monofacial PERC (A1 SolarStore, 10-panel minimum),
-//    instead of Alexus 400W, which the audit lists on its watch list (lesser-known brand, no stated warranty term).
-//  - Above 15 kWh/day: SolarSpace 580W bifacial.
-const PANEL_RELIABILITY_WHY = {
-  single_200_rich: "Selected for small shipped arrays: Rich Solar MEGA 200 ONYX ships one panel at a time and is an established brand with UL certification and a stated 25-year output / 10-year workmanship warranty.",
-  mono_415: "Selected over Alexus 400W at this load: the reliability review lists Alexus 400W as a watch item (lesser-known brand; SanTan lists only Manufacture Warranty with no term), while Aptos is sold with a 10-panel minimum that this array meets.",
-  solarspace_580: "Selected for larger arrays above 15 kWh/day: SolarSpace 580W bifacial panels, priced per watt by the pallet or in small quantities; the reliability review found no panel watch item for SolarSpace.",
-  single_400: "Not auto-selected: reliability-review watch item.",
-  single_200: "Not auto-selected.",
-  signature_mid: "Not auto-selected."
-};
-function recommendedPanelType(kwh){
-  if (panelsNeeded(kwh, 415) < 10) return "single_200_rich";
-  return kwh <= 15 ? "mono_415" : "solarspace_580";
+function panelPerWatt(p){ return p.price / (p.watts * (p.panels || 1)); }
+function panelMinPanels(p){ return (p.min_order || 1) * (p.panels || 1); }
+function panelGroup(p){
+  const m = panelMinPanels(p);
+  if (m <= 2) return "small";
+  if (m >= 36) return "pallet";
+  return "bulk";
 }
-// Always automatic: any stored panel_type is ignored.
-function effectivePanelType(intake, kwh){
-  return recommendedPanelType(kwh);
+function panelGroupLabel(p){
+  const g = panelGroup(p);
+  return g === "small" ? ((p.panels || 1) > 1 ? (p.panels + "-Pack") : "Single") : g === "pallet" ? "36-Panel Pallet" : (panelMinPanels(p) + "-Panel Min");
 }
-// Cheapest way to buy at least need panels: small-quantity listing (respecting its minimum order) vs whole pallets.
-function choosePanelPurchase(type, need, catalog, force){
-  const T = PANEL_TYPES[type];
-  if (T.single) { const s = byId(catalog, T.single); const q = Math.max(need, T.min_single || 1); return { item:s, qty:q, panels:q, pallets:0 }; }
-  const small = byId(catalog, T.small), pallet = byId(catalog, T.pallet);
-  const smallQty = Math.max(need, T.min_small);
-  const smallCost = Math.round(small.price * smallQty * 100) / 100;
-  const palQty = Math.max(1, Math.ceil(need / 36));
-  const palCost = Math.round(pallet.price * palQty * 100) / 100;
-  let useSmall = smallCost < palCost;
-  if (force === "small") useSmall = true;
-  if (force === "pallet") useSmall = false;
-  return useSmall ? { item:small, qty:smallQty, panels:smallQty, pallets:0 }
-                  : { item:pallet, qty:palQty, panels:palQty * 36, pallets:palQty };
+function rankedPanels(catalog){
+  return (catalog || CATALOG).filter(x => x.cat === "panel").slice().sort((a, b) => a.price - b.price || panelPerWatt(a) - panelPerWatt(b));
 }
+function panelPurchaseForLoad(p, kwh){
+  const panelsPerUnit = p.panels || 1;
+  const minUnits = p.min_order || 1;
+  const need = panelsNeeded(kwh, p.watts);
+  const qty = Math.max(minUnits, Math.ceil(need / panelsPerUnit));
+  const panels = qty * panelsPerUnit;
+  const pallets = panelsPerUnit === 36 ? qty : 0;
+  const total = Math.round(qty * p.price * 100) / 100;
+  const perWatt = panelPerWatt(p);
+  return { item:p, need, qty, panels, pallets, watts:p.watts, total, perWatt };
+}
+// Dynamic panel auto-selection across all reliability-approved (auto_eligible) panels in CATALOG.
+// Respects each listing's true shipped minimum order (1, 2, 8, 10, 15, or 36-panel pallet),
+// skips watch-list / comparison-only items, and picks the lowest total purchase cost for the current load.
 function panelPlan(intake, catalog, kwh){
-  const type = effectivePanelType(intake, kwh);
-  const watts = PANEL_TYPES[type].watts;
-  const need = panelsNeeded(kwh, watts);
-  const buy = choosePanelPurchase(type, need, catalog, "auto");  // purchase quantity is automatic (cheapest)
-  return Object.assign({ type, need, watts, recommended: recommendedPanelType(kwh), auto: true }, buy);
+  const eligible = rankedPanels(catalog).filter(x => x.auto_eligible);
+  let best = null;
+  for (const p of eligible) {
+    const buy = panelPurchaseForLoad(p, kwh);
+    if (!best || buy.total < best.total - 0.01 || (Math.abs(buy.total - best.total) <= 0.01 && buy.perWatt < best.perWatt)) {
+      best = buy;
+    }
+  }
+  if (!best) {
+    const fallback = byId(catalog || CATALOG, "renogy_200_single") || rankedPanels(catalog)[0];
+    best = panelPurchaseForLoad(fallback, kwh);
+  }
+  return Object.assign({ type: best.item.id, recommended: best.item.id, auto: true }, best);
 }
-const PANEL_TYPE_LABELS = { solarspace_580:"580W bifacial", signature_mid:"450W bifacial", mono_415:"415W monofacial PERC", single_400:"Alexus 400W monofacial PERC (10-panel minimum for shipped orders)", single_200:"Renogy 200W N-Type single panels (ships one at a time)", single_200_rich:"Rich Solar MEGA 200 ONYX 200W single panels (ships one at a time)" };
-const PANEL_AUTO_LABELS = { single_200_rich:"Rich Solar MEGA 200 ONYX 200W", mono_415:"Aptos 415W monofacial PERC", solarspace_580:"SolarSpace 580W bifacial" };
-const PANEL_PURCHASE_PILLS = {
-  single_200_rich: '<span class="pill ok purchasepill">Sold individually (ships one at a time)</span>',
-  mono_415: '<span class="pill warn purchasepill">Small quantity (10-panel minimum) or pallet</span>',
-  solarspace_580: '<span class="pill warn purchasepill">Pallet-only, or small quantity below a pallet</span>'
-};
 function panelAutoSummaryHtml(){
   const kwh = (LAST_RESULT && LAST_RESULT.derived) ? LAST_RESULT.derived.sizing_kwh_per_day : panelLoadKwh();
   const plan = panelPlan(INTAKE_STATE, CATALOG, kwh);
   const it = plan.item;
-  const pill = it.purchase ? '<span class="pill ' + (plan.type === "single_200_rich" ? "ok " : "warn ") + 'purchasepill">' + esc(it.purchase) + '</span>' : PANEL_PURCHASE_PILLS[plan.type];
-  const per = it.panels === 36 ? "pallet" : "panel";
-  return '<div class="geninfo autopanel" data-panel-type="' + esc(plan.type) + '">' +
-    '<div class="autoheadline"><strong>Auto-selected panel:</strong> <span class="autopanel-name">' + esc(PANEL_AUTO_LABELS[plan.type] || (it.brand + " " + it.watts + "W")) + '</span></div>' +
+  const minP = panelMinPanels(it);
+  const pill = '<span class="pill ' + (minP <= 2 ? "ok " : "warn ") + 'purchasepill">' + esc(it.purchase || panelGroupLabel(it)) + '</span>';
+  const relCls = batteryReliabilityClass(it.reliability_tier);
+  const relLbl = it.reliability_label || "Reviewed";
+  const per = (it.panels || 1) === 36 ? "pallet" : ((it.panels || 1) > 1 ? (it.panels + "-pack") : "panel");
+  const allCount = rankedPanels(CATALOG).length;
+  return '<div class="geninfo autopanel" data-panel-type="' + esc(it.id) + '" data-panel-id="' + esc(it.id) + '">' +
+    '<div class="autoheadline"><strong>Auto-selected panel:</strong> <span class="autopanel-name">' + esc(it.brand + " " + it.watts + "W") + '</span></div>' +
     '<details class="whydetails panelwhydetails"><summary>Why This Panel</summary>' +
-    '<div class="note panelmodel" style="margin-top:4px"><strong>Panel:</strong> ' + esc(it.brand + " " + it.watts + "W") + ' · ' + esc(it.model) + ' ' + pill + '</div>' +
-    '<div class="note panelwhy"><strong>Why this panel:</strong> ' + esc(PANEL_RELIABILITY_WHY[plan.type]) + '</div>' +
+    '<div class="note panelmodel" style="margin-top:4px"><strong>Panel:</strong> ' + esc(it.model) + ' <span class="pill ' + relCls + '">' + esc(relLbl) + '</span> ' + pill + '</div>' +
+    '<div class="note panelwhy"><strong>Why this panel:</strong> ' + esc(it.reliability_note || "") + (it.warranty ? ' Warranty: ' + esc(it.warranty) + '.' : '') + '</div>' +
     '<div class="note panelinfo" style="margin-top:4px"><strong>Your array:</strong> about ' + plan.need + ' × ' + plan.watts + ' W panels (' + kwh.toFixed(1) + ' kWh/day ÷ 3 peak-sun hours ÷ 80% efficiency). <strong>How to buy:</strong> ' + plan.panels +
-      ' panel' + (plan.panels === 1 ? '' : 's') + (plan.pallets ? ' (' + plan.pallets + ' pallet' + (plan.pallets === 1 ? '' : 's') + ' of 36)' : '') + ', ' + esc((it.purchase || '').toLowerCase()) + ', from ' + esc(it.seller) + ' (' + money(it.price) + ' per ' + per + ', $' + (it.price / (it.watts * it.panels)).toFixed(2) + '/W). ' +
-      '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span></div>' +
-        '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.29/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W) $0.36/W for new Alexus 400W panels (SanTan Solar, $145.00, 10-panel minimum for shipped orders), $0.36–$0.46/W in small quantities (Seraphim 450W $0.36/W, SolarSpace 580W $0.44/W, Aptos 415W $0.46/W), and about $0.90/W for Renogy 200W singles ($179.99). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>' +
+      ' panel' + (plan.panels === 1 ? '' : 's') + (plan.pallets ? ' (' + plan.pallets + ' pallet' + (plan.pallets === 1 ? '' : 's') + ' of 36)' : ((it.panels || 1) > 1 ? ' (' + plan.qty + ' × ' + it.panels + '-pack)' : '')) + ' = <strong>' + money(plan.total) + '</strong>, ' + esc((it.purchase || '').toLowerCase()) + ', from ' + esc(it.seller) + ' (' + money(it.price) + ' per ' + per + ', $' + plan.perWatt.toFixed(2) + '/W). ' +
+      '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span> ' +
+      'Browse all ' + allCount + ' ranked solar panels (lowest to highest price) below the tier totals.</div>' +
+    '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.35/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W, Seraphim 450W $0.35/W), $0.36–$0.54/W in 10–15 panel minimums (Seraphim 450W $0.36/W, CW Energy 450W $0.39/W, Aptos 460W $0.41/W, Hyundai 440W $0.52/W, Mission Solar 435W $0.54/W), and $0.84–$1.20/W for single panels and small packs (Renogy 200W $0.90/W, Renogy 320W 2-pack $0.94/W, Rich Solar 200W/250W $1.20/W). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>' +
     '</details>' +
     '</div>';
 }
@@ -826,7 +978,7 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   pl.purchase = panel.purchase;
   pl.panel_count = plan.panels;
   pl.panel_note = "Array estimate: " + plan.need + " × " + plan.watts + " W (" + derived.sizing_kwh_per_day + " kWh/day ÷ 3 peak-sun hours ÷ 80%). " +
-    (plan.panels > plan.need ? "Buys " + plan.panels + " panels because of the minimum order or pallet size." + (plan.type === "single_400" ? " SanTan Solar requires a 10-panel minimum for shipped orders; fewer than 10 only by local pickup." : "") : "");
+    (plan.panels > plan.need ? "Buys " + plan.panels + " panels (" + money(plan.total) + ") because of the listing's minimum order or pack/pallet size." : "");
   lines.push(pl);
 
   // Mount
@@ -1393,8 +1545,65 @@ function renderRest(r){
 
   $("warnings").innerHTML = r.warnings.map(w => '<li' + (w.amber ? ' class="amberli"' : '') + '>' + (w.amber ? '<strong>⚠ ' + esc(w.text) + '</strong>' : esc(w.text)) + '</li>').join("");
 
+  renderPanelCatalog(r);
   renderBatteryCatalog(r);
+  renderReliabilityAlternatives(r);
 
+}
+
+let PANEL_FORM_FILTER = "all";
+function renderPanelCatalog(r){
+  const listEl = $("panelCatalogList");
+  const filterEl = $("panelFilterBar");
+  const sumEl = $("panelCatalogSummary");
+  if (!listEl || !filterEl) return;
+  const all = rankedPanels(CATALOG);
+  const kwh = r.derived.sizing_kwh_per_day;
+  const autoPlan = panelPlan(INTAKE_STATE, CATALOG, kwh);
+  const autoId = autoPlan.item.id;
+  if (sumEl) sumEl.textContent = "Browse all " + all.length + " ranked solar panels (lowest to highest price)";
+  const counts = {
+    all: all.length,
+    small: all.filter(p => panelGroup(p) === "small").length,
+    bulk: all.filter(p => panelGroup(p) === "bulk").length,
+    pallet: all.filter(p => panelGroup(p) === "pallet").length
+  };
+  const filters = [
+    ["all", "All (" + counts.all + ")"],
+    ["small", "Singles / Small Packs (" + counts.small + ")"],
+    ["bulk", "8–15 Panel Min (" + counts.bulk + ")"],
+    ["pallet", "Pallets (" + counts.pallet + ")"]
+  ];
+  filterEl.innerHTML = filters.map(([k, lbl]) =>
+    '<button type="button" class="batt-filter-btn' + (PANEL_FORM_FILTER === k ? " sel" : "") + '" data-pform="' + k + '">' + esc(lbl) + '</button>'
+  ).join("");
+  const shown = PANEL_FORM_FILTER === "all" ? all : all.filter(p => panelGroup(p) === PANEL_FORM_FILTER);
+  listEl.innerHTML = shown.map(p => {
+    const rank = all.indexOf(p) + 1;
+    const isAuto = p.id === autoId;
+    const buy = panelPurchaseForLoad(p, kwh);
+    const grp = panelGroup(p);
+    const grpLbl = panelGroupLabel(p);
+    const relCls = batteryReliabilityClass(p.reliability_tier);
+    const unitDesc = (p.panels || 1) === 36 ? "pallet of 36" : ((p.panels || 1) > 1 ? (p.panels + "-panel pack") : "panel");
+    return '<article class="batt-card' + (isAuto ? " is-auto" : "") + '" data-panel-id="' + esc(p.id) + '" data-price="' + p.price + '" data-pgroup="' + esc(grp) + '">' +
+      '<div class="batt-card-head">' +
+        '<span class="batt-rank">#' + rank + '</span>' +
+        '<span class="batt-price">' + money(p.price) + '</span>' +
+      '</div>' +
+      '<div class="batt-title">' + esc(p.model) + '</div>' +
+      '<div class="batt-badges">' +
+        '<span class="pill info">' + esc(grpLbl) + '</span>' +
+        '<span class="pill ' + relCls + '">' + esc(p.reliability_label || "Reviewed") + '</span>' +
+        '<span class="pill ' + stockClass(p.stock) + '">' + esc(p.stock_label) + '</span>' +
+        (isAuto ? '<span class="bestpill">Auto-selected for your load</span>' : '') +
+      '</div>' +
+      '<div class="batt-meta">' + p.watts + ' W · $' + buy.perWatt.toFixed(2) + '/W · ' + esc(p.purchase || grpLbl) + ' · ' + esc(p.warranty || "Check warranty") + ' · SKU ' + esc(p.sku) + '</div>' +
+      '<div class="batt-bank-est"><strong>For your load (' + kwh.toFixed(1) + ' kWh/day):</strong> buys ' + buy.panels + ' panel' + (buy.panels === 1 ? '' : 's') + ((p.panels || 1) > 1 ? ' (' + buy.qty + ' × ' + unitDesc + ')' : '') + ' = <strong>' + money(buy.total) + '</strong></div>' +
+      '<div class="batt-rel">' + esc(p.reliability_note || p.alt_note || "") + '</div>' +
+      '<div class="buylink"><a href="' + esc(p.affiliate_url || p.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(p.seller) + ' ↗</a></div>' +
+    '</article>';
+  }).join("");
 }
 
 let BATTERY_FORM_FILTER = "all";
@@ -1411,18 +1620,18 @@ function renderBatteryCatalog(r){
     all: all.length,
     dropin: all.filter(b => b.form === "dropin").length,
     rack: all.filter(b => b.form === "rack").length,
-    wall: all.filter(b => b.form === "wall").length
+    wall_floor: all.filter(b => b.form === "wall" || b.form === "floor").length
   };
   const filters = [
     ["all", "All (" + counts.all + ")"],
     ["dropin", "Drop-in (" + counts.dropin + ")"],
     ["rack", "Server-Rack (" + counts.rack + ")"],
-    ["wall", "Wall-Mount (" + counts.wall + ")"]
+    ["wall_floor", "Wall / Floor (" + counts.wall_floor + ")"]
   ];
   filterEl.innerHTML = filters.map(([k, lbl]) =>
     '<button type="button" class="batt-filter-btn' + (BATTERY_FORM_FILTER === k ? " sel" : "") + '" data-bform="' + k + '">' + esc(lbl) + '</button>'
   ).join("");
-  const shown = BATTERY_FORM_FILTER === "all" ? all : all.filter(b => b.form === BATTERY_FORM_FILTER);
+  const shown = BATTERY_FORM_FILTER === "all" ? all : all.filter(b => BATTERY_FORM_FILTER === "wall_floor" ? (b.form === "wall" || b.form === "floor") : b.form === BATTERY_FORM_FILTER);
   listEl.innerHTML = shown.map(b => {
     const rank = all.indexOf(b) + 1;
     const isAuto = b.id === autoId;
@@ -1452,7 +1661,7 @@ function renderBatteryCatalog(r){
   }).join("");
 }
 
-document.addEventListener("click", e => { const bf = e.target && e.target.closest && e.target.closest("[data-bform]"); if (bf) { BATTERY_FORM_FILTER = bf.dataset.bform; renderResults(); } });
+document.addEventListener("click", e => { const bf = e.target && e.target.closest && e.target.closest("[data-bform]"); if (bf) { BATTERY_FORM_FILTER = bf.dataset.bform; renderResults(); return; } const pf = e.target && e.target.closest && e.target.closest("[data-pform]"); if (pf) { PANEL_FORM_FILTER = pf.dataset.pform; renderResults(); } });
 
 // Public page no longer renders the affiliate program cards, the FTC disclosure box, or the
 // developer JSON drawer. AFFILIATES, CATALOG (with affiliate_url), PRICES_CHECKED and
@@ -1760,22 +1969,24 @@ rerender();
 
 // Exposed for testing
 /* Reliability-reviewed alternatives: rendered from CATALOG items flagged alternative_only, plus catalog single-panel listings. */
-(function renderReliabilityAlternatives(){
-  const host = document.getElementById("reliabilityAltList");
-  if (!host) return;
+function renderReliabilityAlternatives(r){
+  const host = $("reliabilityAltList"); if (!host) return;
+  const kwh = r && r.derived ? r.derived.sizing_kwh_per_day : panelLoadKwh();
+  const plan = panelPlan(INTAKE_STATE, CATALOG, kwh);
+  const battId = chooseBattery("budget", INTAKE_STATE, CATALOG, [], r && r.derived);
+  const batt = byId(CATALOG, battId);
   const groups = [
-    ["Single-panel purchases (ships one panel at a time)", ["renogy_200_single", "richsolar_200_single"]],
-    ["Budget-to-mid-range inverter/chargers (separate MPPT needed)", ["victron_mp2_48_3000", "victron_mp2_48_5000"]]
+    ["Low-frequency inverter/chargers (Victron, UL 1741)", ["victron_mp2_48_3000", "victron_mp2_48_5000"]]
   ];
   host.innerHTML = groups.map(([title, ids]) => '<div class="note" style="margin-top:8px"><strong>' + esc(title) + '</strong></div><ul class="warnlist">' +
     ids.map(id => { const p = byId(CATALOG, id); return '<li><strong>' + esc(p.model) + '</strong> · SKU ' + esc(p.sku) + ' · ' + money(p.price) + ' · ' + esc(p.seller) + ' · ' + esc(p.stock_label) +
       (p.reliability_note ? '<div class="note">' + esc(p.reliability_note) + '</div>' : (p.alt_note ? '<div class="note">' + esc(p.alt_note) + '</div>' : '')) +
       '<div class="buylink"><a href="' + esc(p.affiliate_url || p.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(p.seller) + ' ↗</a></div></li>'; }).join("") + '</ul>').join("") +
     '<div class="note" style="margin-top:8px">Victron MultiPlus-II units are 120 V inverter/chargers without a built-in solar charge controller, so budget for a separate MPPT (for example Victron SmartSolar MPPT 150/70, $435.20 at Current Connected). 120/240 V split-phase needs two units or an autotransformer. They are listed for comparison only and are not priced into any tier.</div>' +
-    '<div class="note" style="margin-top:6px">Panel note: SanTan Solar requires at least 10 panels per shipped Alexus 400W order; fewer than 10 only by local pickup. Small arrays that need fewer than 10 × 415W panels are auto-selected Rich Solar MEGA 200 ONYX 200W singles, which ship one panel at a time and carry a stated warranty; Renogy 200W singles are the lower-cost single-panel alternative (buy direct from Renogy).</div>';
-})();
+    '<div class="note" style="margin-top:6px"><strong>Current load (' + kwh.toFixed(1) + ' kWh/day):</strong> Auto-selected panel is <strong>' + esc(plan.item.model) + '</strong> (' + plan.panels + ' panels, ' + money(plan.total) + ') and auto-selected battery is <strong>' + esc(batt.model) + '</strong>. All ' + rankedPanels(CATALOG).length + ' solar panels and ' + rankedBatteries(CATALOG).length + ' LiFePO4 batteries are browsable in the ranked lists above.</div>';
+}
 
-window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
+window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, rankedBatteries, rankedPanels, chooseBattery, panelPlan, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
 </script>
 </body>
 </html>
