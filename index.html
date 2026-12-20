@@ -144,7 +144,7 @@
 <body>
 <header>
   <h1>Size My Off-Grid Setup <span class="badge-proto badge-asis">Informational estimates only — provided AS IS</span></h1>
-  <p>Answer 8 questions, or describe your loads in plain English, and compare three cold-climate system tiers side by side: Budget, Mid-Range and Premium. All prices and stock statuses come from research checked on <strong>Dec 19, 2026</strong>. Totals are equipment only, before freight, tax, wire, breakers and labor.</p>
+  <p>Answer 7 questions, or describe your loads in plain English, and compare three cold-climate system tiers side by side: Budget, Mid-Range and Premium. All prices and stock statuses come from research checked on <strong>Dec 19, 2026</strong>. Totals are equipment only, before freight, tax, wire, breakers and labor.</p>
   <p id="recheckNote">Prices and stock statuses are rechecked weekly.</p>
 </header>
 
@@ -152,8 +152,8 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Type <em>“cabin: fridge, chest freezer, LED lights, Starlink”</em> into Describe Your Load. The tool recognizes 4 loads totaling <strong>4.10 kWh/day</strong> and 430 W of running load, a light load.</p>
-  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (4 × SOK SK48V100N 5.12 kWh for Budget and Mid-Range, 2 × Pytes V10 11.8 kWh for Premium), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 9 × Renogy 200W N-Type panels ($179.99 each, RSP200DC-US, ships one panel at a time), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
-  <p>Equipment totals: <strong>Budget $9,630.89</strong> · <strong>Mid-Range $12,069.87</strong> · <strong>Premium $16,776.88</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
+  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (4 × SOK SK48V100N 5.12 kWh for Budget and Mid-Range, 2 × Pytes V10 11.8 kWh for Premium), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 9 × Rich Solar MEGA 200 ONYX 200W panels ($239.99 each, RS-M200B, ships one panel at a time; auto-selected for its UL certification and stated 25-year output / 10-year workmanship warranty), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
+  <p>Equipment totals: <strong>Budget $10,170.89</strong> · <strong>Mid-Range $12,609.87</strong> · <strong>Premium $17,316.88</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -464,7 +464,6 @@ const DEFAULT_INTAKE = {
   generator: "new_generator",           // new_generator | existing_generac_2wire | other_existing | none
   generator_other_text: "",             // free text for "Have another generator"
   budget_range: "any",                  // under_28k | 28_31k | 31_35k | 35k_plus | any
-  panel_type: "auto",                   // auto (recommended for your load) | solarspace_580 | signature_mid | mono_415 | single_400 | single_200 | single_200_rich
   install_type: "ironridge_ground"      // ironridge_ground | brightmount | roof_existing
 };
 let INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE);
@@ -490,13 +489,6 @@ const QUESTIONS = [
   { key:"budget_range", title:"Budget range (equipment only)", options:[
       ["under_28k","Under $28k",""],["28_31k","$28k – $31k",""],["31_35k","$31k – $35k",""],
       ["35k_plus","$35k+ / No cap",""],["any","Show all, no budget chosen (sample default)",""] ] },
-  { key:"panel_type", title:"Panel type", options:[
-      ["solarspace_580","High-wattage 580W bifacial — SolarSpace / A1 SolarStore","Pallet-only: $5,612.40 per 36-panel pallet (20.88 kW). Small quantity: $255.37 per panel, 10-panel minimum."],
-      ["signature_mid","Mid-size 450–550W bifacial — Signature Solar","Pallet-only: Seraphim 450W $5,670.00 per 36-panel pallet (16.2 kW). Small quantity: $162.00 per panel, 15-panel minimum."],
-      ["mono_415","Standard 415W monofacial PERC — A1 SolarStore","Pallet-only: Regitec 415W $4,342.32 per 36-panel pallet (14.94 kW). Small quantity: Aptos 415W $189.36 per panel, 10-panel minimum."],
-      ["single_400","400W monofacial PERC — Alexus Solar / SanTan Solar","$145.00 per panel, $0.36/W. SanTan Solar requires a 10-panel minimum for shipped orders; fewer than 10 only by local pickup."],
-      ["single_200","Single-panel 200W N-Type — Renogy","Ships one panel at a time: $179.99 per panel, $0.90/W (RSP200DC-US). Best value for small arrays shipped with fewer than 10 panels."],
-      ["single_200_rich","Single-panel 200W MEGA 200 ONYX — Rich Solar","Ships one panel at a time: $239.99 per panel, $1.20/W (RS-M200B). 25-year output / 10-year workmanship warranty, UL certified."] ] },
   { key:"install_type", title:"Installation type", options:[
       ["ironridge_ground","High-snow-load ground mount — IronRidge (60 psf)","Rated 60 psf snow, 160 mph wind."],
       ["brightmount","Small budget ground mount — EG4 BrightMount","20–40° tilt, up to 4 panels per kit, surplus."],
@@ -579,17 +571,29 @@ function panelsNeeded(kwh, watts){ return Math.max(1, Math.ceil(kwh * 1000 / (PA
 function panelLoadKwh(){
   return Number(INTAKE_STATE.winter_kwh_per_day) + (INTAKE_STATE.include_idle_draw ? IDLE_DRAW_KWH_PER_DAY : 0);
 }
-// <=15 kWh/day: cheaper 415W monofacial PERC; above 15 kWh/day: high-wattage 580W bifacial.
-// Small arrays that need fewer than 10 standard 400W panels (below about 8.7 kWh/day) cannot be shipped as Alexus 400W
-// (SanTan Solar 10-panel minimum per shipped order), so recommend Renogy 200W singles, which ship one panel at a time.
-// 10+ Alexus 400W panels and below 15 kWh/day: Alexus 400W. 15 kWh/day: 415W monofacial. Above 15: 580W bifacial.
+// Panel selection is fully automatic (no manual panel picker), reliability-first, per the
+// Solar Hardware Quality Review inaugural audit (Dec 19, 2026) and real shipping minimums:
+//  - Small arrays that need fewer than 10 x 415W panels (below about 9.0 kWh/day): Rich Solar MEGA 200 ONYX 200W
+//    singles, which ship one panel at a time. The audit: established brand, 25-year power / 10-year workmanship
+//    warranty, UL certified; gives shipped orders under 10 panels an option with a stated warranty.
+//  - 10+ x 415W panels up to 15 kWh/day: Aptos 415W monofacial PERC (A1 SolarStore, 10-panel minimum),
+//    instead of Alexus 400W, which the audit lists on its watch list (lesser-known brand, no stated warranty term).
+//  - Above 15 kWh/day: SolarSpace 580W bifacial.
+const PANEL_RELIABILITY_WHY = {
+  single_200_rich: "Selected for small shipped arrays: Rich Solar MEGA 200 ONYX ships one panel at a time and is an established brand with UL certification and a stated 25-year output / 10-year workmanship warranty.",
+  mono_415: "Selected over Alexus 400W at this load: the reliability review lists Alexus 400W as a watch item (lesser-known brand; SanTan lists only Manufacture Warranty with no term), while Aptos is sold with a 10-panel minimum that this array meets.",
+  solarspace_580: "Selected for larger arrays above 15 kWh/day: SolarSpace 580W bifacial panels, priced per watt by the pallet or in small quantities; the reliability review found no panel watch item for SolarSpace.",
+  single_400: "Not auto-selected: reliability-review watch item.",
+  single_200: "Not auto-selected.",
+  signature_mid: "Not auto-selected."
+};
 function recommendedPanelType(kwh){
-  if (panelsNeeded(kwh, 400) < 10) return "single_200";
-  return kwh < 15 ? "single_400" : (kwh <= 15 ? "mono_415" : "solarspace_580");
+  if (panelsNeeded(kwh, 415) < 10) return "single_200_rich";
+  return kwh <= 15 ? "mono_415" : "solarspace_580";
 }
+// Always automatic: any stored panel_type is ignored.
 function effectivePanelType(intake, kwh){
-  const t = intake.panel_type;
-  return (t && PANEL_TYPES[t]) ? t : recommendedPanelType(kwh);
+  return recommendedPanelType(kwh);
 }
 // Cheapest way to buy at least need panels: small-quantity listing (respecting its minimum order) vs whole pallets.
 function choosePanelPurchase(type, need, catalog, force){
@@ -610,31 +614,30 @@ function panelPlan(intake, catalog, kwh){
   const type = effectivePanelType(intake, kwh);
   const watts = PANEL_TYPES[type].watts;
   const need = panelsNeeded(kwh, watts);
-  const buy = choosePanelPurchase(type, need, catalog, intake.panel_purchase || "auto");
-  return Object.assign({ type, need, watts, recommended: recommendedPanelType(kwh), auto: !(intake.panel_type && PANEL_TYPES[intake.panel_type]) }, buy);
+  const buy = choosePanelPurchase(type, need, catalog, "auto");  // purchase quantity is automatic (cheapest)
+  return Object.assign({ type, need, watts, recommended: recommendedPanelType(kwh), auto: true }, buy);
 }
 const PANEL_TYPE_LABELS = { solarspace_580:"580W bifacial", signature_mid:"450W bifacial", mono_415:"415W monofacial PERC", single_400:"Alexus 400W monofacial PERC (10-panel minimum for shipped orders)", single_200:"Renogy 200W N-Type single panels (ships one at a time)", single_200_rich:"Rich Solar MEGA 200 ONYX 200W single panels (ships one at a time)" };
-let PP_SEQ = 0;
-function panelExtrasHtml(){
-  const kwh = panelLoadKwh();
-  const rec = recommendedPanelType(kwh);
+const PANEL_AUTO_LABELS = { single_200_rich:"Rich Solar MEGA 200 ONYX 200W", mono_415:"Aptos 415W monofacial PERC", solarspace_580:"SolarSpace 580W bifacial" };
+const PANEL_PURCHASE_PILLS = {
+  single_200_rich: '<span class="pill ok purchasepill">Sold individually (ships one at a time)</span>',
+  mono_415: '<span class="pill warn purchasepill">Small quantity (10-panel minimum) or pallet</span>',
+  solarspace_580: '<span class="pill warn purchasepill">Pallet-only, or small quantity below a pallet</span>'
+};
+function panelAutoSummaryHtml(){
+  const kwh = (LAST_RESULT && LAST_RESULT.derived) ? LAST_RESULT.derived.sizing_kwh_per_day : panelLoadKwh();
   const plan = panelPlan(INTAKE_STATE, CATALOG, kwh);
-  const on = INTAKE_STATE.panel_purchase || "auto";
-  const grp = "pp" + (++PP_SEQ);
-  const opts = [["auto","Cheapest for your panel count"],["small","Small quantity (10- or 15-panel minimum)"],["pallet","Full pallet (36 panels)"]];
-  return '<div class="note panelinfo" style="margin-top:6px"><strong>Recommended for your load:</strong> ' + esc(PANEL_TYPE_LABELS[rec]) + ' (' + kwh.toFixed(1) +
-    ' kWh/day; Renogy 200W singles that ship one at a time when the array needs fewer than 10 × 400W panels, Alexus 400W (SanTan 10-panel minimum for shipped orders) from 10 panels up to below 15 kWh/day, 415W monofacial at 15 kWh/day, 580W bifacial above). All six panel types stay selectable.' +
-    '<br><strong>Your array:</strong> about ' + plan.need + ' × ' + plan.watts + ' W panels (' + kwh.toFixed(1) + ' kWh/day ÷ 3 peak-sun hours ÷ 80% efficiency). Buying ' + plan.panels +
-    ' panel' + (plan.panels === 1 ? '' : 's') + ': ' + esc((plan.item.purchase || '').toLowerCase()) + ' from ' + esc(plan.item.seller) + ' (' + money(plan.item.price) + ' per ' + (plan.item.panels === 36 ? 'pallet' : 'panel') + ', $' + (plan.item.price / (plan.item.watts * plan.item.panels)).toFixed(2) + '/W).</div>' +
-    '<div class="note" style="margin-top:6px"><strong>How to buy the panels</strong></div>' +
-    opts.map(([v,l]) => '<label class="opt' + (on === v ? " sel" : "") + '"><input type="radio" name="' + grp + '" data-ppurchase="1" value="' + v + '"' + (on === v ? " checked" : "") + '>' + esc(l) + '</label>').join("") +
-    '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.29/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W) $0.36/W for new Alexus 400W panels (SanTan Solar, $145.00, 10-panel minimum for shipped orders), $0.36–$0.46/W in small quantities (Seraphim 450W $0.36/W, SolarSpace 580W $0.44/W, Aptos 415W $0.46/W), and about $0.90/W for Renogy 200W singles ($179.99). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>';
-}
-function panelOptionBadgeHtml(v){
-  const rec = recommendedPanelType(panelLoadKwh());
-  return (v === rec ? ' <span class="pill ok recbadge">Recommended for your load</span>' : '') +
-    (v === "single_400" ? ' <span class="pill warn purchasepill">10-panel minimum for shipped orders</span>' :
-     (v === "single_200" || v === "single_200_rich") ? ' <span class="pill ok purchasepill">Sold individually (ships one at a time)</span>' : ' <span class="pill warn purchasepill">Pallet-only, or small quantity below a pallet</span>');
+  const it = plan.item;
+  const pill = it.purchase ? '<span class="pill ' + (plan.type === "single_200_rich" ? "ok " : "warn ") + 'purchasepill">' + esc(it.purchase) + '</span>' : PANEL_PURCHASE_PILLS[plan.type];
+  const per = it.panels === 36 ? "pallet" : "panel";
+  return '<div class="geninfo autopanel" data-panel-type="' + esc(plan.type) + '">' +
+    '<div><strong>Auto-selected panel:</strong> <span class="autopanel-name">' + esc(it.brand + " " + it.watts + "W") + '</span> · ' + esc(it.model) + ' ' + pill + '</div>' +
+    '<div class="note panelwhy" style="margin-top:4px"><strong>Why this panel:</strong> ' + esc(PANEL_RELIABILITY_WHY[plan.type]) + '</div>' +
+    '<div class="note panelinfo" style="margin-top:4px"><strong>Your array:</strong> about ' + plan.need + ' × ' + plan.watts + ' W panels (' + kwh.toFixed(1) + ' kWh/day ÷ 3 peak-sun hours ÷ 80% efficiency). <strong>How to buy:</strong> ' + plan.panels +
+      ' panel' + (plan.panels === 1 ? '' : 's') + (plan.pallets ? ' (' + plan.pallets + ' pallet' + (plan.pallets === 1 ? '' : 's') + ' of 36)' : '') + ', ' + esc((it.purchase || '').toLowerCase()) + ', from ' + esc(it.seller) + ' (' + money(it.price) + ' per ' + per + ', $' + (it.price / (it.watts * it.panels)).toFixed(2) + '/W). ' +
+      '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span></div>' +
+        '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.29/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W) $0.36/W for new Alexus 400W panels (SanTan Solar, $145.00, 10-panel minimum for shipped orders), $0.36–$0.46/W in small quantities (Seraphim 450W $0.36/W, SolarSpace 580W $0.44/W, Aptos 415W $0.46/W), and about $0.90/W for Renogy 200W singles ($179.99). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>' +
+    '</div>';
 }
 
 // Inverter ladder by load band (used only when the user has not named an inverter).
@@ -1112,15 +1115,16 @@ function renderQuestions(){
       body = '<div class="row"><label>kWh/day <input type="number" id="kwhNum" min="1" max="60" step="0.5" value="' + INTAKE_STATE.winter_kwh_per_day + '"></label>' +
         '<span class="small">Sample range 10–15</span></div>' +
         '<input type="range" id="kwhRange" min="1" max="60" step="0.5" value="' + INTAKE_STATE.winter_kwh_per_day + '" aria-label="Daily winter kWh">' +
+        panelAutoSummaryHtml() +
         '<div class="row" style="margin-top:8px"><label>Days of autonomy <select id="daysSel">' +
         [1,2,3,4,5].map(d => '<option value="' + d + '"' + (d === INTAKE_STATE.autonomy_days ? " selected" : "") + '>' + d + (d === 1 ? " day" : " days") + '</option>').join("") +
         '</select></label></div>';
     } else {
       body = q.options.map(([v, label, desc]) => {
-        const sel = q.key === "panel_type" ? effectivePanelType(INTAKE_STATE, panelLoadKwh()) === v : INTAKE_STATE[q.key] === v;
+        const sel = INTAKE_STATE[q.key] === v;
         return '<label class="opt' + (sel ? " sel" : "") + '"><input type="radio" name="' + q.key + '" value="' + v + '"' + (sel ? " checked" : "") + '>' +
-          esc(label) + (q.key === "panel_type" ? panelOptionBadgeHtml(v) : "") + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
-      }).join("") + (q.key === "panel_type" ? panelExtrasHtml() : "");
+          esc(label) + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
+      }).join("");
     }
     const hidden = stepMode && i !== stepIndex ? " hidden" : "";
     return '<div class="q" data-q="' + i + '"' + hidden + '><div class="qlabel"><span><span class="qnum">' + (i+1) + '.</span>' + esc(q.title) + '</span></div>' +
@@ -1130,7 +1134,7 @@ function renderQuestions(){
   $("prevBtn").disabled = stepIndex === 0;
   $("nextBtn").disabled = stepIndex === QUESTIONS.length - 1;
   updateInvStatus();
-  $("progressText").textContent = stepMode ? "Question " + (stepIndex + 1) + " of " + QUESTIONS.length : "All 8 questions · results update live";
+  $("progressText").textContent = stepMode ? "Question " + (stepIndex + 1) + " of " + QUESTIONS.length : "All " + QUESTIONS.length + " questions · results update live";
 }
 
 function d_target_note(){ return (LAST_RESULT ? LAST_RESULT.derived.nominal_battery_kwh_target : 46.9); }
@@ -1174,33 +1178,10 @@ function syncTwoWireDisclaimer(){
   });
 }
 
-// Keep panel recommendation badges, selection and array note in sync when the load changes
-// (the question panels are not rebuilt on every load edit, to keep input focus).
+// Keep the auto-selected panel summary (panel, reliability reason, purchase info, used-vs-new) in sync
+// when the load changes (the question panels are not rebuilt on every load edit, to keep input focus).
 function refreshPanelUI(){
-  const kwh = panelLoadKwh();
-  const rec = recommendedPanelType(kwh);
-  const cur = effectivePanelType(INTAKE_STATE, kwh);
-  document.querySelectorAll('input[type="radio"][name="panel_type"], input[type="radio"][data-dkey="panel_type"]').forEach(inp => {
-    const sel = inp.value === cur;
-    inp.checked = sel;
-    const lab = inp.closest("label"); if (lab) lab.classList.toggle("sel", sel);
-    if (!lab) return;
-    const badge = lab.querySelector(".recbadge");
-    if (inp.value === rec && !badge) {
-      const nb = document.createElement("span"); nb.className = "pill ok recbadge"; nb.textContent = "Recommended for your load";
-      const pb = lab.querySelector(".purchasepill");
-      lab.insertBefore(document.createTextNode(" "), pb || null);
-      lab.insertBefore(nb, pb || null);
-    } else if (inp.value !== rec && badge) { badge.remove(); }
-  });
-  const on = INTAKE_STATE.panel_purchase || "auto";
-  document.querySelectorAll('input[data-ppurchase]').forEach(inp => {
-    inp.checked = inp.value === on;
-    const lab = inp.closest("label"); if (lab) lab.classList.toggle("sel", inp.checked);
-  });
-  const tmp = document.createElement("div"); tmp.innerHTML = panelExtrasHtml();
-  const info = tmp.querySelector(".panelinfo");
-  document.querySelectorAll(".panelinfo").forEach(el => { el.innerHTML = info.innerHTML; });
+  document.querySelectorAll(".autopanel").forEach(el => { el.outerHTML = panelAutoSummaryHtml(); });
 }
 
 function tierCard(T, best, r){
@@ -1294,17 +1275,17 @@ function inverterFieldHtml(idSuffix){
     '<div class="note invStatus"></div>';
 }
 
-const DESCRIBE_SECONDARY_KEYS = ["climate_zone", "battery_setup", "budget_range", "panel_type", "install_type"];
+const DESCRIBE_SECONDARY_KEYS = ["climate_zone", "battery_setup", "budget_range", "install_type"];
 function describeSecondaryHtml(){
   return '<div id="describeSecondary"><div class="q"><div class="qlabel"><span>System options</span></div>' +
     '<div class="note">Same options as Guided Intake. Changes here update Guided Intake and recalculate the tiers right away.</div></div>' +
     DESCRIBE_SECONDARY_KEYS.map(key => {
       const q = QUESTIONS.find(x => x.key === key);
       const body = q.options.map(([v, label, desc]) => {
-        const sel = key === "panel_type" ? effectivePanelType(INTAKE_STATE, panelLoadKwh()) === v : INTAKE_STATE[key] === v;
+        const sel = INTAKE_STATE[key] === v;
         return '<label class="opt' + (sel ? " sel" : "") + '"><input type="radio" name="' + key + 'D" data-dkey="' + key + '" value="' + v + '"' + (sel ? " checked" : "") + '>' +
-          esc(label) + (key === "panel_type" ? panelOptionBadgeHtml(v) : "") + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
-      }).join("") + (key === "panel_type" ? panelExtrasHtml() : "");
+          esc(label) + (desc ? '<div class="note" style="margin-left:24px">' + esc(desc) + '</div>' : "") + '</label>';
+      }).join("");
       return '<div class="q" data-dq="' + key + '"><div class="qlabel"><span>' + esc(key === "install_type" ? "Mount / installation type" : q.title) + '</span></div>' +
         body + (q.note ? '<div class="note"><strong>Note:</strong> ' + esc(q.note) + '</div>' : "") + '</div>';
     }).join("") + '</div>';
@@ -1342,6 +1323,7 @@ function renderDescribe(){
     '<div class="toolbar" style="margin-top:8px"><button type="button" class="secondary" id="addLoadBtn">+ Add load</button>' +
     '<span class="autonomyLbl"><label for="daysSelD">Days of Autonomy</label><span class="note autonomySub">How many days the system can run without sun or solar input.</span></span><select id="daysSelD">' + [1,2,3,4,5].map(d => '<option value="' + d + '"' + (d === INTAKE_STATE.autonomy_days ? " selected" : "") + '>' + d + (d === 1 ? " day" : " days") + '</option>').join("") + '</select></div>' +
     (DESCRIBE.sample ? '<div class="note" id="sampleLoadsNote">Showing sample loads totaling ' + loadsTotalKwh(DESCRIBE.loads).toFixed(2) + ' kWh/day (the 12.5 kWh/day sample default). Describe your own loads above or edit these rows.</div>' : '') +
+    panelAutoSummaryHtml() +
     '<div class="note">Watts are running watts and hours/day are typical values from the built-in library, except where you typed a wattage. Adjust them to match your equipment.</div></div>' +
     '<div class="q"><div class="qlabel"><span>Inverter brand / model (type any)</span></div>' + inverterFieldHtml("D") + '</div>' +
     '<div class="q" id="describeGenerator"><div class="qlabel"><span>Generator backup</span></div>' + generatorSectionHtml("D") + '</div>' +
@@ -1460,7 +1442,6 @@ document.addEventListener("input", (e) => {
     if (DESCRIBE.notice) { DESCRIBE.notice = ""; const w = $("loadWarn"); if (w) w.remove(); }
     refreshLoadTotals();
   }
-  else if (el.dataset && el.dataset.ppurchase) { INTAKE_STATE.panel_purchase = el.value; renderQuestions(); renderDescribe(); renderResults(); }
   else if (el.dataset && el.dataset.genradio) { INTAKE_STATE.generator = el.value; renderQuestions(); renderDescribe(); renderResults(); }
   else if (el.type === "radio" && el.dataset && el.dataset.dkey) { INTAKE_STATE[el.dataset.dkey] = el.value; renderQuestions(); renderDescribe(); renderResults(); }
   else if (el.type === "radio" && el.name in INTAKE_STATE) { INTAKE_STATE[el.name] = el.value; renderQuestions(); renderResults(); }
@@ -1534,7 +1515,7 @@ rerender();
       (p.reliability_note ? '<div class="note">' + esc(p.reliability_note) + '</div>' : (p.alt_note ? '<div class="note">' + esc(p.alt_note) + '</div>' : '')) +
       '<div class="buylink"><a href="' + esc(p.affiliate_url || p.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(p.seller) + ' ↗</a></div></li>'; }).join("") + '</ul>').join("") +
     '<div class="note" style="margin-top:8px">Victron MultiPlus-II units are 120 V inverter/chargers without a built-in solar charge controller, so budget for a separate MPPT (for example Victron SmartSolar MPPT 150/70, $435.20 at Current Connected). 120/240 V split-phase needs two units or an autotransformer. They are listed for comparison only and are not priced into any tier.</div>' +
-    '<div class="note" style="margin-top:6px">Panel note: SanTan Solar requires at least 10 panels per shipped Alexus 400W order; fewer than 10 only by local pickup. Small arrays that need fewer than 10 × 400W panels are recommended Renogy 200W singles, which ship one panel at a time; Rich Solar MEGA 200 ONYX is the higher-warranty single-panel alternative.</div>';
+    '<div class="note" style="margin-top:6px">Panel note: SanTan Solar requires at least 10 panels per shipped Alexus 400W order; fewer than 10 only by local pickup. Small arrays that need fewer than 10 × 415W panels are auto-selected Rich Solar MEGA 200 ONYX 200W singles, which ship one panel at a time and carry a stated warranty; Renogy 200W singles are the lower-cost single-panel alternative (buy direct from Renogy).</div>';
 })();
 
 window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
