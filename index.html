@@ -107,7 +107,6 @@
   .badge-asis{white-space:normal}
   .amberbox{background:#3b2a0a;border:2px solid var(--amber);color:#fde68a;border-radius:8px;padding:9px 11px;margin:8px 0 4px;font-size:13px}
   .amberbox strong{color:var(--amber2)}
-  .ecogenbox{background:#2a1a1a;border:1px solid var(--orange);color:#fed7aa;border-radius:8px;padding:8px 11px;margin:0 0 8px;font-size:13px}
   .geninfo{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin:6px 0;font-size:13px}
   .geninfo ul{margin:4px 0 0;padding-left:18px}
   input[type=text].genother{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:14px;margin-top:6px}
@@ -153,8 +152,8 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Type <em>“cabin: fridge, chest freezer, LED lights, Starlink”</em> into Describe Your Load. The tool recognizes 4 loads totaling <strong>4.10 kWh/day</strong> and 430 W of running load, a light load.</p>
-  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range and Premium), 4 × SOK SK48V100N 5.12 kWh heated batteries (20.48 kWh nominal, covering 4.10 × 3 ÷ 0.8 = 15.4 kWh), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), and 10 × Aptos 415W monofacial PERC panels bought in small quantity (10-panel minimum).</p>
-  <p>Equipment totals: <strong>Budget $13,062.58</strong> · <strong>Mid-Range $15,501.56</strong> · <strong>Premium $15,501.56</strong>. Heavier loads step up the inverter, battery bank, generator and solar panels.</p>
+  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (4 × SOK SK48V100N 5.12 kWh for Budget and Mid-Range, 2 × Pytes V10 11.8 kWh for Premium), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 10 × Aptos 415W monofacial PERC panels bought in small quantity (10-panel minimum), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
+  <p>Equipment totals: <strong>Budget $9,904.58</strong> · <strong>Mid-Range $12,343.56</strong> · <strong>Premium $17,050.57</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -162,8 +161,8 @@
   <!-- ============ INTAKE ============ -->
   <section class="card intake" aria-label="Intake questions">
     <div class="tabs" role="tablist">
-      <button type="button" class="tab" id="tabGuided" role="tab" aria-selected="false">Guided Intake</button>
-      <button type="button" class="tab sel" id="tabDescribe" role="tab" aria-selected="true">Describe Your Load</button>
+      <button type="button" class="tab sel" id="tabGuided" role="tab" aria-selected="true">Guided Intake</button>
+      <button type="button" class="tab" id="tabDescribe" role="tab" aria-selected="false">Describe Your Load</button>
     </div>
     <div id="describePanel" hidden></div>
     <div id="guidedWrap">
@@ -172,7 +171,7 @@
       <span class="small" id="progressText"></span>
     </div>
     <div class="toolbar">
-      <label class="chk small"><input type="checkbox" id="stepMode"> Step through one question at a time</label>
+      <label class="chk small"><input type="checkbox" id="stepMode" checked> Step through one question at a time</label>
       <button class="secondary" id="resetBtn" type="button">Reset to sample defaults</button>
     </div>
     <div id="questions"></div>
@@ -245,6 +244,12 @@ const CATALOG = [
     url:"https://signaturesolar.com/eg4-6000xp-off-grid-inverter-split-phase/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
     gen_autostart:null, aliases:["eg4 6000xp","6000xp","eg4 6k"] },
+
+  { id:"solark_8k", cat:"inverter", brand:"Sol-Ark", model:"Sol-Ark 8K-2P-N hybrid inverter (8 kW, 120/240V split-phase, NEMA 3R)", sku:"8K-2P",
+    kw:8, battery_voltage:48, ip_rating:"NEMA 3R", warranty:"10-year (seller listing)", seller:"Urban Supply Inc", price:5149.00,
+    url:"https://www.urbansupplyinc.com/products/sol-ark-8k-120-240-208v-48v", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (checked Dec 19, 2026)", indoor_only:false, checked_at:"2026-12-19",
+    gen_autostart:"Integrated 2-wire generator start", aliases:["sol-ark 8k","solark 8k","sol ark 8k","8k-2p-n","8k-2p"] },
 
   { id:"eg4_3000ehv_48", cat:"inverter", brand:"EG4", model:"EG4 3000EHV-48 all-in-one off-grid inverter (3 kW, 48V, 120V AC output, MPPT)", sku:"1511025",
     kw:3, battery_voltage:48, output_120v_only:true, seller:"Best Eco Solar", price:699.99,
@@ -362,6 +367,36 @@ const CATALOG = [
     stock:"available", stock_label:"Available", checked_at:"2026-12-19",
     alt_note:"Smaller sizes: 16 panels $2,721.99; 20 panels $3,350.99; 24 panels $3,994.99; 32 panels $5,251.99." },
 
+  { id:"ironridge_gm_16", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 16 panels (pipe not included)", sku:"IR-GM-16P",
+    panels:16, snow_psf:60, seller:"RockSolar", price:2721.99,
+    url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+
+  { id:"ironridge_gm_20", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 20 panels (pipe not included)", sku:"IR-GM-20P",
+    panels:20, snow_psf:60, seller:"RockSolar", price:3350.99,
+    url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+
+  { id:"ironridge_gm_24", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 24 panels (pipe not included)", sku:"IR-GM-24P",
+    panels:24, snow_psf:60, seller:"RockSolar", price:3994.99,
+    url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+
+  { id:"ironridge_gm_28", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 28 panels (pipe not included)", sku:"IR-GM-28P",
+    panels:28, snow_psf:60, seller:"RockSolar", price:4622.99,
+    url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+
+  { id:"ironridge_gm_32", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 32 panels (pipe not included)", sku:"IR-GM-32P",
+    panels:32, snow_psf:60, seller:"RockSolar", price:5251.99,
+    url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+
+  { id:"ironridge_gm_40", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 40 panels (pipe not included)", sku:"IR-GM-40P",
+    panels:40, snow_psf:60, seller:"RockSolar", price:6507.99,
+    url:"https://rocksolar.io/products/ironridge-ground-mount-kit", affiliate_url:null,
+    stock:"available", stock_label:"Available", checked_at:"2026-12-19" },
+
   { id:"eg4_brightmount", cat:"mount", brand:"EG4", model:"EG4 BrightMount V2.1 ground mount (3–4 panels per kit)", sku:"BrightMount V2.1",
     panels:4, seller:"SanTan Solar", price:299.00,
     url:"https://www.santansolar.com/product/eg4-brightmount-v2-1-groundmount-with-extensions-3-4-panels/", affiliate_url:null,
@@ -453,7 +488,7 @@ function chooseBattery(tier, intake, catalog, warnings, derived){
   }
   if (setup === "tier_default") {
     // Light loads use smaller 5.12 kWh SOK heated rack modules in every tier; larger loads keep the tier benchmark battery.
-    if (generatorBand(intake).band === "light") return "sok_sk48v100n";
+    if (generatorBand(intake).band === "light") return tier === "premium" ? "pytes_v10" : "sok_sk48v100n";
     return BENCHMARK_BATTERY[tier];
   }
   if (setup === "heated_rack") return "sok_sk48v100n";
@@ -551,7 +586,7 @@ function panelOptionBadgeHtml(v){
 
 // Inverter ladder by load band (used only when the user has not named an inverter).
 const INVERTER_LADDER = {
-  light:    { budget:"eg4_3000ehv_48", mid:"eg4_6000xp",      premium:"eg4_6000xp" },
+  light:    { budget:"eg4_3000ehv_48", mid:"eg4_6000xp",      premium:"solark_8k" },
   moderate: { budget:"eg4_6000xp",     mid:"eg4_12000xp_v2",  premium:"solark_12k" },
   heavy:    { budget:"eg4_12000xp_v2", mid:"eg4_18kpv",       premium:"solark_15k" }
 };
@@ -602,7 +637,19 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   lines.push(pl);
 
   // Mount
-  if (intake.install_type === "ironridge_ground") lines.push(line(byId(catalog, "ironridge_gm_36"), 1));
+  if (intake.install_type === "ironridge_ground") {
+    // Scale the IronRidge kit to the panels actually bought: smallest kit that fits; above 40 panels, combine 40-panel kits plus one kit for the remainder.
+    const n = plan.panels;
+    const sizes = [16, 20, 24, 28, 32, 36, 40];
+    if (n <= 40) {
+      const s = sizes.find(x => x >= Math.max(n, 16));
+      lines.push(line(byId(catalog, "ironridge_gm_" + s), 1));
+    } else {
+      const full = Math.floor(n / 40), rest = n % 40;
+      lines.push(line(byId(catalog, "ironridge_gm_40"), full));
+      if (rest > 0) lines.push(line(byId(catalog, "ironridge_gm_" + sizes.find(x => x >= Math.max(rest, 16))), 1));
+    }
+  }
   else if (intake.install_type === "brightmount") lines.push(line(byId(catalog, "eg4_brightmount"), Math.ceil(plan.panels / 4)));
 
   const total = lines.reduce((s, l) => s + l.line_total, 0);
@@ -769,7 +816,6 @@ function evaluateSystem(intake, catalog){
   if (tiers.premium.battery === "pytes_v10")
     warnings.push({ code:"PYTES_V10_CAPACITY", text:"Pytes V10 usable kWh check: the listing title says \"12kWh (9.98kWh)\" but also 230Ah (≈11.8 kWh at 51.2 V). Sizing here uses 11.8 kWh nominal; confirm with the datasheet." });
   warnings.push({ code:"SOLARK_EG4_GENERAL", text:"Sol-Ark + EG4 battery pairing: EG4 says its AllWeather pairs with Sol-Ark, but Sol-Ark's own supported-battery guide reportedly does not list EG4. Treat EG4 batteries on a Sol-Ark as a support risk unless Sol-Ark confirms." });
-  warnings.push({ code:"ECOGEN_NOT_RECOMMENDED", text:"Generac EcoGen is not recommended: availability is uncertain and one dealer reports it discontinued. It is excluded from every option and tier." });
   if (intake.generator === "new_generator") {
     const gb = generatorBand(intake);
     warnings.push({ code:"GENERATOR_SIZED", text:"New generator sized to your load. " + generatorBandSummary(intake) + " Bands: light = listed loads up to 2,000 W running or up to 8 kWh/day; moderate = up to 7,000 W or up to 30 kWh/day; heavy = above that. Also check motor starting surge (well pumps) and battery charging when choosing a generator." });
@@ -780,6 +826,7 @@ function evaluateSystem(intake, catalog){
       warnings.push({ code:"MODERATE_GEN", text:"Moderate-load generator: Champion 8.5kW home standby (100199), $2,469.00 at NoOutage.com (seller price updated Dec 4, 2026), 8.5 kW on LP / 7.5 kW on NG, 120/240V split-phase, under 5% THD. Champion rates its 24V starting system for -22°F to 104°F with no warming kit. Two 12V starting batteries are required and not included. Two-wire start from an inverter is not documented as a factory feature; confirm with Champion. Champion's warranty excludes prime-power use where utility power does not normally exist." });
     } else {
       warnings.push({ code:"GUARDIAN_NEW", text:"New generator: Generac Guardian 14kW (7223), $4,807.73, in stock at Service Electric Supply on Dec 19, 2026, plus the Generac 2-Wire Start Kit G0071090 ($25.99, in stock). Add a cold-weather kit for sub-zero winters: G0071010 battery pad heater, G0071020 oil heater, G0071032 breather heater (fit listed for units built 2008-2025; confirm fit), and use 5W-30 synthetic oil with the kit. Another 14kW option verified in stock: Generac 14kW cellular standby 7258 at Abt, $4,799." });
+      warnings.push({ code:"TWO_WIRE_WARRANTY_DISCLAIMER", amber:true, text: TWO_WIRE_DISCLAIMER });
       warnings.push({ code:"GUARDIAN_WARRANTY", text:"Guardian warranty trade-off: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian. Guardians are still widely used in rural cold-climate off-grid builds with cold-weather kits and 2-wire start, but buyers should understand this trade-off and ask a Generac dealer about coverage or dealer-confirmed alternatives." });
     }
   }
@@ -977,8 +1024,8 @@ function loadsTotalKwh(loads){ return Math.round(loads.reduce((s, l) => s + load
 const $ = (id) => document.getElementById(id);
 const money = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits:2, maximumFractionDigits:2 });
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-let stepMode = false, stepIndex = 0;
-let MODE = "describe";                 // default landing tab: describe | guided
+let stepMode = true, stepIndex = 0;   // Guided Intake opens one question per screen by default
+let MODE = "guided";                   // default landing tab: guided (Question 1, one per screen) | describe
 let GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day;
 // Sample loads shown on first load and after reset; they total the 12.5 kWh/day sample default.
 const SAMPLE_LOADS = [
@@ -1060,6 +1107,18 @@ function renderResults(){
   renderRest(r);
   updateInvStatus();
   refreshPanelUI();
+  syncTwoWireDisclaimer();
+}
+
+// Show the amber Generac two-wire warranty disclaimer next to the existing-Generac option only when results include a Generac two-wire standby/kit.
+function syncTwoWireDisclaimer(){
+  const show = twoWireInResults();
+  document.querySelectorAll('input[data-genradio][value="existing_generac_2wire"]').forEach(inp => {
+    const lab = inp.closest("label"); if (!lab) return;
+    let box = lab.nextElementSibling && lab.nextElementSibling.classList.contains("gen-2wire-disclaimer") ? lab.nextElementSibling : null;
+    if (show && !box) lab.insertAdjacentHTML("afterend", '<div class="amberbox gen-2wire-disclaimer" data-amber="1"><strong>⚠ ' + esc(TWO_WIRE_DISCLAIMER) + '</strong></div>');
+    if (!show && box) box.remove();
+  });
 }
 
 // Keep panel recommendation badges, selection and array note in sync when the load changes
@@ -1098,8 +1157,8 @@ function tierCard(T, best, r){
       ? '<tr><td><div class="pname">' + esc(l.name) + '</div><div class="sku">User-specified · not in catalog</div><span class="pill warn">' + esc(l.stock_label) + '</span></td>' +
         '<td class="num">' + l.qty + '</td><td class="num">' + esc(l.price_label) + '</td><td class="num">—</td></tr>'
       : '<tr><td><div class="pname">' + esc(l.name) + '</div><div class="sku">SKU ' + esc(l.sku) + ' · ' + esc(l.seller) + '</div>' +
-        '<span class="pill ' + stockClass(l.stock) + '">' + esc(l.stock_label) + '</span>' + (l.purchase ? ' <span class="pill purchasepill">' + esc(l.purchase) + '</span>' : '') + ((l.category === "generator" || l.category === "panel" || l.category === "inverter" || l.category === "battery") ? '' : ' <a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy ↗</a>') + (l.panel_note ? '<div class="note">' + esc(l.panel_note) + '</div>' : '') + '</td>' +
-        '<td class="num">' + l.qty + '</td><td class="num">' + money(l.unit_price) + ((l.category === "generator" || l.category === "panel" || l.category === "inverter" || l.category === "battery") ? '<div class="buylink"><a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(l.seller) + ' ↗</a></div>' : '') + '</td><td class="num">' + money(l.line_total) + '</td></tr>').join("");
+        '<span class="pill ' + stockClass(l.stock) + '">' + esc(l.stock_label) + '</span>' + (l.purchase ? ' <span class="pill purchasepill">' + esc(l.purchase) + '</span>' : '') + ((l.category === "generator" || l.category === "panel" || l.category === "inverter" || l.category === "battery" || l.category === "mount") ? '' : ' <a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy ↗</a>') + (l.panel_note ? '<div class="note">' + esc(l.panel_note) + '</div>' : '') + '</td>' +
+        '<td class="num">' + l.qty + '</td><td class="num">' + money(l.unit_price) + ((l.category === "generator" || l.category === "panel" || l.category === "inverter" || l.category === "battery" || l.category === "mount") ? '<div class="buylink"><a href="' + esc(l.affiliate_url || l.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(l.seller) + ' ↗</a></div>' : '') + '</td><td class="num">' + money(l.line_total) + '</td></tr>').join("");
     const budgetNote = INTAKE_STATE.budget_range !== "any" ? (T.within_budget ? '<span class="pill ok">Within budget</span>' : '<span class="pill bad">Over budget</span>') : "";
     return '<article class="tier' + (best ? " best" : "") + (t === "named" ? " namedtier" : "") + '" data-tier="' + t + '"><div class="head"><h3>' + esc(T.label) + '</h3>' + (best ? '<span class="bestpill">Best match</span>' : "") + '</div>' +
       '<div class="total">' + money(T.equipment_total_usd) + (T.custom_inverter ? ' <span class="pill warn">+ inverter quote</span>' : "") + '</div><div class="small">equipment only' + (T.total_note ? " · " + esc(T.total_note) : "") + (T.based_on ? " · built on " + esc(TIER_LABEL[T.based_on]) + " benchmark" : "") + ' · ' + budgetNote + '</div>' +
@@ -1133,16 +1192,22 @@ const GENERATOR_OPTIONS = [
   ["none","No generator","No generator in the bill of materials."]
 ];
 const TWO_WIRE_DISCLAIMER = "Warranty disclaimer: Modifying a Generac generator for two-wire start, or using a standby generator for off-grid prime power or battery charging, may affect or void the manufacturer's warranty. Check current warranty terms with Generac or an authorized dealer before proceeding, and have wiring done by a qualified person per the manufacturer manuals. This site gives no warranty advice.";
-const ECOGEN_NOTICE = "Note: the Generac EcoGen is not recommended because of uncertain availability and dealer discontinuation reports. It is not offered here.";
+
+// True only when the active results actually include a Generac two-wire standby (Guardian 14kW) or the Generac 2-wire start kit.
+function twoWireInResults(){
+  const g = INTAKE_STATE.generator;
+  if (g === "existing_generac_2wire") return true;
+  return g === "new_generator" && generatorBand(INTAKE_STATE).band === "heavy";
+}
 
 function generatorSectionHtml(suffix){
   const g = INTAKE_STATE.generator;
-  let out = '<div class="ecogenbox" data-ecogen-notice="1"><strong>' + esc(ECOGEN_NOTICE) + '</strong></div>';
+  let out = "";
   out += GENERATOR_OPTIONS.map(([v,label,desc]) => {
     const sel = g === v;
     let extra = "";
     if (v === "existing_generac_2wire") {
-      extra = '<div class="amberbox gen-2wire-disclaimer" data-amber="1"><strong>⚠ ' + esc(TWO_WIRE_DISCLAIMER) + '</strong></div>' +
+      extra = (twoWireInResults() ? '<div class="amberbox gen-2wire-disclaimer" data-amber="1"><strong>⚠ ' + esc(TWO_WIRE_DISCLAIMER) + '</strong></div>' : '') +
         (sel ? '<div class="geninfo"><strong>Two-wire start integration</strong><ul>' +
           '<li>Generac 2-Wire Start Kit G0071090, $25.99, in stock: lets the inverter start and stop the generator through a dry contact.</li>' +
           '<li>Sol-Ark 12K and Sol-Ark 15K: built-in two-wire dry-contact GEN start.</li>' +
@@ -1363,7 +1428,7 @@ document.addEventListener("change", (e) => {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.inv !== undefined) { INTAKE_STATE.inverter_query = b.dataset.inv; document.querySelectorAll("[data-invinput]").forEach(inp => { inp.value = b.dataset.inv; }); renderResults(); updateChips(); }
-  if (b.id === "tabGuided" && MODE !== "guided") { MODE = "guided"; INTAKE_STATE.winter_kwh_per_day = GUIDED_KWH; rerender(); }
+  if (b.id === "tabGuided" && MODE !== "guided") { MODE = "guided"; stepMode = true; $("stepMode").checked = true; stepIndex = 0; INTAKE_STATE.winter_kwh_per_day = GUIDED_KWH; rerender(); }
   if (b.id === "tabDescribe" && MODE !== "describe") { MODE = "describe"; if (DESCRIBE.applied) INTAKE_STATE.winter_kwh_per_day = describeSizingKwh(); rerender(); }
   if (b.id === "parseBtn") applyParsed();
   if (b.id === "tryWorkedExample") { MODE = "describe"; DESCRIBE.text = WORKED_EXAMPLE_TEXT; const ta = $("loadText"); if (ta) ta.value = DESCRIBE.text; applyParsed(); rerender(); const dp = $("describePanel"); if (dp) dp.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -1394,7 +1459,7 @@ document.addEventListener("click", (e) => {
     }
     renderDescribe(); refreshLoadTotals();
   }
-  if (b.id === "resetBtn") { INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE); GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day; DESCRIBE.text = ""; DESCRIBE.loads = []; DESCRIBE.hints = null; DESCRIBE.applied = true; DESCRIBE.notice = ""; DESCRIBE.sample = true; DESCRIBE_HELD_KWH = null; DESCRIBE.loads = sampleLoads(); MODE = "describe"; stepMode = false; $("stepMode").checked = false; stepIndex = 0; rerender(); }
+  if (b.id === "resetBtn") { INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE); GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day; DESCRIBE.text = ""; DESCRIBE.loads = []; DESCRIBE.hints = null; DESCRIBE.applied = true; DESCRIBE.notice = ""; DESCRIBE.sample = true; DESCRIBE_HELD_KWH = null; DESCRIBE.loads = sampleLoads(); MODE = "guided"; stepMode = true; $("stepMode").checked = true; stepIndex = 0; rerender(); }
   if (b.id === "prevBtn") { stepIndex = Math.max(0, stepIndex - 1); renderQuestions(); }
   if (b.id === "nextBtn") { stepIndex = Math.min(QUESTIONS.length - 1, stepIndex + 1); renderQuestions(); }
 });
