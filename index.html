@@ -152,8 +152,8 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Type <em>“cabin: fridge, chest freezer, LED lights, Starlink”</em> into Describe Your Load. The tool recognizes 4 loads totaling <strong>4.10 kWh/day</strong> and 430 W of running load, a light load.</p>
-  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (4 × SOK SK48V100N 5.12 kWh for Budget and Mid-Range, 2 × Pytes V10 11.8 kWh for Premium), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 5 × Alexus 400W monofacial PERC panels sold individually ($145.00 each, no minimum), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
-  <p>Equipment totals: <strong>Budget $8,735.98</strong> · <strong>Mid-Range $11,174.96</strong> · <strong>Premium $15,881.97</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
+  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (4 × SOK SK48V100N 5.12 kWh for Budget and Mid-Range, 2 × Pytes V10 11.8 kWh for Premium), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 9 × Renogy 200W N-Type panels ($179.99 each, RSP200DC-US, ships one panel at a time), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
+  <p>Equipment totals: <strong>Budget $9,630.89</strong> · <strong>Mid-Range $12,069.87</strong> · <strong>Premium $16,776.88</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -371,14 +371,14 @@ const CATALOG = [
   { id:"alexus_400_single", cat:"panel", brand:"Alexus Solar", model:"Alexus Solar 400W monofacial PERC half-cell panel (full black)", sku:"ALEX-400-B-54-S-N",
     watts:400, panels:1, seller:"SanTan Solar", price:145.00,
     url:"https://www.santansolar.com/product/alexus-solar-400w-mono-solar-panel/", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19",
-    purchase:"Sold individually (no minimum)", alt_note:"$0.36/W. Listed as a new solar panel. Reliability watch: lesser-known house brand (made in Cambodia), SanTan lists only Manufacture Warranty with no stated term; DIY Solar Forum owners report normal output over a few months but little long-term data. SanTan FAQ: minimum of 10 panels per shipped order, fewer only by local pickup." },
+    stock:"in_stock", stock_label:"In stock (10-panel minimum for shipped orders)", checked_at:"2026-12-19",
+    purchase:"10-panel minimum for shipped orders", alt_note:"$0.36/W. Listed as a new solar panel. Reliability watch: lesser-known house brand (made in Cambodia), SanTan lists only Manufacture Warranty with no stated term; DIY Solar Forum owners report normal output over a few months but little long-term data. SanTan FAQ: minimum of 10 panels per shipped order, fewer only by local pickup." },
 
   { id:"renogy_200_single", cat:"panel", brand:"Renogy", model:"Renogy 200W N-Type solar panel (1 piece)", sku:"RSP200DC-US",
     watts:200, panels:1, seller:"Renogy", price:179.99,
     url:"https://www.renogy.com/products/200w-n-type-high-efficiency-solar-panel", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19",
-    purchase:"Sold individually (no minimum)", alt_note:"$0.90/W. Established brand, sold as 1 piece; lower $/W than other true single-panel listings." },
+    purchase:"Sold individually (ships one panel at a time)", alt_note:"$0.90/W. Established brand, sold as 1 piece; lower $/W than other true single-panel listings." },
 
   { id:"ironridge_gm_36", cat:"mount", brand:"IronRidge", model:"IronRidge Ground Mount kit, XR1000, 36 panels (pipe not included)", sku:"IR-GM-36P (36-panel size)",
     panels:36, snow_psf:60, seller:"RockSolar", price:5879.99,
@@ -426,7 +426,7 @@ const CATALOG = [
     watts:200, panels:1, seller:"Rich Solar", price:239.99,
     url:"https://richsolar.com/products/mega-200-onyx-200-watt-solar-panel-premier-12v-off-grid-solar-panel-for-rvs-cabins-boats-25-year-output-warranty", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock (sold individually)", checked_at:"2026-12-19", alternative_only:true,
-    purchase:"Sold individually (no minimum)", alt_note:"$1.20/W. 25-year power output / 10-year workmanship warranty per Rich Solar; UL certified.",
+    purchase:"Sold individually (ships one panel at a time)", alt_note:"$1.20/W. 25-year power output / 10-year workmanship warranty per Rich Solar; UL certified.",
     reliability_note:"Premium-priced true single-panel option from an established brand with a stated warranty, for buyers who want one or a few panels shipped." },
 
   { id:"victron_mp2_48_3000", cat:"inverter", brand:"Victron", model:"Victron MultiPlus-II 48/3000/35-50 120V inverter/charger (UL 1741)", sku:"PMP482305102",
@@ -464,7 +464,7 @@ const DEFAULT_INTAKE = {
   generator: "new_generator",           // new_generator | existing_generac_2wire | other_existing | none
   generator_other_text: "",             // free text for "Have another generator"
   budget_range: "any",                  // under_28k | 28_31k | 31_35k | 35k_plus | any
-  panel_type: "auto",                   // auto (recommended for your load) | solarspace_580 | signature_mid | mono_415
+  panel_type: "auto",                   // auto (recommended for your load) | solarspace_580 | signature_mid | mono_415 | single_400 | single_200 | single_200_rich
   install_type: "ironridge_ground"      // ironridge_ground | brightmount | roof_existing
 };
 let INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE);
@@ -494,7 +494,9 @@ const QUESTIONS = [
       ["solarspace_580","High-wattage 580W bifacial — SolarSpace / A1 SolarStore","Pallet-only: $5,612.40 per 36-panel pallet (20.88 kW). Small quantity: $255.37 per panel, 10-panel minimum."],
       ["signature_mid","Mid-size 450–550W bifacial — Signature Solar","Pallet-only: Seraphim 450W $5,670.00 per 36-panel pallet (16.2 kW). Small quantity: $162.00 per panel, 15-panel minimum."],
       ["mono_415","Standard 415W monofacial PERC — A1 SolarStore","Pallet-only: Regitec 415W $4,342.32 per 36-panel pallet (14.94 kW). Small quantity: Aptos 415W $189.36 per panel, 10-panel minimum."],
-      ["single_400","Single-purchase 400W monofacial PERC — Alexus Solar / SanTan Solar","Sold individually (no minimum): $145.00 per panel, $0.36/W. Buy exactly the number of panels your array needs."] ] },
+      ["single_400","400W monofacial PERC — Alexus Solar / SanTan Solar","$145.00 per panel, $0.36/W. SanTan Solar requires a 10-panel minimum for shipped orders; fewer than 10 only by local pickup."],
+      ["single_200","Single-panel 200W N-Type — Renogy","Ships one panel at a time: $179.99 per panel, $0.90/W (RSP200DC-US). Best value for small arrays shipped with fewer than 10 panels."],
+      ["single_200_rich","Single-panel 200W MEGA 200 ONYX — Rich Solar","Ships one panel at a time: $239.99 per panel, $1.20/W (RS-M200B). 25-year output / 10-year workmanship warranty, UL certified."] ] },
   { key:"install_type", title:"Installation type", options:[
       ["ironridge_ground","High-snow-load ground mount — IronRidge (60 psf)","Rated 60 psf snow, 160 mph wind."],
       ["brightmount","Small budget ground mount — EG4 BrightMount","20–40° tilt, up to 4 panels per kit, surplus."],
@@ -569,14 +571,22 @@ const PANEL_TYPES = {
   solarspace_580: { pallet:"solarspace_580_pallet", small:"solarspace_580_small", min_small:10, watts:580 },
   signature_mid:  { pallet:"seraphim_450_pallet",   small:"seraphim_450_small",   min_small:15, watts:450 },
   mono_415:       { pallet:"regitec_415_pallet",    small:"aptos_415_small",     min_small:10, watts:415 },
-  single_400:     { single:"alexus_400_single", watts:400 }
+  single_400:     { single:"alexus_400_single", watts:400, min_single:10 },  // SanTan Solar: 10-panel minimum per shipped order
+  single_200:     { single:"renogy_200_single", watts:200 },
+  single_200_rich:{ single:"richsolar_200_single", watts:200 }
 };
+function panelsNeeded(kwh, watts){ return Math.max(1, Math.ceil(kwh * 1000 / (PANEL_SUN_HOURS * PANEL_EFF * watts) - 1e-9)); }
 function panelLoadKwh(){
   return Number(INTAKE_STATE.winter_kwh_per_day) + (INTAKE_STATE.include_idle_draw ? IDLE_DRAW_KWH_PER_DAY : 0);
 }
 // <=15 kWh/day: cheaper 415W monofacial PERC; above 15 kWh/day: high-wattage 580W bifacial.
-// Below 15 kWh/day: 400W panels sold individually (buy exactly the count needed). 15 kWh/day: 415W monofacial. Above 15: 580W bifacial.
-function recommendedPanelType(kwh){ return kwh < 15 ? "single_400" : (kwh <= 15 ? "mono_415" : "solarspace_580"); }
+// Small arrays that need fewer than 10 standard 400W panels (below about 8.7 kWh/day) cannot be shipped as Alexus 400W
+// (SanTan Solar 10-panel minimum per shipped order), so recommend Renogy 200W singles, which ship one panel at a time.
+// 10+ Alexus 400W panels and below 15 kWh/day: Alexus 400W. 15 kWh/day: 415W monofacial. Above 15: 580W bifacial.
+function recommendedPanelType(kwh){
+  if (panelsNeeded(kwh, 400) < 10) return "single_200";
+  return kwh < 15 ? "single_400" : (kwh <= 15 ? "mono_415" : "solarspace_580");
+}
 function effectivePanelType(intake, kwh){
   const t = intake.panel_type;
   return (t && PANEL_TYPES[t]) ? t : recommendedPanelType(kwh);
@@ -584,7 +594,7 @@ function effectivePanelType(intake, kwh){
 // Cheapest way to buy at least need panels: small-quantity listing (respecting its minimum order) vs whole pallets.
 function choosePanelPurchase(type, need, catalog, force){
   const T = PANEL_TYPES[type];
-  if (T.single) { const s = byId(catalog, T.single); return { item:s, qty:need, panels:need, pallets:0 }; }
+  if (T.single) { const s = byId(catalog, T.single); const q = Math.max(need, T.min_single || 1); return { item:s, qty:q, panels:q, pallets:0 }; }
   const small = byId(catalog, T.small), pallet = byId(catalog, T.pallet);
   const smallQty = Math.max(need, T.min_small);
   const smallCost = Math.round(small.price * smallQty * 100) / 100;
@@ -599,11 +609,11 @@ function choosePanelPurchase(type, need, catalog, force){
 function panelPlan(intake, catalog, kwh){
   const type = effectivePanelType(intake, kwh);
   const watts = PANEL_TYPES[type].watts;
-  const need = Math.max(1, Math.ceil(kwh * 1000 / (PANEL_SUN_HOURS * PANEL_EFF * watts) - 1e-9));
+  const need = panelsNeeded(kwh, watts);
   const buy = choosePanelPurchase(type, need, catalog, intake.panel_purchase || "auto");
   return Object.assign({ type, need, watts, recommended: recommendedPanelType(kwh), auto: !(intake.panel_type && PANEL_TYPES[intake.panel_type]) }, buy);
 }
-const PANEL_TYPE_LABELS = { solarspace_580:"580W bifacial", signature_mid:"450W bifacial", mono_415:"415W monofacial PERC", single_400:"400W monofacial PERC, sold individually" };
+const PANEL_TYPE_LABELS = { solarspace_580:"580W bifacial", signature_mid:"450W bifacial", mono_415:"415W monofacial PERC", single_400:"Alexus 400W monofacial PERC (10-panel minimum for shipped orders)", single_200:"Renogy 200W N-Type single panels (ships one at a time)", single_200_rich:"Rich Solar MEGA 200 ONYX 200W single panels (ships one at a time)" };
 let PP_SEQ = 0;
 function panelExtrasHtml(){
   const kwh = panelLoadKwh();
@@ -613,17 +623,18 @@ function panelExtrasHtml(){
   const grp = "pp" + (++PP_SEQ);
   const opts = [["auto","Cheapest for your panel count"],["small","Small quantity (10- or 15-panel minimum)"],["pallet","Full pallet (36 panels)"]];
   return '<div class="note panelinfo" style="margin-top:6px"><strong>Recommended for your load:</strong> ' + esc(PANEL_TYPE_LABELS[rec]) + ' (' + kwh.toFixed(1) +
-    ' kWh/day; 400W panels sold individually below 15 kWh/day, 415W monofacial at 15 kWh/day, 580W bifacial above). All four panel types stay selectable.' +
+    ' kWh/day; Renogy 200W singles that ship one at a time when the array needs fewer than 10 × 400W panels, Alexus 400W (SanTan 10-panel minimum for shipped orders) from 10 panels up to below 15 kWh/day, 415W monofacial at 15 kWh/day, 580W bifacial above). All six panel types stay selectable.' +
     '<br><strong>Your array:</strong> about ' + plan.need + ' × ' + plan.watts + ' W panels (' + kwh.toFixed(1) + ' kWh/day ÷ 3 peak-sun hours ÷ 80% efficiency). Buying ' + plan.panels +
     ' panel' + (plan.panels === 1 ? '' : 's') + ': ' + esc((plan.item.purchase || '').toLowerCase()) + ' from ' + esc(plan.item.seller) + ' (' + money(plan.item.price) + ' per ' + (plan.item.panels === 36 ? 'pallet' : 'panel') + ', $' + (plan.item.price / (plan.item.watts * plan.item.panels)).toFixed(2) + '/W).</div>' +
     '<div class="note" style="margin-top:6px"><strong>How to buy the panels</strong></div>' +
     opts.map(([v,l]) => '<label class="opt' + (on === v ? " sel" : "") + '"><input type="radio" name="' + grp + '" data-ppurchase="1" value="' + v + '"' + (on === v ? " checked" : "") + '>' + esc(l) + '</label>').join("") +
-    '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.29/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W) $0.36/W for new 400W panels sold individually (Alexus 400W $145.00), $0.36–$0.46/W in small quantities (Seraphim 450W $0.36/W, SolarSpace 580W $0.44/W, Aptos 415W $0.46/W), and about $0.90/W for Renogy 200W singles ($179.99). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>';
+    '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.29/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W) $0.36/W for new Alexus 400W panels (SanTan Solar, $145.00, 10-panel minimum for shipped orders), $0.36–$0.46/W in small quantities (Seraphim 450W $0.36/W, SolarSpace 580W $0.44/W, Aptos 415W $0.46/W), and about $0.90/W for Renogy 200W singles ($179.99). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>';
 }
 function panelOptionBadgeHtml(v){
   const rec = recommendedPanelType(panelLoadKwh());
   return (v === rec ? ' <span class="pill ok recbadge">Recommended for your load</span>' : '') +
-    (v === "single_400" ? ' <span class="pill ok purchasepill">Sold individually (no minimum)</span>' : ' <span class="pill warn purchasepill">Pallet-only, or small quantity below a pallet</span>');
+    (v === "single_400" ? ' <span class="pill warn purchasepill">10-panel minimum for shipped orders</span>' :
+     (v === "single_200" || v === "single_200_rich") ? ' <span class="pill ok purchasepill">Sold individually (ships one at a time)</span>' : ' <span class="pill warn purchasepill">Pallet-only, or small quantity below a pallet</span>');
 }
 
 // Inverter ladder by load band (used only when the user has not named an inverter).
@@ -675,7 +686,7 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   pl.purchase = panel.purchase;
   pl.panel_count = plan.panels;
   pl.panel_note = "Array estimate: " + plan.need + " × " + plan.watts + " W (" + derived.sizing_kwh_per_day + " kWh/day ÷ 3 peak-sun hours ÷ 80%). " +
-    (plan.panels > plan.need ? "Buys " + plan.panels + " panels because of the minimum order or pallet size." : "");
+    (plan.panels > plan.need ? "Buys " + plan.panels + " panels because of the minimum order or pallet size." + (plan.type === "single_400" ? " SanTan Solar requires a 10-panel minimum for shipped orders; fewer than 10 only by local pickup." : "") : "");
   lines.push(pl);
 
   // Mount
@@ -1515,7 +1526,7 @@ rerender();
   const host = document.getElementById("reliabilityAltList");
   if (!host) return;
   const groups = [
-    ["Single-panel purchases (no minimum, ships one panel)", ["renogy_200_single", "richsolar_200_single"]],
+    ["Single-panel purchases (ships one panel at a time)", ["renogy_200_single", "richsolar_200_single"]],
     ["Budget-to-mid-range inverter/chargers (separate MPPT needed)", ["victron_mp2_48_3000", "victron_mp2_48_5000"]]
   ];
   host.innerHTML = groups.map(([title, ids]) => '<div class="note" style="margin-top:8px"><strong>' + esc(title) + '</strong></div><ul class="warnlist">' +
@@ -1523,7 +1534,7 @@ rerender();
       (p.reliability_note ? '<div class="note">' + esc(p.reliability_note) + '</div>' : (p.alt_note ? '<div class="note">' + esc(p.alt_note) + '</div>' : '')) +
       '<div class="buylink"><a href="' + esc(p.affiliate_url || p.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(p.seller) + ' ↗</a></div></li>'; }).join("") + '</ul>').join("") +
     '<div class="note" style="margin-top:8px">Victron MultiPlus-II units are 120 V inverter/chargers without a built-in solar charge controller, so budget for a separate MPPT (for example Victron SmartSolar MPPT 150/70, $435.20 at Current Connected). 120/240 V split-phase needs two units or an autotransformer. They are listed for comparison only and are not priced into any tier.</div>' +
-    '<div class="note" style="margin-top:6px">Panel note: the Alexus 400W option is labeled sold individually (no minimum), but the SanTan Solar FAQ says at least 10 panels are required per shipped order; fewer than 10 only by local pickup. For fewer than 10 panels shipped, the single-panel listings above ship one panel at a time.</div>';
+    '<div class="note" style="margin-top:6px">Panel note: SanTan Solar requires at least 10 panels per shipped Alexus 400W order; fewer than 10 only by local pickup. Small arrays that need fewer than 10 × 400W panels are recommended Renogy 200W singles, which ship one panel at a time; Rich Solar MEGA 200 ONYX is the higher-warranty single-panel alternative.</div>';
 })();
 
 window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
