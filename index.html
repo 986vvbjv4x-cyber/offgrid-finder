@@ -624,12 +624,15 @@ function panelAutoSummaryHtml(){
   const pill = it.purchase ? '<span class="pill ' + (plan.type === "single_200_rich" ? "ok " : "warn ") + 'purchasepill">' + esc(it.purchase) + '</span>' : PANEL_PURCHASE_PILLS[plan.type];
   const per = it.panels === 36 ? "pallet" : "panel";
   return '<div class="geninfo autopanel" data-panel-type="' + esc(plan.type) + '">' +
-    '<div><strong>Auto-selected panel:</strong> <span class="autopanel-name">' + esc(it.brand + " " + it.watts + "W") + '</span> · ' + esc(it.model) + ' ' + pill + '</div>' +
-    '<details class="whydetails panelwhydetails"><summary>Why this panel?</summary><div class="note panelwhy"><strong>Why this panel:</strong> ' + esc(PANEL_RELIABILITY_WHY[plan.type]) + '</div></details>' +
+    '<div class="autoheadline"><strong>Auto-selected panel:</strong> <span class="autopanel-name">' + esc(PANEL_AUTO_LABELS[plan.type] || (it.brand + " " + it.watts + "W")) + '</span></div>' +
+    '<details class="whydetails panelwhydetails"><summary>Why This Panel</summary>' +
+    '<div class="note panelmodel" style="margin-top:4px"><strong>Panel:</strong> ' + esc(it.brand + " " + it.watts + "W") + ' · ' + esc(it.model) + ' ' + pill + '</div>' +
+    '<div class="note panelwhy"><strong>Why this panel:</strong> ' + esc(PANEL_RELIABILITY_WHY[plan.type]) + '</div>' +
     '<div class="note panelinfo" style="margin-top:4px"><strong>Your array:</strong> about ' + plan.need + ' × ' + plan.watts + ' W panels (' + kwh.toFixed(1) + ' kWh/day ÷ 3 peak-sun hours ÷ 80% efficiency). <strong>How to buy:</strong> ' + plan.panels +
       ' panel' + (plan.panels === 1 ? '' : 's') + (plan.pallets ? ' (' + plan.pallets + ' pallet' + (plan.pallets === 1 ? '' : 's') + ' of 36)' : '') + ', ' + esc((it.purchase || '').toLowerCase()) + ', from ' + esc(it.seller) + ' (' + money(it.price) + ' per ' + per + ', $' + (it.price / (it.watts * it.panels)).toFixed(2) + '/W). ' +
       '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span></div>' +
         '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.29/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W) $0.36/W for new Alexus 400W panels (SanTan Solar, $145.00, 10-panel minimum for shipped orders), $0.36–$0.46/W in small quantities (Seraphim 450W $0.36/W, SolarSpace 580W $0.44/W, Aptos 415W $0.46/W), and about $0.90/W for Renogy 200W singles ($179.99). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>' +
+    '</details>' +
     '</div>';
 }
 
@@ -645,11 +648,14 @@ function batteryAutoSummaryHtml(){
   const perKwh = it.price / it.kwh;
   const form = it.form === "wall" ? "wall-mount" : it.form;
   return '<div class="geninfo autobattery" data-battery-id="' + esc(it.id) + '">' +
-    '<div><strong>Auto-selected battery:</strong> <span class="autobattery-name">' + esc(it.brand + " " + it.model.replace(it.brand + " ", "")) + '</span> · ' + units + ' × ' + it.kwh + ' kWh = ' + T.battery_nominal_kwh + ' kWh nominal / ' + T.battery_usable_kwh + ' kWh usable (80%) ' +
+    '<div class="autoheadline"><strong>Auto-selected battery:</strong> <span class="autobattery-name">' + esc(it.brand + " " + it.model.replace(it.brand + " ", "")) + '</span></div>' +
+    '<details class="whydetails batterywhydetails"><summary>Why This Battery</summary>' +
+    '<div class="note batterypacks" style="margin-top:4px"><strong>Battery bank:</strong> ' + units + ' × ' + it.kwh + ' kWh = ' + T.battery_nominal_kwh + ' kWh nominal / ' + T.battery_usable_kwh + ' kWh usable (80%) ' +
       '<span class="pill ok purchasepill">Sold individually per pack</span></div>' +
-    '<details class="whydetails batterywhydetails"><summary>Why this battery?</summary><div class="note batterywhy"><strong>Why this battery:</strong> ' + esc(BATTERY_RELIABILITY_WHY[it.id]) + '</div></details>' +
+    '<div class="note batterywhy"><strong>Why this battery:</strong> ' + esc(BATTERY_RELIABILITY_WHY[it.id]) + '</div>' +
     '<div class="note batteryinfo" style="margin-top:4px"><strong>Your bank:</strong> sized to ' + d.sizing_kwh_per_day + ' kWh/day × ' + days + ' day' + (days === 1 ? '' : 's') + ' of autonomy ÷ 0.8 usable = ' + d.nominal_battery_kwh_target + ' kWh nominal, so ' + units + ' pack' + (units === 1 ? '' : 's') + '. <strong>How to buy:</strong> ' + units + ' × ' + it.kwh + ' kWh ' + esc(form) + ' pack' + (units === 1 ? '' : 's') + ', sold individually per pack, ' + (it.heated ? 'self-heated' : 'unheated') + ', ' + esc(it.ip_rating) + (it.indoor_only ? ' indoor' : ' outdoor-rated') + ', from ' + esc(it.seller) + ' (' + money(it.price) + ' per pack, $' + perKwh.toFixed(2) + '/kWh). ' +
       '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span></div>' +
+    '</details>' +
     '</div>';
 }
 
@@ -1115,6 +1121,7 @@ let LAST_RESULT = null;
 function stockClass(s){ return (s === "in_stock" || s === "purchasable" || s === "available") ? "ok" : (s === "backorder" ? "bad" : "warn"); }
 
 function renderQuestions(){
+  const savedAutoOpen = captureAutoOpen();
   INTAKE_STATE.peak_load_w = describePeakW();
   const host = $("questions");
   host.innerHTML = QUESTIONS.map((q, i) => {
@@ -1149,6 +1156,7 @@ function renderQuestions(){
   $("nextBtn").disabled = stepIndex === QUESTIONS.length - 1;
   updateInvStatus();
   $("progressText").textContent = stepMode ? "Question " + (stepIndex + 1) + " of " + QUESTIONS.length : "All " + QUESTIONS.length + " questions · results update live";
+  restoreAutoOpen(savedAutoOpen);
 }
 
 function d_target_note(){ return (LAST_RESULT ? LAST_RESULT.derived.nominal_battery_kwh_target : 46.9); }
@@ -1194,9 +1202,32 @@ function syncTwoWireDisclaimer(){
 
 // Keep the auto-selected panel summary (panel, reliability reason, purchase info, used-vs-new) in sync
 // when the load changes (the question panels are not rebuilt on every load edit, to keep input focus).
+// Re-rendering keeps each "Why This Panel" / "Why This Battery" toggle in its current open or closed state.
+function replaceAutoSummary(el, html){
+  const parent = el.parentNode, idx = Array.prototype.indexOf.call(parent.children, el);
+  const old = el.querySelector("details.whydetails");
+  const wasOpen = !!(old && old.open);
+  el.outerHTML = html;
+  const neu = parent.children[idx];
+  const det = neu && neu.querySelector("details.whydetails");
+  if (det) det.open = wasOpen;
+}
+function captureAutoOpen(){
+  return Array.prototype.map.call(document.querySelectorAll(".autopanel, .autobattery"), el => {
+    const d = el.querySelector("details.whydetails");
+    return { describe: !!el.closest("#describePanel"), battery: el.classList.contains("autobattery"), open: !!(d && d.open) };
+  });
+}
+function restoreAutoOpen(saved){
+  saved.forEach(s => {
+    const el = Array.prototype.find.call(document.querySelectorAll(s.battery ? ".autobattery" : ".autopanel"), e => (!!e.closest("#describePanel")) === s.describe);
+    const d = el && el.querySelector("details.whydetails");
+    if (d) d.open = s.open;
+  });
+}
 function refreshPanelUI(){
-  document.querySelectorAll(".autopanel").forEach(el => { el.outerHTML = panelAutoSummaryHtml(); });
-  document.querySelectorAll(".autobattery").forEach(el => { el.outerHTML = batteryAutoSummaryHtml(); });
+  document.querySelectorAll(".autopanel").forEach(el => replaceAutoSummary(el, panelAutoSummaryHtml()));
+  document.querySelectorAll(".autobattery").forEach(el => replaceAutoSummary(el, batteryAutoSummaryHtml()));
 }
 
 function tierCard(T, best, r){
@@ -1307,6 +1338,7 @@ function describeSecondaryHtml(){
 }
 
 function renderDescribe(){
+  const savedAutoOpen = captureAutoOpen();
   INTAKE_STATE.peak_load_w = describePeakW();
   const host = $("describePanel");
   const rows = DESCRIBE.loads.map((l, i) => '<tr><td><input class="name" type="text" data-li="' + i + '" data-lf="name" value="' + esc(l.name) + '">' +
@@ -1345,6 +1377,7 @@ function renderDescribe(){
     '<div class="q" id="describeGenerator"><div class="qlabel"><span>Generator backup</span></div>' + generatorSectionHtml("D") + '</div>' +
     describeSecondaryHtml();
   updateInvStatus();
+  restoreAutoOpen(savedAutoOpen);
 }
 
 // kWh/day that describe mode should size to: the load list total when it has loads, otherwise the last valid estimate.
