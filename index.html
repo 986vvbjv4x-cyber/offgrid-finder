@@ -143,6 +143,26 @@
   input, select, textarea{font-size:16px !important}
   .fielderr{color:var(--red);font-size:12px;margin-top:3px;max-width:150px;white-space:normal}
   input.invalid{border-color:var(--red) !important;outline:1px solid var(--red)}
+  /* Expanded ranked battery catalog */
+  details.battery-catalog{margin-top:16px}
+  details.battery-catalog > summary{cursor:pointer;font-weight:700;color:var(--amber2);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-height:36px}
+  @media (max-width:700px){ details.battery-catalog > summary{min-height:44px;padding:4px 0} }
+  .batt-filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+  .batt-filter-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:34px}
+  .batt-filter-btn:hover{border-color:var(--amber)}
+  .batt-filter-btn.sel{background:var(--amber);color:#111827;border-color:var(--amber)}
+  @media (max-width:700px){ .batt-filter-btn{min-height:44px;padding:6px 14px;font-size:13.5px} }
+  .batt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+  .batt-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere}
+  .batt-card.is-auto{border:2px solid var(--amber);box-shadow:0 0 0 2px rgba(245,185,66,.16)}
+  .batt-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap}
+  .batt-rank{font-size:12px;font-weight:700;color:var(--amber);background:#1b2538;border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .batt-price{font-size:18px;font-weight:800;color:var(--amber2);white-space:nowrap}
+  .batt-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .batt-title{font-weight:700;font-size:14px;line-height:1.3}
+  .batt-meta{font-size:12.5px;color:var(--muted)}
+  .batt-bank-est{font-size:12.5px;background:#111c33;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+  .batt-rel{font-size:12.5px;color:var(--muted);line-height:1.4}
 </style>
 </head>
 <body>
@@ -156,8 +176,8 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Type <em>“cabin: fridge, chest freezer, LED lights, Starlink”</em> into Describe Your Load. The tool recognizes 4 loads totaling <strong>4.10 kWh/day</strong> and 430 W of running load, a light load.</p>
-  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (2 × EG4 WallMount AllWeather 280Ah 14.3 kWh in every tier; auto-selected as the most reliable reviewed battery, with quick replacement-board support from Signature Solar), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 9 × Rich Solar MEGA 200 ONYX 200W panels ($239.99 each, RS-M200B, ships one panel at a time; auto-selected for its UL certification and stated 25-year output / 10-year workmanship warranty), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
-  <p>Equipment totals: <strong>Budget $12,480.87</strong> · <strong>Mid-Range $14,919.85</strong> · <strong>Premium $18,568.86</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
+  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (1 × EG4 WallMount Indoor 314Ah 16 kWh in every tier; auto-selected from the reliability-reviewed catalog as the best-value UL 1973 self-heated fit at 15.4 kWh, saving $2,509.99 over 2 × 14.3 kWh packs, while all 10 ranked batteries stay browsable below the tier totals), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 9 × Rich Solar MEGA 200 ONYX 200W panels ($239.99 each, RS-M200B, ships one panel at a time; auto-selected for its UL certification and stated 25-year output / 10-year workmanship warranty), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
+  <p>Equipment totals: <strong>Budget $9,970.88</strong> · <strong>Mid-Range $12,409.86</strong> · <strong>Premium $16,058.87</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -193,6 +213,13 @@
     <div class="tiers" id="tiers"></div>
 
     <div class="callout" id="idleCaveat"></div>
+
+    <details class="card battery-catalog" id="batteryCatalog">
+      <summary id="batteryCatalogSummary">Browse all 10 ranked LiFePO4 batteries (lowest to highest price)</summary>
+      <p class="note" style="margin-top:6px">Grade A new LiFePO4 cells only, checked Dec 19, 2026, ranked lowest to highest unit price across Drop-in, Server-Rack, and Wall-Mount form factors. Reliability standings come from the Solar Hardware Quality Review audit and DIY Solar Forum / warranty checks. Only high-reliability, UL 1973-listed, self-heated models are eligible for automatic cold-weather off-grid selection.</p>
+      <div class="batt-filter-bar" id="batteryFilterBar" role="group" aria-label="Filter batteries by form factor"></div>
+      <div class="batt-grid" id="batteryCatalogList"></div>
+    </details>
 
     <h2>Compatibility notes and warnings</h2>
     <div class="card"><ul class="warnlist" id="warnings"></ul></div>
@@ -269,36 +296,98 @@ const CATALOG = [
     alt_note:"Current Connected lists the 3000EHV (SKU EG4OGI3KW00V2) as not currently sold online. 120V AC output; a 120V generator can feed its AC input directly. Reliability watch: DIY Solar Forum (Jan 2026) reports a new unit failing on PV power-up with slow warranty follow-up; 3-year warranty.",
     aliases:["eg4 3000ehv","3000ehv","eg4 3kw","3000ehv-48"] },
 
+  { id:"redodo_48v_100", cat:"battery", brand:"Redodo", model:"Redodo 48V (51.2V) 100Ah LiFePO4 Drop-in Solar Battery", sku:"R51.2V100-200-GC-BT1-16-A250",
+    kwh:5.12, heated:false, ip_rating:"IP65", form:"dropin", form_label:"Drop-in", listings:["Low-temp cutoff <32°F (no UL 1973)"],
+    closed_loop:[], warranty:"5-year", cell_grade:"Grade A (new)",
+    seller:"Redodo", price:836.99,
+    url:"https://www.redodopower.com/products/redodo-51-2v-100ah-lithium-solar-battery", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:false, checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch", auto_eligible:false,
+    reliability_note:"Lowest-priced 48V 100Ah drop-in ($163.47/kWh). DIY Solar Forum owners report responsive 24-hour email warranty turnaround, but no UL 1973 listing, no closed-loop inverter comms, and no internal heating (charging pauses below 32°F)." },
+
   { id:"sok_sk48v100n", cat:"battery", brand:"SOK", model:"SOK SK48V100N heated server-rack battery 5.12 kWh", sku:"SK48V100N",
-    kwh:5.12, heated:true, ip_rating:"IP20", form:"rack", listings:["UL listed (per Watts247 title)"],
-    closed_loop:["Victron","Sol-Ark","Growatt","Schneider","others"],
+    kwh:5.12, heated:true, ip_rating:"IP20", form:"rack", form_label:"Server-Rack", listings:["UL listed (per Watts247 title)"],
+    closed_loop:["Victron","Sol-Ark","Growatt","Schneider","others"], warranty:"5-year SOK / 10-year Watts247", cell_grade:"Grade A (new)",
     seller:"Watts247", price:985.00,
     url:"https://watts247.com/product/sok-heated-battery-sk48v100n-48v100ah-server-rack-lifepo4-ul-listed-heated-for-low-temperature-operation-to-4f/", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch", auto_eligible:false,
+    reliability_note:"Solar Hardware Quality Review watch: DIY Solar Forum reports SOC drift or imbalance between paralleled units, and warranty term differs by seller (5 years SOK direct vs 10 years Watts247).",
     alt_note:"SOK direct: $899 each, 4-battery minimum, pre-order; SOK states a 5-year warranty vs 10-year per Watts247. Reliability watch: DIY Solar Forum reports SOC drift/imbalance between paralleled units; warranty term differs by seller (5 vs 10 years)." },
 
+  { id:"litime_comflex_100", cat:"battery", brand:"LiTime", model:"LiTime 48V (51.2V) 100Ah Smart ComFlex Drop-in Battery", sku:"L51.2V100-200-COM-BT-16-SGC100",
+    kwh:5.12, heated:false, ip_rating:"IP65", form:"dropin", form_label:"Drop-in", listings:["Bluetooth + Victron comms (no UL 1973)"],
+    closed_loop:["Victron","LiTime"], warranty:"5-year", cell_grade:"Grade A (new)",
+    seller:"LiTime", price:1097.99,
+    url:"https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:false, checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch", auto_eligible:false,
+    reliability_note:"DIY Solar Forum owners report consistent 24-hour email warranty turnaround and plug-and-play Victron comms, but 5-year warranty, no internal heating, and no UL 1973 pack listing." },
+
+  { id:"eg4_lifepower4_v2", cat:"battery", brand:"EG4", model:"EG4 LifePower4 V2 48V 100Ah Server-Rack Battery", sku:"1511105",
+    kwh:5.12, heated:false, ip_rating:"IP20", form:"rack", form_label:"Server-Rack", listings:["UL1973","UL9540A","UL9540"],
+    closed_loop:["EG4","Sol-Ark","Victron","Schneider"], warranty:"10-year", cell_grade:"Grade A (new)",
+    seller:"Signature Solar", price:1470.99,
+    url:"https://signaturesolar.com/eg4-lifepower4-v2-lithium-battery-48v-100ah-server-rack-battery/", affiliate_url:null,
+    stock:"purchasable", stock_label:"Purchasable", indoor_only:true, checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
+    reliability_note:"Updated V2 5.12 kWh server-rack pack with UL 1973 / UL 9540A listing, auto-addressing, and 10-year warranty backed by Signature Solar; unheated (conditioned indoor space only)." },
+
+  { id:"epoch_rack_100", cat:"battery", brand:"Epoch", model:"Epoch 48V 100Ah Self-Heating Server-Rack Battery", sku:"SR48100H",
+    kwh:5.12, heated:true, ip_rating:"IP20", form:"rack", form_label:"Server-Rack", listings:["UL1973 (ETL)"],
+    closed_loop:["Victron","Sol-Ark","EG4","Luxpower","CAN/RS485"], warranty:"11-year limited", cell_grade:"Grade A (new)",
+    seller:"Epoch Batteries", price:1499.00,
+    url:"https://www.epochbatteries.com/products/48v-100ah-self-heating-server-rack", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Best-value high-reliability small bank (≤10.2 kWh nominal): self-heating 5.12 kWh server-rack pack with UL 1973 listing, closed-loop CAN/RS485 comms, and 11-year limited warranty (no recalls or systemic failure patterns in DIY Solar Forum logs)." },
+
+  { id:"epoch_elite_100", cat:"battery", brand:"Epoch", model:"Epoch 48V 100Ah V2 Elite IP67 Drop-in Battery", sku:"C48100A",
+    kwh:5.12, heated:true, ip_rating:"IP67", form:"dropin", form_label:"Drop-in", listings:["UL1973","UL9540A"],
+    closed_loop:["Victron CAN","Bluetooth"], warranty:"11-year limited", cell_grade:"Grade A (new)",
+    seller:"Current Connected", price:2199.00,
+    url:"https://www.currentconnected.com/product/epoch-48v-100ah-v2-elite-lifepo4-battery", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:false, checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Rugged IP67 heated drop-in case with UL 1973 / UL 9540A listing and 11-year limited warranty via Current Connected; higher $/kWh ($429.49/kWh) than server-rack or wall-mount packs." },
+
+  { id:"pytes_v10", cat:"battery", brand:"Pytes", model:"Pytes V10 48V 230Ah heated wall battery, IP66", sku:"PY-V10",
+    kwh:11.8, kwh_note:"51.2 V × 230 Ah ≈ 11.8 kWh; listing also says \"12kWh (9.98kWh)\"",
+    heated:true, ip_rating:"IP66", form:"wall", form_label:"Wall-Mount", listings:["UL1973","UL9540 3rd Ed.","UL9540A tested"],
+    closed_loop:["Sol-Ark","Victron","Luxpower","others (30 brands)"], warranty:"10-year", cell_grade:"Grade A (new)",
+    seller:"Current Connected", price:2499.00,
+    url:"https://www.currentconnected.com/product/pytes-v10-48v-230ah-lifepo4-wall-mounted-lithium-battery", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (drop-ship)", indoor_only:false, checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch", auto_eligible:false,
+    reliability_note:"Solar Hardware Quality Review watch: little long-term owner data so far, and DIY Solar Forum users noted confusion over whether the enclosure is IP55 or IP66." },
+
   { id:"eg4_aw_280", cat:"battery", brand:"EG4", model:"EG4 WallMount AllWeather 280Ah 14.3 kWh", sku:"1511075",
-    kwh:14.3, heated:true, ip_rating:"IP65", form:"wall", listings:["UL1973","UL9540A","UL9540 w/ 18kPV"],
-    closed_loop:["EG4","Sol-Ark (EG4-stated; not on Sol-Ark partner list)"],
+    kwh:14.3, heated:true, ip_rating:"IP65", form:"wall", form_label:"Wall-Mount", listings:["UL1973","UL9540A","UL9540 w/ 18kPV"],
+    closed_loop:["EG4","Sol-Ark (EG4-stated; not on Sol-Ark partner list)"], warranty:"10-year", cell_grade:"Grade A (new)",
     seller:"Signature Solar", price:3124.99,
     url:"https://signaturesolar.com/eg4-wallmount-all-weather-lithium-battery-48v-280ah-14-3kwh-lifepo4-all-weather-energy-storage-ul1973-ul9540a-10-year-warranty/", affiliate_url:null,
     stock:"purchasable", stock_label:"Purchasable (holiday cart discount banner shown)", indoor_only:false, checked_at:"2026-12-19",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
+    reliability_note:"Solar Hardware Quality Review top large-bank pick: one forum case of BMS/display board failures on two units where Signature Solar shipped replacement boards quickly; best-value UL-listed IP65 heated wall-mount ($218.53/kWh).",
     alt_note:"Also $3,124.99 at Current Connected (2 in stock)." },
 
+  { id:"ruixu_lithi2_16", cat:"battery", brand:"RUiXU", model:"RUiXU Lithi2-16 51.2V 314Ah 16 kWh Wall/Floor Battery", sku:"Lithi2-16",
+    kwh:16.0, heated:true, ip_rating:"IP20", form:"wall", form_label:"Wall-Mount", listings:["UL1973","UL9540A","UL9540","CEC"],
+    closed_loop:["Sol-Ark","EG4","Victron","Growatt","Luxpower"], warranty:"10-year", cell_grade:"Grade A (new)",
+    seller:"RUiXU Battery", price:3199.00,
+    url:"https://www.ruixubattery.com/product-page/lithi2-16-battery-bank", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-19",
+    reliability_tier:"watch", reliability_label:"Watch", auto_eligible:false,
+    reliability_note:"Lowest $/kWh among UL-listed 16 kWh heated packs ($199.94/kWh), but DIY Solar Forum threads document an isolated failed internal laser weld and SOC/parallel-bank troubleshooting reports." },
+
   { id:"eg4_indoor_314", cat:"battery", brand:"EG4", model:"EG4 WallMount Indoor 314Ah 16 kWh", sku:"1510984",
-    kwh:16.0, heated:true, ip_rating:"IP20", form:"wall", listings:["UL1973","UL9540A"],
-    closed_loop:["EG4"],
+    kwh:16.0, heated:true, ip_rating:"IP20", form:"wall", form_label:"Wall-Mount", listings:["UL1973","UL9540A"],
+    closed_loop:["EG4"], warranty:"10-year", cell_grade:"Grade A (new)",
     seller:"Signature Solar", price:3739.99,
     url:"https://signaturesolar.com/eg4-indoor-wallmount-battery-48v-314ah-16-1-kwh/", affiliate_url:null,
-    stock:"purchasable", stock_label:"Purchasable", indoor_only:true, checked_at:"2026-12-19" },
-
-  { id:"pytes_v10", cat:"battery", brand:"Pytes", model:"Pytes V10 48V 230Ah heated wall battery, IP66", sku:"V10",
-    kwh:11.8, kwh_note:"51.2 V × 230 Ah ≈ 11.8 kWh; listing also says \"12kWh (9.98kWh)\"",
-    heated:true, ip_rating:"IP66", form:"wall", listings:["UL1973","UL9540 3rd Ed.","UL9540A tested"],
-    closed_loop:["Sol-Ark","Victron","Luxpower","others (30 brands)"],
-    seller:"Current Connected", price:2499.00,
-    url:"https://www.currentconnected.com/product/pytes-v10-48v-230ah-lifepo4-wall-mounted-lithium-battery", affiliate_url:null,
-    stock:"dropship", stock_label:"Drop-ship from manufacturer", indoor_only:false, checked_at:"2026-12-19" },
+    stock:"purchasable", stock_label:"Purchasable", indoor_only:true, checked_at:"2026-12-19",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Best-value high-reliability fit in mid-bank sweet spots (14.3–16 kWh or 28.6–32 kWh nominal) where 1–2 × 16 kWh self-heated UL 1973 packs save $1,895–$2,510 over stepping up to an extra 14.3 kWh pack; backed by Signature Solar 10-year warranty." },
 
   { id:"generac_guardian_14kw_7223", cat:"generator", brand:"Generac", model:"Generac Guardian 14kW standby generator (WiFi, LP/NG, air-cooled)", sku:"7223 / G0072230",
     kw:14, seller:"Service Electric Supply", price:4807.73,
@@ -516,11 +605,31 @@ function round1(n){ return Math.round(n * 10) / 10; }
      differs by seller (5 years per SOK direct vs 10 years per Watts247). IP20 indoor rack.
    - Pytes V10: little long-term owner data; forum users noted confusion over IP55 vs IP66. */
 const AUTO_BATTERY_ID = "eg4_aw_280";
-const BATTERY_RELIABILITY_WHY = {
-  eg4_aw_280: "Selected as the most reliable reviewed battery: the reliability review found one forum case of BMS/display board failures on two EG4 WallMount AllWeather units, with Signature Solar shipping replacement boards quickly, while SOK had forum reports of SOC drift or imbalance between paralleled units and a warranty term that differs by seller, and Pytes V10 had little long-term owner data."
-};
+function rankedBatteries(catalog){
+  return (catalog || CATALOG).filter(x => x.cat === "battery").slice().sort((a, b) => a.price - b.price || (a.price / a.kwh) - (b.price / b.kwh));
+}
+function batteryFormLabel(b){
+  return b.form_label || (b.form === "dropin" ? "Drop-in" : b.form === "rack" ? "Server-Rack" : "Wall-Mount");
+}
+function batteryReliabilityClass(tier){
+  return tier === "top" ? "ok" : tier === "strong" ? "info" : "warn";
+}
 function chooseBattery(tier, intake, catalog, warnings, derived){
-  return AUTO_BATTERY_ID;
+  const targetKwh = derived && derived.nominal_battery_kwh_target != null
+    ? derived.nominal_battery_kwh_target
+    : round1(((Number(intake.winter_kwh_per_day) || 0) + (intake.include_idle_draw ? IDLE_DRAW_KWH_PER_DAY : 0)) * (Number(intake.autonomy_days) || 3) / USABLE_FRACTION);
+  const eligible = rankedBatteries(catalog).filter(x => x.auto_eligible);
+  if (!eligible.length) return AUTO_BATTERY_ID;
+  let best = eligible[0], bestCost = Infinity;
+  for (const b of eligible) {
+    const units = ceilUnits(targetKwh / b.kwh);
+    const total = units * b.price;
+    if (total < bestCost - 0.01 || (Math.abs(total - bestCost) <= 0.01 && (b.price / b.kwh) < (best.price / best.kwh))) {
+      best = b;
+      bestCost = total;
+    }
+  }
+  return best.id;
 }
 
 /* Generator load bands for a new generator.
@@ -639,22 +748,29 @@ function panelAutoSummaryHtml(){
 // Auto-selected battery summary (mirrors the auto-selected panel summary). Updates live with
 // daily load and Days of Autonomy because it is re-rendered by refreshPanelUI() after every result.
 function batteryAutoSummaryHtml(){
-  const r = LAST_RESULT || evaluateSystem(INTAKE_STATE, CATALOG);
-  const d = r.derived;
-  const T = r.tiers.budget;
-  const it = byId(CATALOG, T.battery);
-  const units = T.battery_units;
-  const days = Number(INTAKE_STATE.autonomy_days);
+  const d = evaluateSystem(INTAKE_STATE, CATALOG).derived;
+  const battId = chooseBattery("budget", INTAKE_STATE, CATALOG, [], d);
+  const it = byId(CATALOG, battId);
+  const units = ceilUnits(d.nominal_battery_kwh_target / it.kwh);
+  const bankKwh = round1(units * it.kwh);
+  const bankCost = units * it.price;
   const perKwh = it.price / it.kwh;
-  const form = it.form === "wall" ? "wall-mount" : it.form;
+  const days = Number(INTAKE_STATE.autonomy_days) || 3;
+  const form = batteryFormLabel(it);
+  const relCls = batteryReliabilityClass(it.reliability_tier);
+  const relLbl = it.reliability_label || "Reviewed";
+  const allCount = rankedBatteries(CATALOG).length;
   return '<div class="geninfo autobattery" data-battery-id="' + esc(it.id) + '">' +
     '<div class="autoheadline"><strong>Auto-selected battery:</strong> <span class="autobattery-name">' + esc(it.brand + " " + it.model.replace(it.brand + " ", "")) + '</span></div>' +
-    '<details class="whydetails batterywhydetails"><summary>Why This Battery</summary>' +
-    '<div class="note batterypacks" style="margin-top:4px"><strong>Battery bank:</strong> ' + units + ' × ' + it.kwh + ' kWh = ' + T.battery_nominal_kwh + ' kWh nominal / ' + T.battery_usable_kwh + ' kWh usable (80%) ' +
+    '<details class="whydetails"><summary>Why This Battery</summary>' +
+    '<div class="note" style="margin-top:4px"><span class="batterypacks">' + units + ' × ' + it.kwh + ' kWh = ' + bankKwh + ' kWh nominal (' + money(bankCost) + ')</span> ' +
+      '<span class="pill ' + relCls + '">' + esc(relLbl) + '</span> ' +
+      '<span class="pill info">' + esc(form) + '</span> ' +
       '<span class="pill ok purchasepill">Sold individually per pack</span></div>' +
-    '<div class="note batterywhy"><strong>Why this battery:</strong> ' + esc(BATTERY_RELIABILITY_WHY[it.id]) + '</div>' +
+    '<div class="note batterywhy"><strong>Why this battery:</strong> ' + esc(it.reliability_note || "") + '</div>' +
     '<div class="note batteryinfo" style="margin-top:4px"><strong>Your bank:</strong> sized to ' + d.sizing_kwh_per_day + ' kWh/day × ' + days + ' day' + (days === 1 ? '' : 's') + ' of autonomy ÷ 0.8 usable = ' + d.nominal_battery_kwh_target + ' kWh nominal, so ' + units + ' pack' + (units === 1 ? '' : 's') + '. <strong>How to buy:</strong> ' + units + ' × ' + it.kwh + ' kWh ' + esc(form) + ' pack' + (units === 1 ? '' : 's') + ', sold individually per pack, ' + (it.heated ? 'self-heated' : 'unheated') + ', ' + esc(it.ip_rating) + (it.indoor_only ? ' indoor' : ' outdoor-rated') + ', from ' + esc(it.seller) + ' (' + money(it.price) + ' per pack, $' + perKwh.toFixed(2) + '/kWh). ' +
-      '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span></div>' +
+      '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span> ' +
+      'Browse all ' + allCount + ' ranked batteries (lowest to highest price) below the tier totals.</div>' +
     '</details>' +
     '</div>';
 }
@@ -1257,7 +1373,66 @@ function renderRest(r){
 
   $("warnings").innerHTML = r.warnings.map(w => '<li' + (w.amber ? ' class="amberli"' : '') + '>' + (w.amber ? '<strong>⚠ ' + esc(w.text) + '</strong>' : esc(w.text)) + '</li>').join("");
 
+  renderBatteryCatalog(r);
+
 }
+
+let BATTERY_FORM_FILTER = "all";
+function renderBatteryCatalog(r){
+  const listEl = $("batteryCatalogList");
+  const filterEl = $("batteryFilterBar");
+  const sumEl = $("batteryCatalogSummary");
+  if (!listEl || !filterEl) return;
+  const all = rankedBatteries(CATALOG);
+  const autoId = chooseBattery("budget", INTAKE_STATE, CATALOG, [], r.derived);
+  const targetKwh = r.derived.nominal_battery_kwh_target;
+  if (sumEl) sumEl.textContent = "Browse all " + all.length + " ranked LiFePO4 batteries (lowest to highest price)";
+  const counts = {
+    all: all.length,
+    dropin: all.filter(b => b.form === "dropin").length,
+    rack: all.filter(b => b.form === "rack").length,
+    wall: all.filter(b => b.form === "wall").length
+  };
+  const filters = [
+    ["all", "All (" + counts.all + ")"],
+    ["dropin", "Drop-in (" + counts.dropin + ")"],
+    ["rack", "Server-Rack (" + counts.rack + ")"],
+    ["wall", "Wall-Mount (" + counts.wall + ")"]
+  ];
+  filterEl.innerHTML = filters.map(([k, lbl]) =>
+    '<button type="button" class="batt-filter-btn' + (BATTERY_FORM_FILTER === k ? " sel" : "") + '" data-bform="' + k + '">' + esc(lbl) + '</button>'
+  ).join("");
+  const shown = BATTERY_FORM_FILTER === "all" ? all : all.filter(b => b.form === BATTERY_FORM_FILTER);
+  listEl.innerHTML = shown.map(b => {
+    const rank = all.indexOf(b) + 1;
+    const isAuto = b.id === autoId;
+    const perKwh = b.price / b.kwh;
+    const units = ceilUnits(targetKwh / b.kwh);
+    const bankKwh = round1(units * b.kwh);
+    const bankCost = units * b.price;
+    const form = batteryFormLabel(b);
+    const relCls = batteryReliabilityClass(b.reliability_tier);
+    return '<article class="batt-card' + (isAuto ? " is-auto" : "") + '" data-battery-id="' + esc(b.id) + '" data-price="' + b.price + '" data-form="' + esc(b.form) + '">' +
+      '<div class="batt-card-head">' +
+        '<span class="batt-rank">#' + rank + '</span>' +
+        '<span class="batt-price">' + money(b.price) + '</span>' +
+      '</div>' +
+      '<div class="batt-title">' + esc(b.brand + " " + b.model.replace(b.brand + " ", "")) + '</div>' +
+      '<div class="batt-badges">' +
+        '<span class="pill info">' + esc(form) + '</span>' +
+        '<span class="pill ' + relCls + '">' + esc(b.reliability_label || "Reviewed") + '</span>' +
+        '<span class="pill ' + stockClass(b.stock) + '">' + esc(b.stock_label) + '</span>' +
+        (isAuto ? '<span class="bestpill">Auto-selected for your load</span>' : '') +
+      '</div>' +
+      '<div class="batt-meta">' + b.kwh + ' kWh · $' + perKwh.toFixed(2) + '/kWh · ' + (b.heated ? 'Self-heated' : 'Unheated') + ' · ' + esc(b.ip_rating) + ' · ' + esc(b.warranty || "Check warranty") + ' · SKU ' + esc(b.sku) + '</div>' +
+      '<div class="batt-bank-est"><strong>For your load (' + targetKwh + ' kWh nominal):</strong> ' + units + ' pack' + (units === 1 ? '' : 's') + ' (' + bankKwh + ' kWh) = <strong>' + money(bankCost) + '</strong></div>' +
+      '<div class="batt-rel">' + esc(b.reliability_note || "") + '</div>' +
+      '<div class="buylink"><a href="' + esc(b.affiliate_url || b.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(b.seller) + ' ↗</a></div>' +
+    '</article>';
+  }).join("");
+}
+
+document.addEventListener("click", e => { const bf = e.target && e.target.closest && e.target.closest("[data-bform]"); if (bf) { BATTERY_FORM_FILTER = bf.dataset.bform; renderResults(); } });
 
 // Public page no longer renders the affiliate program cards, the FTC disclosure box, or the
 // developer JSON drawer. AFFILIATES, CATALOG (with affiliate_url), PRICES_CHECKED and
