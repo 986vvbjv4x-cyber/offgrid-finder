@@ -75,6 +75,10 @@
   .aff .rate{font-size:18px;font-weight:700;color:var(--green)}
   pre{background:#0b1220;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:480px;font-size:12px}
   details summary{cursor:pointer;font-weight:600;color:var(--amber2)}
+  details.whydetails{margin-top:6px}
+  details.whydetails > summary{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;background:var(--panel);list-style-position:inside}
+  details.whydetails > .note{margin-top:4px}
+  @media (max-width:640px){ details.whydetails > summary{min-height:44px;padding:4px 12px;font-size:14px} }
   .foot{margin-top:30px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
   label.chk{cursor:pointer}
@@ -144,7 +148,7 @@
 <body>
 <header>
   <h1>Size My Off-Grid Setup <span class="badge-proto badge-asis">Informational estimates only — provided AS IS</span></h1>
-  <p>Answer 7 questions, or describe your loads in plain English, and compare three cold-climate system tiers side by side: Budget, Mid-Range and Premium. All prices and stock statuses come from research checked on <strong>Dec 19, 2026</strong>. Totals are equipment only, before freight, tax, wire, breakers and labor.</p>
+  <p>Answer 6 questions, or describe your loads in plain English, and compare three cold-climate system tiers side by side: Budget, Mid-Range and Premium. All prices and stock statuses come from research checked on <strong>Dec 19, 2026</strong>. Totals are equipment only, before freight, tax, wire, breakers and labor.</p>
   <p id="recheckNote">Prices and stock statuses are rechecked weekly.</p>
 </header>
 
@@ -152,8 +156,8 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Type <em>“cabin: fridge, chest freezer, LED lights, Starlink”</em> into Describe Your Load. The tool recognizes 4 loads totaling <strong>4.10 kWh/day</strong> and 430 W of running load, a light load.</p>
-  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (4 × SOK SK48V100N 5.12 kWh for Budget and Mid-Range, 2 × Pytes V10 11.8 kWh for Premium), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 9 × Rich Solar MEGA 200 ONYX 200W panels ($239.99 each, RS-M200B, ships one panel at a time; auto-selected for its UL certification and stated 25-year output / 10-year workmanship warranty), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
-  <p>Equipment totals: <strong>Budget $10,170.89</strong> · <strong>Mid-Range $12,609.87</strong> · <strong>Premium $17,316.88</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
+  <p>With 3 days of autonomy it sizes each tier live: a light-load inverter (EG4 3000EHV-48 3 kW for Budget, EG4 6000XP 6 kW for Mid-Range, Sol-Ark 8K-2P-N 8 kW for Premium), heated batteries sized to 4.10 × 3 ÷ 0.8 = 15.4 kWh (2 × EG4 WallMount AllWeather 280Ah 14.3 kWh in every tier; auto-selected as the most reliable reviewed battery, with quick replacement-board support from Signature Solar), a light-load generator (Generac GP2500i for Budget, which can feed the 120V 3000EHV-48 directly; Honda EU2200i plus EG4 Chargeverter-GC for Mid-Range and Premium), 9 × Rich Solar MEGA 200 ONYX 200W panels ($239.99 each, RS-M200B, ships one panel at a time; auto-selected for its UL certification and stated 25-year output / 10-year workmanship warranty), and the 16-panel IronRidge ground mount kit sized to that small array.</p>
+  <p>Equipment totals: <strong>Budget $12,480.87</strong> · <strong>Mid-Range $14,919.85</strong> · <strong>Premium $18,568.86</strong>. Heavier loads step up the inverter, battery bank, generator, solar panels and ground mount.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -460,7 +464,6 @@ const DEFAULT_INTAKE = {
   size_to_80pct_target: false,
   climate_zone: "severe_cold",          // severe_cold | cold | mild
   inverter_query: "",                   // free text; blank = no preference
-  battery_setup: "tier_default",        // tier_default | heated_outdoor | heated_rack | unheated_indoor
   generator: "new_generator",           // new_generator | existing_generac_2wire | other_existing | none
   generator_other_text: "",             // free text for "Have another generator"
   budget_range: "any",                  // under_28k | 28_31k | 31_35k | 35k_plus | any
@@ -479,12 +482,6 @@ const QUESTIONS = [
       ["mild","Mild / mostly above freezing","Equipment space rarely drops below freezing."] ] },
   { key:"inverter_query", title:"Inverter brand / model (type any)", type:"text",
     note:"Type any brand or model, or leave blank for no preference. Cataloged models keep their real price, SKU, stock and link. Anything else is shown as an unpriced custom item with a \"Verify compatibility\" caveat." },
-  { key:"battery_setup", title:"Battery chemistry / setup", options:[
-      ["tier_default","Tier default (sample builds)","Budget: SOK heated rack · Mid: EG4 AllWeather · Premium: Pytes V10 at light loads, EG4 AllWeather at moderate and heavy loads."],
-      ["heated_outdoor","Heated LiFePO4, outdoor IP65+","Wall-mount, weather-rated, self-heating."],
-      ["heated_rack","Heated LiFePO4, indoor rack","Server-rack modules in a dry indoor space."],
-      ["unheated_indoor","Unheated indoor LiFePO4","Only safe where the space always stays above freezing."] ],
-    note:"Grade A/A+ raw DIY LiFePO4 cells and DIY cell packs are excluded from this turnkey consumer finder. Only listed, heated drop-in batteries are recommended." },
   { key:"generator", title:"Generator backup", type:"generator" },
   { key:"budget_range", title:"Budget range (equipment only)", options:[
       ["under_28k","Under $28k",""],["28_31k","$28k – $31k",""],["31_35k","$31k – $35k",""],
@@ -510,24 +507,20 @@ function byId(catalog, id){ const p = catalog.find(x => x.id === id); if(!p) thr
 function ceilUnits(n){ return Math.max(1, Math.ceil(n - 1e-9)); }
 function round1(n){ return Math.round(n * 10) / 10; }
 
-/* Battery choice per tier, following the pseudocode:
-   EG4 inverter -> EG4 battery (outdoor/unheated -> AllWeather; conditioned indoor -> indoor)
-   Sol-Ark -> Sol-Ark partner battery (Pytes V10); warn if EG4 chosen */
+/* Battery choice: fully automatic and reliability-first (no manual battery picker; any stored
+   battery_setup value is ignored). The same single best battery is used in all three tiers at every
+   bank size, per the Solar Hardware Quality Review inaugural audit (Dec 19, 2026):
+   - EG4 WallMount AllWeather 280Ah 14.3 kWh: one forum case of BMS/display board failures on two units;
+     Signature Solar shipped replacement boards quickly. Heated, IP65 outdoor-rated, UL1973 / UL9540A.
+   - SOK SK48V100N: forum reports of SOC drift or imbalance between paralleled units; warranty term
+     differs by seller (5 years per SOK direct vs 10 years per Watts247). IP20 indoor rack.
+   - Pytes V10: little long-term owner data; forum users noted confusion over IP55 vs IP66. */
+const AUTO_BATTERY_ID = "eg4_aw_280";
+const BATTERY_RELIABILITY_WHY = {
+  eg4_aw_280: "Selected as the most reliable reviewed battery: the reliability review found one forum case of BMS/display board failures on two EG4 WallMount AllWeather units, with Signature Solar shipping replacement boards quickly, while SOK had forum reports of SOC drift or imbalance between paralleled units and a warranty term that differs by seller, and Pytes V10 had little long-term owner data."
+};
 function chooseBattery(tier, intake, catalog, warnings, derived){
-  const cold = intake.climate_zone !== "mild";
-  let setup = intake.battery_setup;
-  if (setup === "unheated_indoor") {
-    if (cold) { warnings.push({ code:"UNHEATED_UPGRADED", tier, text: TIER_LABEL[tier] + ": unheated LiFePO4 must not be charged below freezing, so heated batteries were substituted for this climate." }); setup = "heated_rack"; }
-    else { warnings.push({ code:"UNHEATED_NOT_IN_CATALOG", tier, text: TIER_LABEL[tier] + ": no verified unheated drop-in battery is priced in the catalog, so heated batteries are shown. They also protect against unexpected cold snaps." }); setup = "heated_rack"; }
-  }
-  if (setup === "tier_default") {
-    // Light loads use smaller 5.12 kWh SOK heated rack modules in every tier; larger loads keep the tier benchmark battery.
-    if (generatorBand(intake).band === "light") return tier === "premium" ? "pytes_v10" : "sok_sk48v100n";
-    return BENCHMARK_BATTERY[tier];
-  }
-  if (setup === "heated_rack") return "sok_sk48v100n";
-  // heated_outdoor
-  return "eg4_aw_280";
+  return AUTO_BATTERY_ID;
 }
 
 /* Generator load bands for a new generator.
@@ -632,11 +625,31 @@ function panelAutoSummaryHtml(){
   const per = it.panels === 36 ? "pallet" : "panel";
   return '<div class="geninfo autopanel" data-panel-type="' + esc(plan.type) + '">' +
     '<div><strong>Auto-selected panel:</strong> <span class="autopanel-name">' + esc(it.brand + " " + it.watts + "W") + '</span> · ' + esc(it.model) + ' ' + pill + '</div>' +
-    '<div class="note panelwhy" style="margin-top:4px"><strong>Why this panel:</strong> ' + esc(PANEL_RELIABILITY_WHY[plan.type]) + '</div>' +
+    '<details class="whydetails panelwhydetails"><summary>Why this panel?</summary><div class="note panelwhy"><strong>Why this panel:</strong> ' + esc(PANEL_RELIABILITY_WHY[plan.type]) + '</div></details>' +
     '<div class="note panelinfo" style="margin-top:4px"><strong>Your array:</strong> about ' + plan.need + ' × ' + plan.watts + ' W panels (' + kwh.toFixed(1) + ' kWh/day ÷ 3 peak-sun hours ÷ 80% efficiency). <strong>How to buy:</strong> ' + plan.panels +
       ' panel' + (plan.panels === 1 ? '' : 's') + (plan.pallets ? ' (' + plan.pallets + ' pallet' + (plan.pallets === 1 ? '' : 's') + ' of 36)' : '') + ', ' + esc((it.purchase || '').toLowerCase()) + ', from ' + esc(it.seller) + ' (' + money(it.price) + ' per ' + per + ', $' + (it.price / (it.watts * it.panels)).toFixed(2) + '/W). ' +
       '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span></div>' +
         '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.29/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W) $0.36/W for new Alexus 400W panels (SanTan Solar, $145.00, 10-panel minimum for shipped orders), $0.36–$0.46/W in small quantities (Seraphim 450W $0.36/W, SolarSpace 580W $0.44/W, Aptos 415W $0.46/W), and about $0.90/W for Renogy 200W singles ($179.99). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>' +
+    '</div>';
+}
+
+// Auto-selected battery summary (mirrors the auto-selected panel summary). Updates live with
+// daily load and Days of Autonomy because it is re-rendered by refreshPanelUI() after every result.
+function batteryAutoSummaryHtml(){
+  const r = LAST_RESULT || evaluateSystem(INTAKE_STATE, CATALOG);
+  const d = r.derived;
+  const T = r.tiers.budget;
+  const it = byId(CATALOG, T.battery);
+  const units = T.battery_units;
+  const days = Number(INTAKE_STATE.autonomy_days);
+  const perKwh = it.price / it.kwh;
+  const form = it.form === "wall" ? "wall-mount" : it.form;
+  return '<div class="geninfo autobattery" data-battery-id="' + esc(it.id) + '">' +
+    '<div><strong>Auto-selected battery:</strong> <span class="autobattery-name">' + esc(it.brand + " " + it.model.replace(it.brand + " ", "")) + '</span> · ' + units + ' × ' + it.kwh + ' kWh = ' + T.battery_nominal_kwh + ' kWh nominal / ' + T.battery_usable_kwh + ' kWh usable (80%) ' +
+      '<span class="pill ok purchasepill">Sold individually per pack</span></div>' +
+    '<details class="whydetails batterywhydetails"><summary>Why this battery?</summary><div class="note batterywhy"><strong>Why this battery:</strong> ' + esc(BATTERY_RELIABILITY_WHY[it.id]) + '</div></details>' +
+    '<div class="note batteryinfo" style="margin-top:4px"><strong>Your bank:</strong> sized to ' + d.sizing_kwh_per_day + ' kWh/day × ' + days + ' day' + (days === 1 ? '' : 's') + ' of autonomy ÷ 0.8 usable = ' + d.nominal_battery_kwh_target + ' kWh nominal, so ' + units + ' pack' + (units === 1 ? '' : 's') + '. <strong>How to buy:</strong> ' + units + ' × ' + it.kwh + ' kWh ' + esc(form) + ' pack' + (units === 1 ? '' : 's') + ', sold individually per pack, ' + (it.heated ? 'self-heated' : 'unheated') + ', ' + esc(it.ip_rating) + (it.indoor_only ? ' indoor' : ' outdoor-rated') + ', from ' + esc(it.seller) + ' (' + money(it.price) + ' per pack, $' + perKwh.toFixed(2) + '/kWh). ' +
+      '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span></div>' +
     '</div>';
 }
 
@@ -822,7 +835,7 @@ function evaluateSystem(intake, catalog){
     autonomy_energy_kwh: round1(sizingKwh * days),
     nominal_battery_kwh_target: round1(sizingKwh * days / USABLE_FRACTION),
     benchmark_sizing_kwh: sizingKwh * days,
-    heated_battery_required: intake.climate_zone !== "mild" || intake.battery_setup !== "unheated_indoor",
+    heated_battery_required: true,   // automatic battery is the heated EG4 WallMount AllWeather
     prices_checked: PRICES_CHECKED,
     generator_band: intake.generator === "new_generator" ? generatorBand(intake) : null
   };
@@ -1116,6 +1129,7 @@ function renderQuestions(){
         '<span class="small">Sample range 10–15</span></div>' +
         '<input type="range" id="kwhRange" min="1" max="60" step="0.5" value="' + INTAKE_STATE.winter_kwh_per_day + '" aria-label="Daily winter kWh">' +
         panelAutoSummaryHtml() +
+        batteryAutoSummaryHtml() +
         '<div class="row" style="margin-top:8px"><label>Days of autonomy <select id="daysSel">' +
         [1,2,3,4,5].map(d => '<option value="' + d + '"' + (d === INTAKE_STATE.autonomy_days ? " selected" : "") + '>' + d + (d === 1 ? " day" : " days") + '</option>').join("") +
         '</select></label></div>';
@@ -1182,6 +1196,7 @@ function syncTwoWireDisclaimer(){
 // when the load changes (the question panels are not rebuilt on every load edit, to keep input focus).
 function refreshPanelUI(){
   document.querySelectorAll(".autopanel").forEach(el => { el.outerHTML = panelAutoSummaryHtml(); });
+  document.querySelectorAll(".autobattery").forEach(el => { el.outerHTML = batteryAutoSummaryHtml(); });
 }
 
 function tierCard(T, best, r){
@@ -1275,7 +1290,7 @@ function inverterFieldHtml(idSuffix){
     '<div class="note invStatus"></div>';
 }
 
-const DESCRIBE_SECONDARY_KEYS = ["climate_zone", "battery_setup", "budget_range", "install_type"];
+const DESCRIBE_SECONDARY_KEYS = ["climate_zone", "budget_range", "install_type"];
 function describeSecondaryHtml(){
   return '<div id="describeSecondary"><div class="q"><div class="qlabel"><span>System options</span></div>' +
     '<div class="note">Same options as Guided Intake. Changes here update Guided Intake and recalculate the tiers right away.</div></div>' +
@@ -1324,6 +1339,7 @@ function renderDescribe(){
     '<span class="autonomyLbl"><label for="daysSelD">Days of Autonomy</label><span class="note autonomySub">How many days the system can run without sun or solar input.</span></span><select id="daysSelD">' + [1,2,3,4,5].map(d => '<option value="' + d + '"' + (d === INTAKE_STATE.autonomy_days ? " selected" : "") + '>' + d + (d === 1 ? " day" : " days") + '</option>').join("") + '</select></div>' +
     (DESCRIBE.sample ? '<div class="note" id="sampleLoadsNote">Showing sample loads totaling ' + loadsTotalKwh(DESCRIBE.loads).toFixed(2) + ' kWh/day (the 12.5 kWh/day sample default). Describe your own loads above or edit these rows.</div>' : '') +
     panelAutoSummaryHtml() +
+    batteryAutoSummaryHtml() +
     '<div class="note">Watts are running watts and hours/day are typical values from the built-in library, except where you typed a wattage. Adjust them to match your equipment.</div></div>' +
     '<div class="q"><div class="qlabel"><span>Inverter brand / model (type any)</span></div>' + inverterFieldHtml("D") + '</div>' +
     '<div class="q" id="describeGenerator"><div class="qlabel"><span>Generator backup</span></div>' + generatorSectionHtml("D") + '</div>' +
