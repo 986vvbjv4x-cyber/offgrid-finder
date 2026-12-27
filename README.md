@@ -12,9 +12,9 @@ Files in this folder:
 ### Default results (sample inputs)
 | Tier | Build | Equipment total |
 |---|---|---|
-| Budget | EG4 6000XP + 5 × Trophy 51.2V 220Ah heated floor-standing (11.264 kWh) + Champion 8500W tri-fuel inverter generator + 12 × CW Energy 450W + IronRidge XR1000 12-panel ground mount | $17,198.98 |
-| Mid-Range | EG4 12000XP V2 + 5 × Trophy 51.2V 220Ah heated floor-standing (11.264 kWh) + DuroMax XP7000iH + 12 × CW Energy 450W + IronRidge XR1000 12-panel ground mount | $18,248.98 |
-| Premium | Sol-Ark 12K-2P-LL (Limitless 12K) + 5 × Trophy 51.2V 220Ah heated floor-standing (11.264 kWh) + Kohler 14RCA-QS6 14kW + 12 × CW Energy 450W + IronRidge XR1000 12-panel ground mount | $22,991.99 |
+| Budget | ECO-WORTHY Liber 6kP 6kW + 3 × ECO-WORTHY PowerMega 314 51.2V 314Ah (16.08 kWh, Grade A, unheated: install indoors above 32°F) + Champion 8500W tri-fuel inverter generator + 12 × Peimar 450W + IronRidge XR1000 12-panel ground mount | $13,175.55 |
+| Mid-Range | EG4 12000XP V2 + 5 × Trophy 51.2V 220Ah heated floor-standing (11.264 kWh) + DuroMax XP7000iH + 12 × Peimar 450W + IronRidge XR1000 12-panel ground mount | $17,905.54 |
+| Premium | Sol-Ark 12K-2P-LL (Limitless 12K) + 5 × Trophy 51.2V 220Ah heated floor-standing (11.264 kWh) + Kohler 14RCA-QS6 14kW + 12 × Peimar 450W + IronRidge XR1000 12-panel ground mount | $22,648.55 |
 
 ### Battery sizing: read this
 - The page always shows the nominal target from the research formula: daily kWh x days / 0.8. At the defaults that is 46.9 kWh.
@@ -80,7 +80,7 @@ Question 3 is no longer a fixed brand choice. It is a free-text field (input typ
 
 ### How evaluateSystem() resolves the named inverter
 resolveInverter(query, catalog) returns one of four statuses. It never filters tiers out by brand.
-- none: the field is blank. The three benchmark tiers are unchanged: Budget $17,198.98, Mid-Range $18,248.98, Premium $22,991.99 at the 12.5 kWh/day default. Mid-Range is highlighted when no budget is chosen.
+- none: the field is blank. The three benchmark tiers are unchanged: Budget $13,175.55, Mid-Range $17,905.54, Premium $22,648.55 at the 12.5 kWh/day default. Mid-Range is highlighted when no budget is chosen.
 - catalog: the text matches a catalog inverter by model, SKU or alias, ignoring case, spaces and hyphens. Examples: "Sol-Ark 15K", "solark 15k", "EG4 12000XP", "18kPV", "EG4 6000XP".
   - If the matched inverter is one of the three tier inverters, that tier is highlighted and keeps its real SKU, price, seller, stock badge and Buy link. Example: "Sol-Ark 15K" highlights Premium.
   - If it is cataloged but not a tier inverter (EG4 6000XP, $1,499.99, Signature Solar, SKU 1511090), a fourth "Your inverter" card appears. It is built on the otherwise best benchmark tier, with that tier's batteries, generator, panels and mount, and it uses the real catalog price.
@@ -163,7 +163,7 @@ intake.generator uses new_generator (default), other_existing or none.
 The generator section is rendered by generatorSectionHtml() and appears in both Guided Intake and Describe Your Load.
 
 ### Default totals (12.5 kWh/day, 3 days, new generator, high-quality ground mount)
-Budget $17,198.98, Mid-Range $18,248.98, Premium $22,991.99.
+Budget $13,175.55, Mid-Range $17,905.54, Premium $22,648.55.
 
 ### Staging
 The updated files are copied to /workspace/offgrid-power-research/deploy/index.html and deploy/README.md.
@@ -180,5 +180,5 @@ The updated files are copied to /workspace/offgrid-power-research/deploy/index.h
   - Large: Budget DuroMax XP9500iH ($1,999); Mid-Range DuroMax XP11000iH ($2,599); Premium Kohler 14RCA ($4,999).
   - Heavy: Budget DuroMax XP11000iH plus EG4 Chargeverter Plus; Mid-Range Generac Guardian 18kW ($5,599); Premium Generac Next-Gen 22kW ($6,189).
   - The other generator options are "I already own a generator" and "No generator".
-- Worked example card near the top is lean: scenario description, system size, and outcome totals only, plus a "Try this example" button. Small off-grid cabin (fridge, chest freezer, LED lights, Starlink) = 4.10 kWh/day, 3 days of autonomy, high-quality ground mount. Equipment totals: Budget $8,132.97, Mid-Range $10,403.97, Premium $12,986.98.
-- Default 12.5 kWh/day sample, 3 days, new generator, high-quality ground mount: Budget $17,198.98, Mid-Range $18,248.98, Premium $22,991.99.
+- Worked example card near the top is lean: scenario description, system size, and outcome totals only, plus a "Try this example" button. Small off-grid cabin (fridge, chest freezer, LED lights, Starlink) = 4.10 kWh/day, 3 days of autonomy, high-quality ground mount. Equipment totals: Budget $6,502.98, Mid-Range $10,323.97, Premium $12,906.98.
+- Default 12.5 kWh/day sample, 3 days, new generator, high-quality ground mount: Budget $13,175.55, Mid-Range $17,905.54, Premium $22,648.55.

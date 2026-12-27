@@ -178,7 +178,7 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Small off-grid cabin (<em>fridge, chest freezer, LED lights, Starlink</em>) — <strong>4.10 kWh/day</strong>, 3 days of autonomy, high-quality ground mount (~1.8 kW solar array, 16 kWh battery bank).</p>
-  <p>Equipment totals: <strong>Budget $8,132.97</strong> · <strong>Mid-Range $10,403.97</strong> · <strong>Premium $12,986.98</strong>.</p>
+  <p>Equipment totals: <strong>Budget $6,502.98</strong> · <strong>Mid-Range $10,323.97</strong> · <strong>Premium $12,906.98</strong>.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -211,6 +211,7 @@
   <section aria-label="Results">
     <div class="sizing" id="sizing"></div>
     <div class="legalnotice" id="resultsNotice"><strong>Informational estimates only.</strong> Equipment totals exclude freight, tax, wire, breakers, foundations, permits, and labor. Confirm final design, pricing, and local code with a licensed electrician and your AHJ. <a href="terms.html">Terms of Use</a></div>
+    <div class="callout" id="palletDisclaimer" style="border-left:5px solid #d97706"><strong>Panel buying tip (all tiers, especially Budget):</strong> It is often cheaper to buy a full pallet of solar panels, or a listing's minimum order, even if you don't install or wire all of them, because your inverter or charge controller's max PV input may not accept every panel in the purchase. Keep unused panels as spares or for future expansion, and never exceed your inverter or charge controller's max PV voltage or wattage. Each tier below lists how many panels are wired versus kept as spares.</div>
     <div class="tiers" id="tiers"></div>
 
     <div class="callout" id="idleCaveat"></div>
@@ -377,6 +378,18 @@ const CATALOG = [
     url:"https://richsolar.com/products/bravo-30-30-amp-mppt-solar-charge-controller", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-20" },
 
+  { id:"victron_smartsolar_150_100", cat:"charge_controller", brand:"Victron Energy", model:"Victron SmartSolar MPPT 150/100-Tr VE.Can (12/24/48V, 150V PV)", sku:"1593033",
+    amps:100, pv_v:150, voltage:"12/24/48V", warranty:"5-year", max_pv_w:{12:1450, 24:2900, 48:5800},
+    seller:"Signature Solar", price:542.30,
+    url:"https://signaturesolar.com/victron-smartsolar-mppt-150-100-tr-ve-can/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-27" },
+
+  { id:"eg4_mppt100_48hv", cat:"charge_controller", brand:"EG4", model:"EG4 MPPT100-48HV 100A solar charge controller (48V, 500V PV, 5,500W PV input)", sku:"1570006",
+    amps:100, pv_v:500, voltage:"48V", warranty:"3-year", max_pv_w:{48:5500},
+    seller:"Signature Solar", price:449.99,
+    url:"https://signaturesolar.com/eg4-solar-charge-controller-mppt-500voc-100a-mppt100-48hv/", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-27" },
+
   { id:"redodo_12v_100", cat:"battery", brand:"Redodo", model:"Redodo 12V 100Ah LiFePO4 (1.28 kWh, Low-Temp Cutoff)", sku:"R12V100-100-LOW-TEMP-4-A100",
     kwh:1.28, voltage:12, form:"dropin", form_label:"Drop-in (12V)", heated:false, ip_rating:"IP65", ul:"Grade A prismatic",
     warranty:"5-year", seller:"Redodo", price:259.99,
@@ -400,6 +413,22 @@ const CATALOG = [
     stock:"in_stock", stock_label:"In stock", indoor_only:false, checked_at:"2026-12-20",
     reliability_tier:"strong", reliability_label:"Entry 24V Pick", auto_eligible:false,
     reliability_note:"Grade A prismatic 24V LiFePO4 ($165/kWh); keep in a heated space above 32°F for winter charging." },
+
+  { id:"ecoworthy_12v_314", cat:"battery", brand:"ECO-WORTHY", model:"ECO-WORTHY EnergyRock 12V 314Ah Metal Case LiFePO4 Battery (4.02 kWh, Low-Temp Protection)", sku:"GW-L13080202189-1",
+    kwh:4.0192, voltage:12, form:"dropin", form_label:"Drop-in (12V)", heated:false, ip_rating:"Metal case",
+    warranty:"See seller listing", cell_grade:"Grade A (new)", seller:"ECO-WORTHY", price:450.00,
+    url:"https://www.eco-worthy.com/products/eco-worthy-12v-314ah-metal-case-lifepo4-lithium-battery-with-bluetooth-and-low-temp-protection", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:false, checked_at:"2026-12-27",
+    reliability_tier:"strong", reliability_label:"Lowest-Cost 12V", auto_eligible:false,
+    reliability_note:"New Grade A LiFePO4 cells (seller states Grade A cells), about $112/kWh. Low-temp protection; keep in a heated/insulated space above 32°F for winter charging." },
+
+  { id:"ecoworthy_powermega_314", cat:"battery", brand:"ECO-WORTHY", model:"ECO-WORTHY PowerMega 314 51.2V 314Ah LiFePO4 Battery (16.08 kWh, UL 1973)", sku:"GW-L03L314AHJC-1",
+    kwh:16.0768, voltage:48, form:"floor", form_label:"Floor/Wall 48V", heated:false, ip_rating:"Indoor", listings:["UL 1973"],
+    warranty:"10-year", cell_grade:"Grade A (new)", seller:"ECO-WORTHY", price:2340.00,
+    url:"https://www.eco-worthy.com/products/eco-worthy-48v-314ah-lifepo4-battery-solar-battery-backup-for-home-wall-mount", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-27",
+    reliability_tier:"strong", reliability_label:"Lowest-Cost 48V Large", auto_eligible:false,
+    reliability_note:"New Grade A LiFePO4 cells (seller states genuine Grade A cells), UL 1973, 10-year warranty, about $146/kWh. No heater: charging stops below 32°F, so install in a heated/insulated indoor space." },
 
   { id:"redodo_48v_100", cat:"battery", brand:"Redodo", model:"Redodo 48V (51.2V) 100Ah LiFePO4 Drop-in Solar Battery", sku:"R51.2V100-200-GC-BT1-16-A250",
     kwh:5.12, heated:false, ip_rating:"IP65", form:"dropin", form_label:"Drop-in", listings:["Low-temp cutoff <32°F (no UL 1973)"],
@@ -1077,6 +1106,44 @@ const CATALOG = [
     reliability_note:"Browse-only: 6-module ($2,270) and 9-module ($3,150) top-of-pole mounts for mid-format panels, but wind/snow load ratings are not published on the listing." },
 
   // Reliability-review additions (Dec 19, 2026).
+  { id:"peimar_450_clearance", cat:"panel", brand:"Peimar", model:"Peimar 450W PERC all-black solar panel (clearance, 10-panel minimum)", sku:"75129-28631 (DR10H450MB)",
+    watts:450, panels:1, min_order:10, warranty:"Manufacturer warranty (see listing)", seller:"A1 SolarStore", price:146.88,
+    url:"https://a1solarstore.com/peimar-450w-solar-panel-120-cell-all-black-dr10h450m-clearance.html", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (10-panel minimum)", checked_at:"2026-12-27",
+    purchase:"10-panel minimum",
+    reliability_tier:"strong", reliability_label:"Lowest-Cost 10-Min", auto_eligible:true,
+    reliability_note:"Lowest-cost new 10-panel-minimum listing found ($0.33/W, $1,468.80 for 10 panels / 4.5 kW); snow load rated up to 5400 Pa." },
+
+  { id:"qcells_395_pallet", cat:"panel", brand:"Q CELLS", model:"Q CELLS 395W Q.PEAK DUO L-G5.2 pallet (29 panels, 11.46 kW)", sku:"Q.PEAK DUO L-G5.2 395W",
+    watts:395, panels:29, min_order:1, warranty:"12-yr product / 25-yr output", seller:"A1 SolarStore", price:3035.72,
+    url:"https://a1solarstore.com/q-cells-395w-solar-panel-144-cells-q.peak-duo-l-g5.2-wholesale-29-panels-per-pallet.html", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (29-panel pallet)", checked_at:"2026-12-27",
+    purchase:"Pallet-only (29 panels per pallet)",
+    reliability_tier:"strong", reliability_label:"Lowest-Cost Pallet", auto_eligible:true,
+    reliability_note:"Lowest total-price new full pallet found ($3,035.72 for 29 panels / 11.46 kW, $0.27/W); snow load rated up to 5400 Pa." },
+
+  { id:"longi_370_pallet", cat:"panel", brand:"LONGi", model:"LONGi 370W bifacial pallet (35 panels, 12.95 kW)", sku:"LR6-72HIBD-370M",
+    watts:370, panels:35, min_order:1, warranty:"10-yr product / 30-yr output", seller:"A1 SolarStore", price:3514.70,
+    url:"https://a1solarstore.com/longi-370w-solar-panel-144-cell-perc-bifacial-lr6-72hibd-370m-wholesale-35-panels-per-pallet.html", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock (35-panel pallet)", checked_at:"2026-12-27",
+    purchase:"Pallet-only (35 panels per pallet)",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Low-cost new Tier-1 bifacial pallet ($3,514.70 for 35 panels / 12.95 kW, $0.27/W)." },
+
+  { id:"ecoworthy_195_2pack", cat:"panel", brand:"ECO-WORTHY", model:"ECO-WORTHY 195W N-Type Bifacial Solar Panel (2-pack)", sku:"GW-L02M195NTM-2",
+    watts:195, panels:2, min_order:1, purchase:"2-pack ($125/panel)", seller:"ECO-WORTHY", price:250.00,
+    url:"https://www.eco-worthy.com/products/eco-worthy-195w-n-type-18bb-bifacial-solar-panel-with-25-high-conversion-efficiency-ideal-for-rv-boat-roof-farm-home-off-grid-applications", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-27", catalog_mix_only:true,
+    reliability_tier:"strong", reliability_label:"Best Budget Single", auto_eligible:false,
+    reliability_note:"2-pack price break on the ECO-WORTHY 195W panel." },
+
+  { id:"ecoworthy_195_4pack", cat:"panel", brand:"ECO-WORTHY", model:"ECO-WORTHY 195W N-Type Bifacial Solar Panel (4-pack)", sku:"GW-L02M195NTM-4",
+    watts:195, panels:4, min_order:1, purchase:"4-pack ($120/panel)", seller:"ECO-WORTHY", price:480.00,
+    url:"https://www.eco-worthy.com/products/eco-worthy-195w-n-type-18bb-bifacial-solar-panel-with-25-high-conversion-efficiency-ideal-for-rv-boat-roof-farm-home-off-grid-applications", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-27", catalog_mix_only:true,
+    reliability_tier:"strong", reliability_label:"Best Budget Single", auto_eligible:false,
+    reliability_note:"4-pack price break on the ECO-WORTHY 195W panel." },
+
   { id:"richsolar_200_single", cat:"panel", brand:"Rich Solar", model:"Rich Solar MEGA 200 ONYX 200W solar panel (1 panel)", sku:"RS-M200B",
     watts:200, panels:1, min_order:1, warranty:"10-yr workmanship / 25-yr output · UL certified", seller:"Rich Solar", price:239.99,
     url:"https://richsolar.com/products/mega-200-onyx-200-watt-solar-panel-premier-12v-off-grid-solar-panel-for-rvs-cabins-boats-25-year-output-warranty", affiliate_url:null,
@@ -1084,6 +1151,27 @@ const CATALOG = [
     purchase:"Sold individually (ships one panel at a time)", alt_note:"$1.20/W. 25-year power output / 10-year workmanship warranty per Rich Solar; UL certified.",
     reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
     reliability_note:"UL-certified true single-panel option ($1.20/W) from an established brand with a stated 25-year output / 10-year workmanship warranty, for buyers who want one or a few panels shipped." },
+
+  { id:"ecoworthy_3500w_48v_aio", cat:"inverter", brand:"ECO-WORTHY", model:"ECO-WORTHY 3500W 48V All-in-One off-grid inverter charger (120V AC output, 80A MPPT)", sku:"L03SRUS3.5KWYTJ-1",
+    kw:3.5, battery_voltage:48, ip_rating:"IP20 indoor", warranty:"See seller listing", output_120v_only:true,
+    seller:"ECO-WORTHY", price:499.00,
+    url:"https://www.eco-worthy.com/products/3500w-solar-off-grid-inverter-charger-48v-dc-to-120v-ac-split-phase-power-inverter", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-27",
+    gen_autostart:null, aliases:["eco-worthy 3500w","ecoworthy 3500"] },
+
+  { id:"ecoworthy_liber_6kp", cat:"inverter", brand:"ECO-WORTHY", model:"ECO-WORTHY Liber 6kP 6kW 48V split-phase all-in-one off-grid inverter (120/240V, 9 kW PV MPPT)", sku:"GW-L03YTJUSKBJ6000W-1",
+    kw:6, battery_voltage:48, ip_rating:"IP20 indoor", warranty:"See seller listing",
+    seller:"ECO-WORTHY", price:750.00,
+    url:"https://www.eco-worthy.com/products/eco-worthy-6kw-solar-off-grid-split-phase-aio-inverter-48vdc-to-240vac-9kw-500v-pv-input", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-27",
+    gen_autostart:null, aliases:["eco-worthy liber 6kp","liber 6kp","ecoworthy 6kw"] },
+
+  { id:"ecoworthy_liber_10kp", cat:"inverter", brand:"ECO-WORTHY", model:"ECO-WORTHY Liber 10KP 10kW 48V split-phase all-in-one off-grid inverter (120/240V, dual MPPT, UL 1741)", sku:"L03SR10KWYTJ-1",
+    kw:10, battery_voltage:48, ip_rating:"IP20 indoor", warranty:"See seller listing", listings:["UL 1741"],
+    seller:"ECO-WORTHY", price:1520.00,
+    url:"https://www.eco-worthy.com/products/eco-worthy-10000w-solar-off-grid-inverter-charger-48v-dc-to-240v-ac-split-phase-power-inverter", affiliate_url:null,
+    stock:"in_stock", stock_label:"In stock", indoor_only:true, checked_at:"2026-12-27",
+    gen_autostart:null, aliases:["eco-worthy liber 10kp","liber 10kp","ecoworthy 10kw"] },
 
   { id:"victron_mp2_48_3000", output_120v_only:true, needs_mppt:"victron_smartsolar_100_20", cat:"inverter", brand:"Victron", model:"Victron MultiPlus-II 48/3000/35-50 120V inverter/charger (UL 1741)", sku:"PMP482305102",
     kw:2.4, battery_voltage:48, seller:"Current Connected", price:942.65,
@@ -1179,12 +1267,30 @@ function batteryFormLabel(b){
 function batteryReliabilityClass(tier){
   return tier === "top" ? "ok" : tier === "strong" ? "info" : "warn";
 }
+function cheapestBudgetBattery(ids, targetKwh, catalog){
+  const cat = catalog || CATALOG;
+  let best = null, bestCost = Infinity;
+  for (const id of ids) {
+    const b = byId(cat, id);
+    const units = ceilUnits(targetKwh / b.kwh);
+    const total = units * b.price;
+    if (total < bestCost - 0.01 || (Math.abs(total - bestCost) <= 0.01 && best && b.kwh > best.kwh)) { best = b; bestCost = total; }
+  }
+  return best.id;
+}
 function chooseBattery(tier, intake, catalog, warnings, derived, inv){
   const targetKwh = derived && derived.nominal_battery_kwh_target != null
     ? derived.nominal_battery_kwh_target
     : round1(((Number(intake.winter_kwh_per_day) || 0) + (intake.include_idle_draw ? IDLE_DRAW_KWH_PER_DAY : 0)) * (Number(intake.autonomy_days) || 3) / USABLE_FRACTION);
   if (inv && inv.battery_voltage === 12) {
-    return tier === "mid" ? "litime_12v_100" : "redodo_12v_100";
+    if (tier === "mid") return "litime_12v_100";
+    if (tier === "budget") return cheapestBudgetBattery(["ecoworthy_12v_314", "redodo_12v_100"], targetKwh, catalog);
+    return "redodo_12v_100";
+  }
+  if (tier === "budget") {
+    // Budget: cheapest new Grade A bank that meets the nominal target (unheated packs allowed with low-temp cutoff + indoor install note).
+    const heatedPool = rankedBatteries(catalog).filter(x => x.auto_eligible).map(x => x.id);
+    return cheapestBudgetBattery(["redodo_48v_100", "ecoworthy_powermega_314"].concat(heatedPool), targetKwh, catalog);
   }
   const eligible = rankedBatteries(catalog).filter(x => x.auto_eligible);
   if (!eligible.length) return AUTO_BATTERY_ID;
@@ -1271,7 +1377,7 @@ function generatorSpecForTier(tier, band, inv, catalog){
     return { gen, extras: [] };
   }
   // heavy
-  if (tier === "budget") return { gen: byId(cat, "duromax_xp11000ih"), extras: [byId(cat, "eg4_chargeverter_plus")] };
+  if (tier === "budget") return { gen: byId(cat, "duromax_xp11000ih"), extras: [] };
   if (tier === "mid") return { gen: byId(cat, "generac_18kw_7259"), extras: [] };
   return { gen: byId(cat, "generac_22kw_7260"), extras: [] };
 }
@@ -1290,7 +1396,7 @@ function generatorBandSummary(intake){
     : b.band === "light" ? "Budget: WEN DF280iX ($479.99); Mid-Range: Champion 201319 + Chargeverter; Premium: Honda EU2200i + Chargeverter"
     : b.band === "moderate" ? "Budget: Champion 201537 ($1,549); Mid-Range: DuroMax XP7000iH ($1,799); Premium: Kohler 14RCA ($4,999)"
     : b.band === "large" ? "Budget: DuroMax XP9500iH ($1,999); Mid-Range: DuroMax XP11000iH ($2,599); Premium: Kohler 14RCA ($4,999)"
-    : "Budget: DuroMax XP11000iH + Chargeverter; Mid-Range: Generac 18kW ($5,599); Premium: Generac 22kW ($6,189)";
+    : "Budget: DuroMax XP11000iH ($2,599); Mid-Range: Generac 18kW ($5,599); Premium: Generac 22kW ($6,189)";
   return GEN_BAND_LABEL[b.band] + " — " + pick + (b.step_reason ? " (" + b.step_reason + ")" : "");
 }
 function generatorAutoSummaryHtml(){
@@ -1498,15 +1604,15 @@ function panelMinPanels(p){ return (p.min_order || 1) * (p.panels || 1); }
 function panelGroup(p){
   const m = panelMinPanels(p);
   if (m <= 2) return "small";
-  if (m >= 36) return "pallet";
+  if (m >= 29) return "pallet";
   return "bulk";
 }
 function panelGroupLabel(p){
   const g = panelGroup(p);
-  return g === "small" ? ((p.panels || 1) > 1 ? (p.panels + "-Pack") : "Single") : g === "pallet" ? "36-Panel Pallet" : (panelMinPanels(p) + "-Panel Min");
+  return g === "small" ? ((p.panels || 1) > 1 ? (p.panels + "-Pack") : "Single") : g === "pallet" ? ((p.panels || 36) + "-Panel Pallet") : (panelMinPanels(p) + "-Panel Min");
 }
 function rankedPanels(catalog){
-  return (catalog || CATALOG).filter(x => x.cat === "panel").slice().sort((a, b) => a.price - b.price || panelPerWatt(a) - panelPerWatt(b));
+  return (catalog || CATALOG).filter(x => x.cat === "panel" && !x.catalog_mix_only).slice().sort((a, b) => a.price - b.price || panelPerWatt(a) - panelPerWatt(b));
 }
 function panelPurchaseForLoad(p, kwh){
   const panelsPerUnit = p.panels || 1;
@@ -1514,7 +1620,7 @@ function panelPurchaseForLoad(p, kwh){
   const need = panelsNeeded(kwh, p.watts);
   const qty = Math.max(minUnits, Math.ceil(need / panelsPerUnit));
   const panels = qty * panelsPerUnit;
-  const pallets = panelsPerUnit === 36 ? qty : 0;
+  const pallets = panelsPerUnit >= 29 ? qty : 0;
   const total = Math.round(qty * p.price * 100) / 100;
   const perWatt = panelPerWatt(p);
   return { item:p, need, qty, panels, pallets, watts:p.watts, total, perWatt };
@@ -1522,6 +1628,25 @@ function panelPurchaseForLoad(p, kwh){
 // Dynamic panel auto-selection across all reliability-approved (auto_eligible) panels in CATALOG.
 // Respects each listing's true shipped minimum order (1, 2, 8, 10, 15, or 36-panel pallet),
 // skips watch-list / comparison-only items, and picks the lowest total purchase cost for the current load.
+// ECO-WORTHY 195W price breaks: single $130, 2-pack $250 ($125/panel), 4-pack $480 ($120/panel).
+// Returns the cheapest mix of 4-packs, 2-packs and singles that buys at least `need` panels.
+function eco195Mix(need, catalog){
+  const cat = catalog || CATALOG;
+  const single = byId(cat, "ecoworthy_195_bifacial"), two = byId(cat, "ecoworthy_195_2pack"), four = byId(cat, "ecoworthy_195_4pack");
+  let best = null;
+  const maxF = Math.ceil(need / 4) + 1;
+  for (let f = 0; f <= maxF; f++) for (let t = 0; t <= 2; t++) for (let s1 = 0; s1 <= 3; s1++) {
+    const panels = f * 4 + t * 2 + s1;
+    if (panels < need) continue;
+    const total = Math.round((f * four.price + t * two.price + s1 * single.price) * 100) / 100;
+    if (!best || total < best.total - 0.001 || (Math.abs(total - best.total) <= 0.001 && panels < best.panels)) best = { f, t, s: s1, panels, total };
+  }
+  const parts = [];
+  if (best.f) parts.push({ item: four, qty: best.f });
+  if (best.t) parts.push({ item: two, qty: best.t });
+  if (best.s) parts.push({ item: single, qty: best.s });
+  return { parts, panels: best.panels, total: best.total };
+}
 function panelPlan(intake, catalog, kwh){
   const eligible = rankedPanels(catalog).filter(x => x.auto_eligible);
   let best = null;
@@ -1535,7 +1660,16 @@ function panelPlan(intake, catalog, kwh){
     const fallback = byId(catalog || CATALOG, "renogy_200_single") || rankedPanels(catalog)[0];
     best = panelPurchaseForLoad(fallback, kwh);
   }
-  return Object.assign({ type: best.item.id, recommended: best.item.id, auto: true }, best);
+  let parts = [{ item: best.item, qty: best.qty }];
+  if (best.item.id === "ecoworthy_195_bifacial") {
+    const mix = eco195Mix(best.need, catalog);
+    if (mix.total < best.total - 0.001) {
+      parts = mix.parts;
+      best = Object.assign({}, best, { parts_mixed: true, panels: mix.panels, total: mix.total, qty: mix.panels,
+        perWatt: mix.total / (mix.panels * best.watts) });
+    }
+  }
+  return Object.assign({ type: best.item.id, recommended: best.item.id, auto: true }, best, { parts });
 }
 function panelAutoSummaryHtml(){
   const kwh = (LAST_RESULT && LAST_RESULT.derived) ? LAST_RESULT.derived.sizing_kwh_per_day : panelLoadKwh();
@@ -1545,7 +1679,9 @@ function panelAutoSummaryHtml(){
   const pill = '<span class="pill ' + (minP <= 2 ? "ok " : "warn ") + 'purchasepill">' + esc(it.purchase || panelGroupLabel(it)) + '</span>';
   const relCls = batteryReliabilityClass(it.reliability_tier);
   const relLbl = it.reliability_label || "Reviewed";
-  const per = (it.panels || 1) === 36 ? "pallet" : ((it.panels || 1) > 1 ? (it.panels + "-pack") : "panel");
+  const mixed = !!(plan.parts_mixed && plan.parts && plan.parts.length);
+  const mixText = mixed ? plan.parts.map(pp => pp.qty + ' × ' + ((pp.item.panels || 1) > 1 ? pp.item.panels + '-pack' : 'single')).join(' + ') : '';
+  const per = (it.panels || 1) >= 29 ? "pallet" : ((it.panels || 1) > 1 ? (it.panels + "-pack") : "panel");
   const allCount = rankedPanels(CATALOG).length;
   return '<div class="geninfo autopanel" data-panel-type="' + esc(it.id) + '" data-panel-id="' + esc(it.id) + '">' +
     '<div class="autoheadline"><strong>Auto-selected panel:</strong> <span class="autopanel-name">' + esc(it.brand + " " + it.watts + "W") + '</span></div>' +
@@ -1553,7 +1689,7 @@ function panelAutoSummaryHtml(){
     '<div class="note panelmodel" style="margin-top:4px"><strong>Panel:</strong> ' + esc(it.model) + ' <span class="pill ' + relCls + '">' + esc(relLbl) + '</span> ' + pill + '</div>' +
     '<div class="note panelwhy"><strong>Why this panel:</strong> ' + esc(it.reliability_note || "") + (it.warranty ? ' Warranty: ' + esc(it.warranty) + '.' : '') + '</div>' +
     '<div class="note panelinfo" style="margin-top:4px"><strong>Your array:</strong> about ' + plan.need + ' × ' + plan.watts + ' W panels (' + kwh.toFixed(1) + ' kWh/day ÷ 3 peak-sun hours ÷ 80% efficiency). <strong>How to buy:</strong> ' + plan.panels +
-      ' panel' + (plan.panels === 1 ? '' : 's') + (plan.pallets ? ' (' + plan.pallets + ' pallet' + (plan.pallets === 1 ? '' : 's') + ' of 36)' : ((it.panels || 1) > 1 ? ' (' + plan.qty + ' × ' + it.panels + '-pack)' : '')) + ' = <strong>' + money(plan.total) + '</strong>, ' + esc((it.purchase || '').toLowerCase()) + ', from ' + esc(it.seller) + ' (' + money(it.price) + ' per ' + per + ', $' + plan.perWatt.toFixed(2) + '/W). ' +
+      ' panel' + (plan.panels === 1 ? '' : 's') + (plan.pallets ? ' (' + plan.pallets + ' pallet' + (plan.pallets === 1 ? '' : 's') + ' of ' + (it.panels || 36) + ')' : (mixed ? ' (' + mixText + ')' : ((it.panels || 1) > 1 ? ' (' + plan.qty + ' × ' + it.panels + '-pack)' : ''))) + ' = <strong>' + money(plan.total) + '</strong>, ' + (mixed ? 'pack price breaks ($120–$125/panel)' : esc((it.purchase || '').toLowerCase())) + ', from ' + esc(it.seller) + ' (' + (mixed ? 'ECO-WORTHY 195W single $130, 2-pack $250, 4-pack $480' : money(it.price) + ' per ' + per) + ', $' + plan.perWatt.toFixed(2) + '/W). ' +
       '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span> ' +
       'Browse all ' + allCount + ' ranked solar panels (lowest to highest price) below the tier totals.</div>' +
     '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.35/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W, Seraphim 450W $0.35/W), $0.36–$0.54/W in 10–15 panel minimums (Seraphim 450W $0.36/W, CW Energy 450W $0.39/W, Aptos 460W $0.41/W, Hyundai 440W $0.52/W, Mission Solar 435W $0.54/W), and $0.84–$1.20/W for single panels and small packs (Renogy 200W $0.90/W, Renogy 320W 2-pack $0.94/W, Rich Solar 200W/250W $1.20/W). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>' +
@@ -1595,10 +1731,10 @@ function batteryAutoSummaryHtml(){
 // If micro load has a large battery bank (>8 kWh nominal), step inverter up to 48V light band.
 const INVERTER_LADDER = {
   micro:    { budget:"ecoworthy_1100w_12v", mid:"victron_phoenix_12_1200", premium:"victron_mp2_48_3000" },
-  light:    { budget:"growatt_spf3000_48",  mid:"eg4_6000xp",              premium:"solark_12k" },
-  moderate: { budget:"eg4_6000xp",          mid:"eg4_12000xp_v2",          premium:"solark_12k" },
-  large:    { budget:"eg4_12000xp_v2",      mid:"eg4_18kpv",               premium:"solark_15k" },
-  heavy:    { budget:"eg4_12000xp_v2",      mid:"eg4_18kpv",               premium:"solark_15k" }
+  light:    { budget:"ecoworthy_3500w_48v_aio", mid:"eg4_6000xp",          premium:"solark_12k" },
+  moderate: { budget:"ecoworthy_liber_6kp",  mid:"eg4_12000xp_v2",          premium:"solark_12k" },
+  large:    { budget:"ecoworthy_liber_10kp", mid:"eg4_18kpv",               premium:"solark_15k" },
+  heavy:    { budget:"ecoworthy_liber_10kp", mid:"eg4_18kpv",               premium:"solark_15k" }
 };
 function effectiveInverterBand(intake){
   const b = loadBand(intake).band;
@@ -1615,12 +1751,73 @@ function tierInverterId(tier, intake){
   return INVERTER_LADDER[effectiveInverterBand(intake)][tier];
 }
 
+// Manufacturer max PV input (W). Separate MPPT controllers are rated per battery voltage.
+const PV_MAX_W = {
+  ecoworthy_3500w_48v_aio: 4400, ecoworthy_liber_6kp: 9000, ecoworthy_liber_10kp: 10000,
+  growatt_spf3000_48: 4000, eg4_3000ehv_48: 5000, eg4_6000xp: 8000, eg4_12000xp_v2: 24000, eg4_18kpv: 18000,
+  solark_12k: 19200, solark_15k: 19500, solark_8k: 11000,
+  renogy_rover2_20a: { 12: 260, 24: 520 }, victron_bluesolar_100_30: { 12: 440, 24: 880 },
+  richsolar_bravo_30: { 12: 500, 24: 1000 }, victron_smartsolar_100_20: { 12: 290, 24: 580, 48: 1160 },
+  victron_smartsolar_150_100: { 12: 1450, 24: 2900, 48: 5800 }, eg4_mppt100_48hv: { 48: 5500 }
+};
+function pvMaxW(item, voltage){
+  if (!item) return 0;
+  const v = PV_MAX_W[item.id];
+  if (v == null) return 0;
+  if (typeof v === "number") return v;
+  return v[voltage] || v[48] || 0;
+}
+// Keeps the wired PV array within the max PV input of the tier's inverter / MPPT.
+// Separate-MPPT systems step up to a larger MPPT; all-in-one inverters add DC-coupled EG4 MPPT100-48HV controller(s).
+// Panels bought beyond what can be wired (pallet / minimum-order extras) are counted as spares, never wired past the limit.
+function pvFitPlan(inv, mppt, plan, catalog){
+  const needW = plan.need * plan.watts;
+  const boughtW = plan.panels * plan.watts;
+  const out = { need_w: needW, bought_w: boughtW, mppt: mppt, mppt_qty: mppt ? 1 : 0, add_id: null, add_qty: 0, upgraded: false };
+  let base = 0;
+  if (inv.needs_mppt && mppt) {
+    const volt = inv.battery_voltage || 48;
+    base = pvMaxW(mppt, volt);
+    if (needW > base) {
+      const blue = byId(catalog, "victron_bluesolar_100_30");
+      const blueCap = pvMaxW(blue, volt);
+      const blueQty = Math.max(1, Math.ceil(needW / blueCap - 1e-9));
+      const big = byId(catalog, "victron_smartsolar_150_100");
+      const bigCap = pvMaxW(big, volt);
+      const bigQty = Math.max(1, Math.ceil(needW / bigCap - 1e-9));
+      // Cheapest sufficient MPPT upgrade: parallel BlueSolar 100/30 units or SmartSolar 150/100 unit(s).
+      if (volt <= 24 && blueQty * blue.price < bigQty * big.price) { out.mppt = blue; out.mppt_qty = blueQty; base = blueCap * blueQty; }
+      else { out.mppt = big; out.mppt_qty = bigQty; base = bigCap * bigQty; }
+      out.upgraded = true;
+    }
+  } else {
+    base = pvMaxW(inv, 48);
+  }
+  let cap = base;
+  if (needW > cap && !inv.needs_mppt) {
+    const add = byId(catalog, "eg4_mppt100_48hv");
+    out.add_id = add.id;
+    out.add_qty = Math.ceil((needW - cap) / pvMaxW(add, 48) - 1e-9);
+    cap += out.add_qty * pvMaxW(add, 48);
+  }
+  out.base_capacity_w = base;
+  out.capacity_w = cap;
+  const maxWirePanels = Math.floor(cap / plan.watts + 1e-9);
+  out.wired_panels = Math.min(plan.panels, Math.max(plan.need, Math.min(maxWirePanels, plan.panels)));
+  out.wired_w = out.wired_panels * plan.watts;
+  out.spare_panels = plan.panels - out.wired_panels;
+  out.ok = out.wired_w <= cap + 1e-6 && needW <= cap + 1e-6;
+  return out;
+}
+
 function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   const lines = [];
   const flags = [];
   const inv = overrideInv || byId(catalog, tierInverterId(tier, intake));
   lines.push(inv.custom ? customInverterLine(inv.name) : line(inv, 1));
+  let mpptIdx = -1;
   if (!inv.custom && inv.needs_mppt) {
+    mpptIdx = lines.length;
     lines.push(line(byId(catalog, inv.needs_mppt), 1));
   }
 
@@ -1643,12 +1840,25 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   // Panels
   const plan = panelPlan(intake, catalog, derived.sizing_kwh_per_day);
   const panel = plan.item;
-  const pl = line(panel, plan.qty);
-  pl.purchase = panel.purchase;
+  const panelLines = (plan.parts || [{ item: panel, qty: plan.qty }]).map(pp => { const l = line(pp.item, pp.qty); l.purchase = pp.item.purchase; return l; });
+  const pl = panelLines[0];
   pl.panel_count = plan.panels;
   pl.panel_note = "Array estimate: " + plan.need + " × " + plan.watts + " W (" + derived.sizing_kwh_per_day + " kWh/day ÷ 3 peak-sun hours ÷ 80%). " +
     (plan.panels > plan.need ? "Buys " + plan.panels + " panels (" + money(plan.total) + ") because of the listing's minimum order or pack/pallet size." : "");
-  lines.push(pl);
+  panelLines.forEach(l => lines.push(l));
+  let pvFit = null;
+  if (!inv.custom) {
+    pvFit = pvFitPlan(inv, mpptIdx >= 0 ? byId(catalog, lines[mpptIdx].id) : null, plan, catalog);
+    if (mpptIdx >= 0 && pvFit.upgraded) lines[mpptIdx] = line(pvFit.mppt, pvFit.mppt_qty);
+    if (pvFit.add_qty) {
+      const al = line(byId(catalog, pvFit.add_id), pvFit.add_qty);
+      al.panel_note = "Added so the " + plan.need + "-panel (" + pvFit.need_w.toLocaleString("en-US") + " W) array stays within PV input limits: inverter max " + pvFit.base_capacity_w.toLocaleString("en-US") + " W + " + pvFit.add_qty + " × 5,500 W DC-coupled charge controller.";
+      lines.push(al);
+    }
+    pl.pv_fit = pvFit;
+    pl.panel_note += " PV check: " + pvFit.wired_panels + " panel" + (pvFit.wired_panels === 1 ? "" : "s") + " wired (" + pvFit.wired_w.toLocaleString("en-US") + " W) of " + pvFit.capacity_w.toLocaleString("en-US") + " W max PV input" +
+      (pvFit.spare_panels > 0 ? "; " + pvFit.spare_panels + " extra panel" + (pvFit.spare_panels === 1 ? "" : "s") + " bought for the lower price kept as spare / future expansion (do not wire past the limit)." : ".");
+  }
 
   // Mount (Economy ground / High-quality ground / Roof mount)
   const mPlan = mountPlan(intake, catalog, plan.panels);
@@ -1672,8 +1882,8 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   if (batt.indoor_only) flags.push(batt.brand + " " + batt.sku + " is IP20 indoor: needs a dry indoor rack/space.");
   if (inv.id === "solark_15k" && batt.brand === "EG4") flags.push("Sol-Ark + EG4 battery: support risk (see warnings).");
   if (batt.id === "pytes_v10") flags.push("Pytes V10 capacity is inconsistent on the listing; confirm usable kWh before sizing.");
-  if (batt.voltage === 12 && !batt.heated) {
-    flags.push("Cold-weather note: " + batt.brand + " 12V battery has no internal heater — keep in a conditioned space above 32°F for winter charging.");
+  if ((batt.voltage === 12 || batt.id === "redodo_48v_100" || batt.id === "ecoworthy_powermega_314") && !batt.heated) {
+    flags.push("Cold-weather note: " + batt.brand + " " + (batt.voltage === 12 ? "12V" : "48V") + " battery has no internal heater — keep in a conditioned space above 32°F for winter charging.");
   }
   if (gen && (gen.id === "generac_18kw_7259" || gen.id === "generac_22kw_7260" || gen.id === "generac_guardian_14kw_7223")) {
     flags.push("Generac off-grid warranty caveat: standard Guardian warranty excludes off-grid prime power. Add a cold-weather kit for sub-zero winters.");
@@ -1717,6 +1927,7 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
     bom: lines, equipment_total_usd: Math.round(total * 100) / 100,
     within_budget: withinBudget, flags,
     custom_inverter: !!inv.custom,
+    pv: pvFit,
     total_note: inv.custom ? "Excludes the custom inverter (not in catalog — verify quote)" : null
   };
 }
@@ -1859,7 +2070,7 @@ function evaluateSystem(intake, catalog){
       warnings.push({ code:"PORTABLE_SHELTER_NOTE", text:"Budget & Mid-Range use 120/240V dual/tri-fuel portable inverter generators (Champion 201537 with StartLINK or DuroMax XP7000iH / XP9500iH / XP11000iH). Plan on a ventilated outdoor weather shelter, exhaust clearance, and LP/gas refueling." });
       warnings.push({ code:"KOHLER_OFFGRID_WARRANTY", text:"Premium standby auto-pick: Kohler 14RCA-QS6 ($4,999.00, Mowers at Jacks) carries an explicit 18-month / 1,000-hour off-grid warranty (unlike standard Generac, Champion, Cummins, Briggs, and Winco residential standbys which exclude or compromise off-grid warranty). Add a Kohler cold-weather kit for sub-zero winters." });
     } else {
-      warnings.push({ code:"HEAVY_GEN_NEW", text:"Heavy backup: Budget pairs DuroMax XP11000iH + Chargeverter Plus; Mid-Range uses Generac 18kW ($5,599); Premium uses Generac 22kW ($6,189). Confirm off-grid warranty coverage with your dealer and add a cold-weather kit." });
+      warnings.push({ code:"HEAVY_GEN_NEW", text:"Heavy backup: Budget uses DuroMax XP11000iH ($2,599) into the inverter generator input; Mid-Range uses Generac 18kW ($5,599); Premium uses Generac 22kW ($6,189). Confirm off-grid warranty coverage with your dealer and add a cold-weather kit." });
     }
   }
   if (intake.generator === "other_existing") {
@@ -2266,7 +2477,7 @@ function renderPanelCatalog(r){
     const grp = panelGroup(p);
     const grpLbl = panelGroupLabel(p);
     const relCls = batteryReliabilityClass(p.reliability_tier);
-    const unitDesc = (p.panels || 1) === 36 ? "pallet of 36" : ((p.panels || 1) > 1 ? (p.panels + "-panel pack") : "panel");
+    const unitDesc = (p.panels || 1) >= 29 ? "pallet of " + p.panels : ((p.panels || 1) > 1 ? (p.panels + "-panel pack") : "panel");
     return '<article class="batt-card' + (isAuto ? " is-auto" : "") + '" data-panel-id="' + esc(p.id) + '" data-price="' + p.price + '" data-pgroup="' + esc(grp) + '">' +
       '<div class="batt-card-head">' +
         '<span class="batt-rank">#' + rank + '</span>' +
