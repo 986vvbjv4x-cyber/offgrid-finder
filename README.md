@@ -5,20 +5,20 @@ Files in this folder:
 - screenshot-desktop.png: Guided Intake view (was the default tab before the Dec 19 update). screenshot-describe.png: Describe Your Load mode. screenshot-custom-inverter.png: an uncataloged inverter (Victron MultiPlus-II). screenshot-mobile.png: older mobile check from the first version.
 
 ## How it works
-1. The left panel asks 8 intake questions: daily winter kWh (number box plus slider) with days of autonomy, climate zone, inverter brand / model (open-ended text), battery setup, generator backup, budget range, panel type and installation type. You can answer them all on one screen, or tick "Step through one question at a time". Results update on every change. "Reset to sample defaults" returns to 12.5 kWh/day, 3 days, severe cold, blank inverter field (no preference), tier-default batteries, "Need a new off-grid generator" (Generac Guardian 14kW + 2-wire kit), no budget chosen, SolarSpace pallet and IronRidge mount.
-2. evaluateSystem(intake, catalog) runs the rules and builds three tiers side by side: Budget, Mid-Range and Premium. The best match gets a highlight. Each tier lists product name, SKU, quantity, unit price, line total, seller, a stock badge, a Buy link, "Prices checked: Dec 19, 2026", and tier-specific flags.
+1. Guided Intake is the default landing tab and the Reset target. It asks 6 questions, one per screen by default: daily winter kWh (number box plus slider) with days of autonomy, climate zone, inverter brand / model (open-ended text), generator backup, budget range, and installation type. "Show all questions" can display them together. Results update on every change. Finishing question 6 scrolls to the Budget / Mid-Range / Premium breakdown. "Reset" returns to Guided Intake question 1 at 12.5 kWh/day, 3 days, severe cold, blank inverter field (no preference), "Add a new backup generator" (auto-sized by load band and tier), no budget chosen, and high-quality ground mount. Panels and batteries are auto-selected; there is no manual panel or battery picker.
+2. evaluateSystem(intake, catalog) runs the rules and builds three tiers side by side: Budget, Mid-Range and Premium. The best match gets a highlight. Each tier lists product name, SKU, quantity, unit price, line total, seller, a stock badge, a Buy link, "Prices checked: Dec 20, 2026", and tier-specific flags. Totals stay strictly Budget < Mid-Range < Premium.
 3. Below the tiers: the sizing summary, the inverter idle-draw callout, compatibility notes and warnings. (The collapsible JSON data-layer inspector drawer that used to follow them was removed from the public page on Dec 19, 2026; see below.)
 
 ### Default results (sample inputs)
 | Tier | Build | Equipment total |
 |---|---|---|
-| Budget | EG4 12000XP V2 + SOK SK48V100N x8 + Guardian 14kW 7223 + 2-wire kit G0071090 + SolarSpace 580W pallet + IronRidge 36-panel | $26,506.10 |
-| Mid-Range | EG4 18kPV-12LV + EG4 WallMount AllWeather 280Ah x3 + Guardian 14kW 7223 + 2-wire kit G0071090 + SolarSpace pallet + IronRidge | $29,701.07 |
-| Premium | Sol-Ark 15K-2P-N + Pytes V10 x4 + Guardian 14kW 7223 + 2-wire kit G0071090 + SolarSpace pallet + IronRidge | $31,472.11 |
+| Budget | EG4 6000XP + 5 × Trophy 51.2V 220Ah heated floor-standing (11.264 kWh) + Champion 8500W tri-fuel inverter generator + 12 × CW Energy 450W + IronRidge XR1000 12-panel ground mount | $17,198.98 |
+| Mid-Range | EG4 12000XP V2 + 5 × Trophy 51.2V 220Ah heated floor-standing (11.264 kWh) + DuroMax XP7000iH + 12 × CW Energy 450W + IronRidge XR1000 12-panel ground mount | $18,248.98 |
+| Premium | Sol-Ark 12K-2P-LL (Limitless 12K) + 5 × Trophy 51.2V 220Ah heated floor-standing (11.264 kWh) + Kohler 14RCA-QS6 14kW + 12 × CW Energy 450W + IronRidge XR1000 12-panel ground mount | $22,991.99 |
 
 ### Battery sizing: read this
 - The page always shows the nominal target from the research formula: daily kWh x days / 0.8. At the defaults that is 46.9 kWh.
-- The battery counts use the benchmark rule: units = ceil(daily kWh x days / battery kWh). Only this rule reproduces the saved Dec 19 sample builds (SOK x8, EG4 AllWeather x3, Pytes x4). Sizing strictly to the 46.9 kWh target would give SOK x10 and EG4 AW x4, which comes to about $29,051 and $33,401.
+- Battery counts use units = ceil(nominal target / battery kWh), so the bank meets the 80%-usable target. Batteries are auto-selected from the ranked catalog. At 1.0 kWh/day the Budget and Mid-Range banks use entry 12V LiFePO4 packs; larger loads use heated 48V packs.
 - The benchmark banks are smaller than the 80% target. Each tier flags the shortfall and says how many units full 80% autonomy would take. The idle-draw callout has an optional toggle, "Size batteries to the full 80%-usable target", which switches to the stricter rule.
 - The idle-draw toggle adds 2 kWh/day to the sizing load.
 
@@ -28,11 +28,10 @@ Files in this folder:
 - No budget chosen (the default) highlights Mid-Range.
 
 ### Other rules
-- Battery setup "Tier default" keeps the sample batteries. "Heated outdoor IP65+" puts EG4 AllWeather 280Ah on Budget and Mid-Range and Pytes V10 on Premium. "Heated indoor rack" puts SOK racks on every tier.
-- "Unheated indoor": in cold or severe-cold climates the page substitutes heated batteries and warns. In a mild climate it still shows heated batteries, because the catalog has no verified, priced unheated drop-in battery, and it says so.
+- Batteries and panels are auto-selected from reliability and purchase-cost ranking. Supporting detail is collapsed behind "Why This Battery" and "Why This Panel".
 - Generator: see "Update: generator backup question" below.
-- Panels: one pallet. Mounts: the IronRidge 36-panel kit, BrightMount kits at one per 4 panels (9 kits for a 36-panel pallet), or nothing for roof or existing racking.
-- Grade A/A+ raw DIY cells are excluded, and the battery question says so.
+- Mounts follow the installation type: economy ground (IntegraRack IR-30), high-quality ground (Tamarack 4-panel for small arrays, otherwise IronRidge XR1000), pole mount, or roof mount (shingle or metal).
+- Only new Grade A/A+ LiFePO4 batteries are recommended.
 
 ## JSON data layer
 Everything sits in the <script> block.
@@ -74,19 +73,19 @@ The page is static on purpose. To refresh prices:
 Then open the file in Chrome and check the console.
 
 ## Caveats carried from the research
-The 12000XP V2 is on backorder until mid-January 2027. The Generac EcoGen is not recommended (uncertain availability, dealer discontinuation reports). The Pytes V10 usable capacity is inconsistent on its listing. Sol-Ark support for EG4 batteries is a risk. Standard Generac units lose warranty coverage in off-grid prime-power or battery-charging use. Rural cold-climate deliveries involve LTL freight, liftgate requests, residential surcharges and Class 9 UN3480 hazmat. Prices are from Dec 19, 2026 and exclude freight, tax, wire, breakers and labor.
+The 12000XP V2 is on backorder until mid-January 2027. The Pytes V10 usable capacity is inconsistent on its listing. Sol-Ark support for EG4 batteries is a risk. Standard Generac units lose warranty coverage in off-grid prime-power or battery-charging use. Rural cold-climate deliveries involve LTL freight, liftgate requests, residential surcharges and Class 9 UN3480 hazmat. Prices are from Dec 20, 2026 and exclude freight, tax, wire, breakers and labor.
 
 ## Update: open-ended inverter input
 Question 3 is no longer a fixed brand choice. It is a free-text field (input type="text") with a datalist of suggestions and quick-fill chips: No preference, EG4 12000XP V2, EG4 18kPV, EG4 6000XP, Sol-Ark 15K, Sol-Ark 12K, Victron MultiPlus-II, Outback, SMA, MidNite Rosie, Growatt. Any text is accepted, and blank means no preference. The value is stored as intake.inverter_query. The same field also appears in Describe Your Load mode.
 
 ### How evaluateSystem() resolves the named inverter
 resolveInverter(query, catalog) returns one of four statuses. It never filters tiers out by brand.
-- none: the field is blank. The three benchmark tiers are unchanged: Budget $26,506.10, Mid-Range $29,701.07, Premium $31,472.11 (with the Guardian 14kW generator default). Mid-Range is highlighted when no budget is chosen.
+- none: the field is blank. The three benchmark tiers are unchanged: Budget $17,198.98, Mid-Range $18,248.98, Premium $22,991.99 at the 12.5 kWh/day default. Mid-Range is highlighted when no budget is chosen.
 - catalog: the text matches a catalog inverter by model, SKU or alias, ignoring case, spaces and hyphens. Examples: "Sol-Ark 15K", "solark 15k", "EG4 12000XP", "18kPV", "EG4 6000XP".
   - If the matched inverter is one of the three tier inverters, that tier is highlighted and keeps its real SKU, price, seller, stock badge and Buy link. Example: "Sol-Ark 15K" highlights Premium.
   - If it is cataloged but not a tier inverter (EG4 6000XP, $1,499.99, Signature Solar, SKU 1511090), a fourth "Your inverter" card appears. It is built on the otherwise best benchmark tier, with that tier's batteries, generator, panels and mount, and it uses the real catalog price.
 - brand_only: the text is only a brand, such as "EG4", "Sol-Ark" or "Victron". A "Your inverter" card shows the typed text as an unpriced custom item. If the catalog has models of that brand, the card says so and asks for the model.
-- uncataloged: any other brand, model or custom text, such as "Sol-Ark 12K", "Victron MultiPlus-II" or "MidNite Rosie". A "Your inverter" card shows the typed name as a custom line with the price "Not in catalog — verify quote". It adds the Verify compatibility caveat: confirm 48 V battery closed-loop BMS communications, kW and surge capacity, and 2-wire generator auto-start / dry contact. No price is invented. The card's total excludes the inverter and is labeled "Excludes the custom inverter" and "+ inverter quote".
+- uncataloged: any other brand, model or custom text, such as "Sol-Ark 12K", "Victron MultiPlus-II" or "MidNite Rosie". A "Your inverter" card shows the typed name as a custom line with the price "Not in catalog — verify quote". It adds the Verify compatibility caveat: confirm 48 V battery closed-loop BMS communications, kW and surge capacity, and generator auto-start compatibility. No price is invented. The card's total excludes the inverter and is labeled "Excludes the custom inverter" and "+ inverter quote".
 
 The three benchmark tiers always stay visible with their catalog prices.
 
@@ -94,7 +93,7 @@ The three benchmark tiers always stay visible with their catalog prices.
 Inverters are judged on capability, not brand:
 - kw: continuous rating. Units under 8 kW get a flag to check surge and continuous capacity or plan to parallel.
 - battery_voltage: must be 48 V for these battery banks.
-- gen_autostart: the 2-wire or dry-contact generator start method. null means it was not verified in the research, and a flag asks the user to confirm it.
+- gen_autostart: the generator auto-start method recorded for that inverter. null means it was not verified in the research, and a flag asks the user to confirm it.
 
 The "Your inverter" card is built on the otherwise best benchmark tier, so its batteries follow that tier and the battery-setup answer.
 
@@ -110,13 +109,13 @@ aliases drives the text matching. Also add the name to INVERTER_SUGGESTIONS if y
 ## Update: "Describe Your Load" mode
 Tabs at the top of the left panel switch between Guided Intake (the 8 questions) and Describe Your Load.
 
-**Default tab:** Describe Your Load is the landing tab that opens on page load. Guided Intake (the 8 questions) is still available by clicking its tab.
+**Default tab:** Guided Intake (the 6 questions, one per screen) is the landing tab that opens on page load and the Reset target. Describe Your Load is available by clicking its tab.
 - The user types a plain-English description, or clicks Example 1 or Example 2, then clicks "Parse loads".
 - parseLoadDescription(text) matches the text against APPLIANCE_LIBRARY. It checks longer phrases first, so "water heater" does not become "space heater" and "chest freezer" is not double counted. It handles plurals ("two freezers", quantity 2) and reads an explicit wattage in the same clause, such as "1500W" or "1.5 kW". "Occasional" halves the default hours.
 - It also detects:
   - Climate clues: sub-zero, below zero, extreme cold, severe cold, or a negative °F temperature sets severe cold; winter, freezing, cold or snow sets cold; mild sets mild. The detected zone is applied to intake.climate_zone.
   - An inverter brand or model, which is copied into inverter_query.
-  - A generator mention: "no generator" sets none, an existing or owned generator sets other_existing, a Generac mention together with "two-wire" sets existing_generac_2wire, and any other mention sets new_generator. Generator mentions never map to the EcoGen.
+  - A generator mention: "no generator" sets none, an existing or owned generator sets other_existing, and any other generator mention sets new_generator.
 - The breakdown table lists Appliance, Watts, Hours/day, Qty and kWh/day, with a Remove button on each row and a "+ Add load" button. Editing watts, hours or quantity updates the row, the total and the three tiers live. kWh/day = watts × hours/day × qty ÷ 1000.
 - The total feeds intake.winter_kwh_per_day in the same evaluateSystem(intake, catalog). The 80%-usable toggle, the +2 kWh/day idle-draw toggle, budget, autonomy and all warnings still apply. Days of autonomy can be changed in this mode too.
 - Surge and 240 V loads found in the description (for example the well pump) add warnings.
@@ -152,35 +151,19 @@ Add an entry to APPLIANCE_LIBRARY:
 words are the phrases to match, longest phrases win, and plurals are matched automatically. Optional fields: v240, surge, note.
 
 ## Update: generator backup question
-### EcoGen removed
-The Generac EcoGen (7163) is no longer recommended anywhere. It was removed from the catalog, the default intake, the generator options and all tiers, because its availability is uncertain and one dealer reports it discontinued. A visible notice sits at the top of the generator section in both Guided Intake and Describe Your Load: "Note: the Generac EcoGen is not recommended because of uncertain availability and dealer discontinuation reports. It is not offered here." The results warnings repeat it.
+### Current generator backup question
+The live site at offgridestimate.com sizes a new backup generator across 5 load bands and by price tier. There is no separate start-kit option and no start-kit warranty disclaimer.
 
-### New default generator: Generac Guardian 14kW (7223)
-Checked live on Dec 19, 2026:
-| Item | SKU / model | Seller | Price | Stock | Link |
-|---|---|---|---|---|---|
-| Generac Guardian 14kW standby generator, WiFi, LP/NG, air-cooled | 7223 / G0072230 | Service Electric Supply | $4,807.73 | "Status: In Stock" on the page | https://www.servelectric.com/buy/product/GENERAC-7223/3352697 (HTTP 200) |
-| Generac 2-Wire Start Kit | G0071090 / 7109 | GenSys Parts | $25.99 | InStock in structured data | https://www.gensysparts.com/generac-2-wire-start-kit-7109/ (HTTP 200) |
-| Optional alternative: Generac 14kW cellular standby | 7258 / G0072580 | Abt | $4,799.00 | InStock in structured data | https://www.abt.com/Generac-14kW-Cellular-Air-Cooled-Standby-Generator-in-Gray-7258/p/235313.html (HTTP 200) |
+### The 3 generator options (same in both modes)
+intake.generator uses new_generator (default), other_existing or none.
+1. "Add a new backup generator": adds a generator auto-sized by load band and tier, from a small portable inverter generator up to a home standby generator.
+2. "I already own a generator": shows an optional free-text brand/model field (intake.generator_other_text). No generator purchase is added. The note asks the user to verify low THD for battery charging and enough wattage for house loads plus charger draw.
+3. "No generator": no generator is in the bill of materials. Autonomy relies on solar and battery capacity.
 
-- Generac's own page lists the 7223 at "MSRP Starting At: $4,569.00". Crescent Electric listed it at $4,618.90 but OutOfStock.
-- Cold-weather kit note: G0071010 battery pad heater, G0071020 oil heater, G0071032 breather heater. Fit is listed for units built 2008-2025, so confirm fit for newer builds. Kit prices are not included.
-- Warranty trade-off: Generac says prime-power use where no utility is present, and charging backup batteries for alternative energy, compromises the warranty of standard units such as the Guardian. Guardians are still widely used in rural cold-climate off-grid builds with cold-weather kits and 2-wire start, but buyers should understand this trade-off and ask a Generac dealer about coverage or dealer-confirmed alternatives.
+The generator section is rendered by generatorSectionHtml() and appears in both Guided Intake and Describe Your Load.
 
-### The 4 generator options (same in both modes)
-intake.generator now uses new_generator (default), existing_generac_2wire, other_existing or none.
-1. "Need a new off-grid generator": adds the Guardian 14kW 7223 ($4,807.73) and the G0071090 2-wire start kit ($25.99), and shows the cold-weather kit note and the Guardian warranty trade-off.
-2. "Have an existing Generac that needs two-wire start": adds only the G0071090 kit ($25.99). It shows integration guidance: Sol-Ark 12K and Sol-Ark 15K have a built-in two-wire dry-contact GEN start; the EG4 18kPV uses the COM board GEN dry contacts; the EG4 12000XP starts and stops by dry contact based on voltage or SOC. It also asks the user to confirm their model supports the kit.
-3. "Have another generator": shows a free-text brand/model field (intake.generator_other_text). The results give generic integration guidance: check 2-wire start, THD and charge current. No generator purchase is added.
-4. "No generator": no generator is in the bill of materials. The results note that winter autonomy then depends on battery capacity and solar production.
-
-The generator section, with the same 4 options, the EcoGen notice and the disclaimer, is rendered by generatorSectionHtml() and appears in both Guided Intake and Describe Your Load. In Describe Your Load, parsed generator mentions select one of these 4 options and never the EcoGen.
-
-### Two-wire start warranty disclaimer (amber)
-An amber warning box sits directly under the "Have an existing Generac that needs two-wire start" option in both modes. It reads: "Warranty disclaimer: modifying a Generac generator for two-wire start integration may void the manufacturer's warranty, and users should check with Generac or an authorized dealer before proceeding." When that option is selected, the same disclaimer also appears, highlighted amber, in the results "Compatibility notes and warnings" list (warning code TWO_WIRE_WARRANTY_DISCLAIMER).
-
-### Default totals after this change (12.5 kWh/day, 3 days, new generator)
-Budget $26,506.10, Mid-Range $29,701.07, Premium $31,472.11. The earlier EcoGen-based defaults were $27,081.38, $30,276.35 and $32,047.39.
+### Default totals (12.5 kWh/day, 3 days, new generator, high-quality ground mount)
+Budget $17,198.98, Mid-Range $18,248.98, Premium $22,991.99.
 
 ### Staging
 The updated files are copied to /workspace/offgrid-power-research/deploy/index.html and deploy/README.md.
@@ -190,10 +173,12 @@ The updated files are copied to /workspace/offgrid-power-research/deploy/index.h
 - Site name: renamed to "Size My Off-Grid Setup" in the title, header, disclaimer, Terms of Use and this README. The domain offgridestimate.com is unchanged.
 - Location-specific copy was replaced with neutral cold-climate / rural wording (climate option "Severe cold / sub-zero winters", freight note, generator and snow notes, example text, parser climate clue, Terms governing-law clause).
 - New generator selection now scales with the load when "Include a new backup generator" is chosen:
-  - Load band: in Describe Your Load with appliance rows, the summed running watts of the listed loads sets the band (light up to 2,000 W, moderate up to 7,000 W, heavy above 7,000 W), raised to at least the daily-kWh band. In Guided Intake, or for a typed daily kWh total, the band uses daily kWh (light up to 8 kWh/day, moderate up to 30 kWh/day, heavy above 30 kWh/day).
-  - Light: Budget gets the Predator 2500W Super Quiet inverter generator, item 72010, $599.99, Harbor Freight, in-store only (the Predator 2000, items 71343 / 59135, is no longer listed by Harbor Freight). Mid-Range and Premium get the Honda EU2200i (EU2200iTAN4), $1,199.00, Martin's Outdoor, in stock. Both add the EG4 Chargeverter-GC (EG4CV48V100AV3), $1,088.98, Current Connected, limited stock, because these generators are 120V-only and the tier inverters' generator inputs are 120/240V split-phase.
-  - Moderate: Champion 8.5kW home standby 100199, $2,469.00, NoOutage.com (seller price updated Dec 4, 2026), 120/240V, LP/NG, starting rated to -22°F.
-  - Heavy: Generac Guardian 14kW 7223, $4,807.73, plus 2-Wire Start Kit G0071090, $25.99 (unchanged).
-  - The other generator options (existing Generac two-wire, another generator, no generator) and the amber two-wire warranty disclaimer are unchanged.
-- Worked example card near the top: "cabin: fridge, chest freezer, LED lights, Starlink" = 4.10 kWh/day, light band; Budget $18,436.35, Mid-Range $20,905.35, Premium $23,928.37. A "Try this example" button loads it.
-- Default 12.5 kWh/day sample (3,430 W listed running load) is now a moderate load, so its totals are Budget $24,141.38, Mid-Range $27,336.35, Premium $29,107.39 with the Champion 8.5kW.
+  - Current load bands (5): micro ≤3 kWh/day, light 3–8 kWh/day, moderate 8–20 kWh/day, large 20–35 kWh/day, heavy 35–60 kWh/day. In Describe Your Load, listed running watts can raise the band (micro up to 800 W, light up to 2,000 W, moderate up to 6,000 W, large up to 10,000 W). A large battery bank can step the generator up one band so a full recharge stays practical.
+  - Micro: Budget WEN DF280iX ($479.99); Mid-Range Generac GP2500i ($649); Premium Honda EU2200i ($1,199). A Chargeverter Plus is added only when the inverter is a 48V split-phase unit.
+  - Light: Budget WEN DF280iX; Mid-Range Champion 4500W dual-fuel plus EG4 Chargeverter Plus; Premium Honda EU2200i plus EG4 Chargeverter Plus.
+  - Moderate: Budget Champion 8500W tri-fuel ($1,549); Mid-Range DuroMax XP7000iH ($1,799); Premium Kohler 14RCA ($4,999).
+  - Large: Budget DuroMax XP9500iH ($1,999); Mid-Range DuroMax XP11000iH ($2,599); Premium Kohler 14RCA ($4,999).
+  - Heavy: Budget DuroMax XP11000iH plus EG4 Chargeverter Plus; Mid-Range Generac Guardian 18kW ($5,599); Premium Generac Next-Gen 22kW ($6,189).
+  - The other generator options are "I already own a generator" and "No generator".
+- Worked example card near the top is lean: scenario description, system size, and outcome totals only, plus a "Try this example" button. Small off-grid cabin (fridge, chest freezer, LED lights, Starlink) = 4.10 kWh/day, 3 days of autonomy, high-quality ground mount. Equipment totals: Budget $8,132.97, Mid-Range $10,403.97, Premium $12,986.98.
+- Default 12.5 kWh/day sample, 3 days, new generator, high-quality ground mount: Budget $17,198.98, Mid-Range $18,248.98, Premium $22,991.99.
