@@ -166,6 +166,7 @@
   .batt-bank-est{font-size:12.5px;background:#111c33;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
   .batt-rel{font-size:12.5px;color:var(--muted);line-height:1.4}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="60825616-c8fa-432a-b30e-7dcb7ed0a973" data-domains="offgridestimate.com" data-do-not-track="true"></script>
 </head>
 <body>
 <header>
@@ -2344,6 +2345,7 @@ function scrollToBudgetBreakdown(){
   const target = tiers;   // the Budget / Mid-Range / Premium breakdown lands at the top of the viewport
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  trackUmamiEvent("intake-complete", { kwh: Number(INTAKE_STATE.winter_kwh_per_day) || 0, days: Number(INTAKE_STATE.autonomy_days) || 3 });
 }
 function isGuidedQ6Option(el){
   return !!(el && el.matches && el.matches('#questions input[type="radio"][name="install_type"]')) && MODE === "guided";
@@ -2966,6 +2968,32 @@ document.addEventListener("click", (e) => {
 
 DESCRIBE.loads = sampleLoads();
 rerender();
+
+
+// Umami Cloud custom events (traffic analytics). Every call is guarded so a blocked or missing
+// analytics script (ad blockers) can never throw or block navigation.
+function trackUmamiEvent(name, data){
+  try {
+    if (window.umami && typeof window.umami.track === "function") window.umami.track(name, data);
+  } catch (_) {}
+}
+// retailer-click: external retailer buy links ("Buy at <seller>", "Buy" links, and links inside .buylink or the ranked catalogs).
+document.addEventListener("click", (e) => {
+  try {
+    const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || a.target !== "_blank") return;
+    const text = (a.textContent || "").replace(/\s+/g, " ").trim();
+    const inBuy = !!a.closest(".buylink");
+    const inCatalog = !!a.closest("#batteryCatalog, #panelCatalog");
+    const isBuyText = /^Buy\b/.test(text);
+    if (!(inBuy || isBuyText || (inCatalog && isBuyText))) return;
+    let retailer = text.replace(/^Buy(\s+at)?\s*/i, "").replace(/[\u2197\u2192>]+\s*$/, "").trim();
+    if (!retailer) { try { retailer = new URL(a.href, location.href).hostname.replace(/^www\./, ""); } catch (_) { retailer = "unknown"; } }
+    const tierEl = a.closest(".tier");
+    const tier = tierEl && tierEl.dataset && tierEl.dataset.tier ? tierEl.dataset.tier : "catalog";
+    trackUmamiEvent("retailer-click", { retailer: retailer, tier: tier, href: a.href });
+  } catch (_) {}
+}, true);
 
 // Exposed for testing
 /* Reliability-reviewed alternatives: rendered from CATALOG items flagged alternative_only, plus catalog single-panel listings. */
