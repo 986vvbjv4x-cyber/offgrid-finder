@@ -179,7 +179,7 @@
 <section class="workedex" id="workedExample" aria-label="Worked example">
   <h2>Worked example</h2>
   <p>Small off-grid cabin (<em>fridge, chest freezer, LED lights, Starlink</em>) — <strong>4.10 kWh/day</strong>, 3 days of autonomy, high-quality ground mount (~1.8 kW solar array, 16 kWh battery bank).</p>
-  <p>Equipment totals: <strong>Budget $6,502.98</strong> · <strong>Mid-Range $10,323.97</strong> · <strong>Premium $12,906.98</strong>.</p>
+  <p>Equipment totals: <strong>Budget $6,502.98</strong> · <strong>Mid-Range $9,921.97</strong> · <strong>Premium $12,504.98</strong>.</p>
   <div class="toolbar"><button type="button" class="secondary" id="tryWorkedExample">Try this example</button></div>
 </section>
 
@@ -297,14 +297,14 @@ const CATALOG = [
     kw:12, ip_rating:"IP20", idle_w:70, warranty:"5-year",
     seller:"Off Grid Source", price:2299.99,
     url:"https://offgridsource.com/products/eg4-12000xp-v2-off-grid-inverter", affiliate_url:null,
-    stock:"backorder", stock_label:"Backorder, ETA mid-Jan 2027", indoor_only:true, checked_at:"2026-12-19",
-    alt_note:"Ape Solar lists it at $2,099.99 but sold out. Reliability watch: DIY Solar Forum troubleshooting threads cite overheating/W013, 120V output and PV-disconnect issues; on backorder.",
+    stock:"backorder", stock_label:"Sold out / backorder at Off Grid Source and Current Connected (checked Dec 28, 2026)", indoor_only:true, checked_at:"2026-12-28",
+    alt_note:"Ape Solar lists it at $2,099.99 but sold out. Reliability watch: DIY Solar Forum troubleshooting threads cite overheating/W013, 120V output and PV-disconnect issues; sold out / backorder.",
     battery_voltage:48, gen_autostart:"Dry-contact generator start/stop by voltage or SOC", aliases:["eg4 12000xp","12000xp","12kxp","eg4 12k"] },
 
   { id:"eg4_6000xp", cat:"inverter", brand:"EG4", model:"EG4 6000XP off-grid inverter", sku:"1511090",
     kw:6, battery_voltage:48, seller:"Signature Solar", price:1499.99,
     url:"https://signaturesolar.com/eg4-6000xp-off-grid-inverter-split-phase/", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
+    stock:"backorder", stock_label:"On backorder at Signature Solar — expected to ship in May (checked Dec 28, 2026)", checked_at:"2026-12-28",
     gen_autostart:null, aliases:["eg4 6000xp","6000xp","eg4 6k"] },
 
   { id:"solark_8k", cat:"inverter", brand:"Sol-Ark", model:"Sol-Ark 8K-2P-N hybrid inverter (8 kW, 120/240V split-phase, NEMA 3R)", sku:"8K-2P",
@@ -453,9 +453,9 @@ const CATALOG = [
   { id:"litime_comflex_100", cat:"battery", brand:"LiTime", model:"LiTime 48V (51.2V) 100Ah Smart ComFlex Drop-in Battery", sku:"L51.2V100-200-COM-BT-16-SGC100",
     kwh:5.12, heated:false, ip_rating:"IP65", form:"dropin", form_label:"Drop-in", listings:["Bluetooth + Victron comms (no UL 1973)"],
     closed_loop:["Victron","LiTime"], warranty:"5-year", cell_grade:"Grade A (new)",
-    seller:"LiTime", price:1097.99,
+    seller:"LiTime", price:1219.99,
     url:"https://www.litime.com/products/litime-48v-100ah-smart-comflex-lithium-battery", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock", indoor_only:false, checked_at:"2026-12-19",
+    stock:"in_stock", stock_label:"In stock", indoor_only:false, checked_at:"2026-12-28",
     reliability_tier:"watch", reliability_label:"Watch", auto_eligible:false,
     reliability_note:"DIY Solar Forum owners report consistent 24-hour email warranty turnaround and plug-and-play Victron comms, but 5-year warranty, no internal heating, and no UL 1973 pack listing." },
 
@@ -573,9 +573,9 @@ const CATALOG = [
     kw:6.0, lp_kw:null, charge_kw:5.5, voltage:"48V DC out / 120-240V AC in", thd:"N/A (48V DC charger)", start_type:"Dry-contact (NO/NC/C)", offgrid_warranty:"Consumer warranty",
     seller:"ShopSolar", price:539.00,
     url:"https://shopsolarkits.com/products/ruixu-charger100", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
-    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:false,
-    reliability_note:"Value 48V isolation charger alternative ($402 less than Chargeverter Plus): 94% efficiency at 240V, CAN BMS support, dry-contact auto-start. Thinner long-term owner track record than EG4 Chargeverter." },
+    stock:"in_stock", stock_label:"In stock (checked Dec 28, 2026)", checked_at:"2026-12-28",
+    reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
+    reliability_note:"Temporary substitute 48V isolation charger priced into Mid-Range and Premium in the micro/light generator bands while the EG4 Chargeverter Plus is sold out (revisit when restocked). 94% efficiency at 240V, CAN BMS support, dry-contact auto-start. Thinner long-term owner track record than EG4 Chargeverter." },
 
   { id:"generac_gp2500i_8251", cat:"generator", gen_group:"portable", brand:"Generac", model:"Generac GP2500i portable inverter generator (120V, gasoline, recoil start; 2,500 starting / 2,200 running W)", sku:"8251",
     kw:2.2, lp_kw:null, charge_kw:1.8, voltage:"120V", thd:"Low THD inverter", start_type:"Recoil", offgrid_warranty:"Portable consumer",
@@ -597,9 +597,9 @@ const CATALOG = [
     kw:5.12, lp_kw:null, charge_kw:5.12, voltage:"48V DC out / 120-240V AC in", thd:"N/A (48V DC charger)", start_type:"Dry-contact with warm-up/cool-down", offgrid_warranty:"3-yr warranty (indoor)",
     seller:"Off Grid Source", price:941.00,
     url:"https://www.offgridsource.com/products/eg4-chargeverter-plus", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
-    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
-    reliability_note:"Default 48V isolation charger: isolates generator THD from the inverter, accepts 120V or 240V AC, rated to -40°F operating, UL 1012, CAN/RS485 and dry-contact generator auto-start (replaces limited-stock Chargeverter-GC)." },
+    stock:"out_of_stock", stock_label:"Out of stock (checked Dec 28, 2026)", checked_at:"2026-12-28",
+    reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:false,
+    reliability_note:"Sold out at Off Grid Source, Signature Solar and Current Connected (checked Dec 28, 2026); temporarily replaced in Mid-Range and Premium micro/light generator bands by the RUiXU CHARGER100. Default 48V isolation charger: isolates generator THD from the inverter, accepts 120V or 240V AC, rated to -40°F operating, UL 1012, CAN/RS485 and dry-contact generator auto-start (replaces limited-stock Chargeverter-GC)." },
 
   { id:"champion_201319", cat:"generator", gen_group:"portable", brand:"Champion", model:"Champion 4500W dual-fuel portable inverter generator (120V, gas/LP, electric start; 3,500 W gas / 3,150 W LP)", sku:"201319",
     kw:3.5, lp_kw:3.15, charge_kw:2.8, voltage:"120V", thd:"<3%", start_type:"Electric start", offgrid_warranty:"Portable consumer (3-yr)",
@@ -615,7 +615,7 @@ const CATALOG = [
     url:"https://martinsoutdoor.com/products/honda-eu2200", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
     reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
-    reliability_note:"Premium light-load pick: industry-leading long-term reliability and dealer/parts network. Gasoline-only recoil start; best paired with fresh stabilized fuel and a Chargeverter Plus for 240V inverters." },
+    reliability_note:"Premium light-load pick: industry-leading long-term reliability and dealer/parts network. Gasoline-only recoil start; best paired with fresh stabilized fuel and a 48V DC charger (currently the RUiXU CHARGER100) for 240V inverters." },
 
   { id:"champion_201537", cat:"generator", gen_group:"portable", brand:"Champion", model:"Champion 8500W tri-fuel wireless-start inverter generator with StartLINK (120/240V, gas/LP/NG; 6,500 W gas / 5,850 W LP)", sku:"201537",
     kw:6.5, lp_kw:5.85, charge_kw:5.5, voltage:"120/240V", thd:"<3%", start_type:"Electric + wireless remote + StartLINK", offgrid_warranty:"Portable consumer",
@@ -655,7 +655,7 @@ const CATALOG = [
     url:"https://www.duromaxpower.com/products/duromax-xp11000ih-11000-watt-dual-fuel-portable-digital-inverter-generator", affiliate_url:null,
     stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-19",
     reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
-    reliability_note:"Largest in-stock 120/240V dual-fuel inverter under $3,000 (8.55 kW LP / 9.0 kW gas). Fits large banks via GEN port or Chargeverter Plus; numeric THD not published; needs outdoor shelter and refueling." },
+    reliability_note:"Largest in-stock 120/240V dual-fuel inverter under $3,000 (8.55 kW LP / 9.0 kW gas). Fits large banks via GEN port or a 48V DC charger; numeric THD not published; needs outdoor shelter and refueling." },
 
   { id:"generac_guardian_14kw_7223", cat:"generator", gen_group:"standby", brand:"Generac", model:"Generac 7258 14kW Next Generation standby generator (cellular/Wi-Fi, LP/NG, air-cooled, generator only)", sku:"7258 / G0072580",
     kw:14, lp_kw:14, charge_kw:12.0, voltage:"120/240V", thd:"<5% True Power", start_type:"Auto standby", offgrid_warranty:"Compromised off-grid",
@@ -706,21 +706,21 @@ const CATALOG = [
     reliability_note:"Heavy-load Premium standby (22 kW LP / 21 kW NG) for 45–60 kWh/day all-electric homes and 130+ kWh banks. Warranty caveat: Generac compromises warranty for off-grid battery charging; add cold-weather kit for sub-zero winters." },
 
   { id:"solarspace_580_pallet", cat:"panel", brand:"SolarSpace", model:"SolarSpace 580W bifacial pallet (36 panels, 20.88 kW)", sku:"SS8-72HD-580-N",
-    watts:580, panels:36, min_order:1, warranty:"12-yr product / 30-yr output", seller:"A1 SolarStore", price:5612.40,
+    watts:580, panels:36, min_order:1, warranty:"12-yr product / 30-yr output", seller:"A1 SolarStore", price:5378.76,
     url:"https://a1solarstore.com/solarspace-580w-solar-panel-144-cell-bifacial-ss8-72hd-580n-wholesale-36-panels-per-pallet.html", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (36-panel pallet)", checked_at:"2026-12-19",
+    stock:"in_stock", stock_label:"In stock (36-panel pallet)", checked_at:"2026-12-28",
     purchase:"Pallet-only (36 panels per pallet)",
     reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
-    reliability_note:"Lowest $/W new pallet in the catalog ($0.27/W, 20.88 kW per pallet). No panel watch items found; ideal for large off-grid arrays." },
+    reliability_note:"Lowest $/W new pallet in the catalog ($0.26/W, $149.41/panel, 20.88 kW per pallet). No panel watch items found; ideal for large off-grid arrays." },
 
   { id:"seraphim_450_pallet", cat:"panel", brand:"Seraphim", model:"Seraphim 450W bifacial pallet (36 panels, 16.2 kW)", sku:"SRP-450-BTE-BG",
-    watts:450, panels:36, min_order:1, warranty:"15-yr product / 30-yr output", seller:"Signature Solar", price:5670.00,
+    watts:450, panels:36, min_order:1, warranty:"15-yr product / 30-yr output", seller:"Signature Solar", price:4644.00,
     url:"https://signaturesolar.com/pallet-of-seraphim-450w-bifacial-solar-panels", affiliate_url:null,
-    stock:"purchasable", stock_label:"Purchasable (36-panel pallet)", checked_at:"2026-12-19",
+    stock:"purchasable", stock_label:"Purchasable (36-panel pallet)", checked_at:"2026-12-28",
     alt_note:"Other Signature mid-size pallets: Aptos 550W ×31 $6,291.45; ZNShine 550W ×36 $6,732.",
     purchase:"Pallet-only (36 panels per pallet)",
     reliability_tier:"strong", reliability_label:"Strong", auto_eligible:true,
-    reliability_note:"Established Tier-1 bifacial pallet from Signature Solar ($0.35/W, 16.2 kW per pallet)." },
+    reliability_note:"Established Tier-1 bifacial pallet from Signature Solar ($0.29/W, $129.00/panel, 16.2 kW per pallet)." },
 
   { id:"regitec_415_pallet", cat:"panel", brand:"Regitec", model:"Regitec 415W monofacial PERC pallet (36 panels, 14.94 kW)", sku:"RMH54/415B1",
     watts:415, panels:36, min_order:1, warranty:"12-yr product / 25-yr output", seller:"A1 SolarStore", price:4342.32,
@@ -787,12 +787,12 @@ const CATALOG = [
     reliability_note:"High-wattage 580W bifacial TOPCon panel sold down to 10 panels ($0.44/W) — fewer rails and mounts for medium-large arrays." },
 
   { id:"seraphim_450_small", cat:"panel", brand:"Seraphim", model:"Seraphim 450W N-type bifacial panel", sku:"1400035 (SRP-450-BTE-BG)",
-    watts:450, panels:1, min_order:15, warranty:"15-yr product / 30-yr output", seller:"Signature Solar", price:162.00,
+    watts:450, panels:1, min_order:15, warranty:"15-yr product / 30-yr output", seller:"Signature Solar", price:133.50,
     url:"https://signaturesolar.com/seraphim-450w-bifacial-solar-panel/", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (15-panel minimum)", checked_at:"2026-12-19",
-    purchase:"Small quantity (15-panel minimum)", alt_note:"$0.36/W.",
+    stock:"in_stock", stock_label:"In stock (15-panel minimum)", checked_at:"2026-12-28",
+    purchase:"Small quantity (15-panel minimum)", alt_note:"$0.30/W.",
     reliability_tier:"top", reliability_label:"Top Pick", auto_eligible:true,
-    reliability_note:"Lowest $/W among reliability-approved non-pallet listings ($0.36/W, $2,430 for 15 panels / 6.75 kW). Best value in the ~14–27 kWh/day band." },
+    reliability_note:"Lowest $/W among reliability-approved non-pallet listings ($0.30/W, $2,002.50 for 15 panels / 6.75 kW). Best value in the ~14–27 kWh/day band." },
 
   { id:"richsolar_400_8pack", cat:"panel", brand:"Rich Solar", model:"Rich Solar MEGA 400 400W Solar Panel (8-Pack, 3.2 kW)", sku:"RS-M400-8",
     watts:400, panels:8, min_order:1, warranty:"12-yr workmanship / 25-yr output · UL 61730", seller:"Rich Solar", price:2699.99,
@@ -811,20 +811,20 @@ const CATALOG = [
     reliability_note:"UL 61730 listed 8-panel pack with 12-yr workmanship / 25-yr output warranty ($0.85/W). Same 8–9 panel gap-filler role as MEGA 400." },
 
   { id:"alexus_400_single", cat:"panel", brand:"Alexus Solar", model:"Alexus Solar 400W monofacial PERC half-cell panel (full black)", sku:"ALEX-400-B-54-S-N",
-    watts:400, panels:1, min_order:10, warranty:"Manufacturer warranty (no stated term)", seller:"SanTan Solar", price:145.00,
+    watts:400, panels:1, min_order:10, warranty:"Manufacturer warranty (no stated term)", seller:"SanTan Solar", price:116.00,
     url:"https://www.santansolar.com/product/alexus-solar-400w-mono-solar-panel/", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock (10-panel minimum shipped)", checked_at:"2026-12-19",
-    purchase:"10-panel minimum for shipped orders", alt_note:"$0.36/W. Listed as a new solar panel. SanTan FAQ: minimum of 10 panels per shipped order, fewer only by local pickup.",
+    stock:"in_stock", stock_label:"In stock (10-panel minimum shipped; sale $116, regular $145)", checked_at:"2026-12-28",
+    purchase:"10-panel minimum for shipped orders", alt_note:"$0.29/W at the $116 sale price (regular $145, may revert). Listed as a new solar panel. SanTan FAQ: minimum of 10 panels per shipped order, fewer only by local pickup.",
     reliability_tier:"watch", reliability_label:"Watch (Browse-only)", auto_eligible:false,
     reliability_note:"Reliability watch: lesser-known house brand (made in Cambodia), SanTan lists only Manufacture Warranty with no stated term, and SanTan Solar requires a 10-panel minimum for shipped orders (fewer only by local pickup)." },
 
-  { id:"richsolar_100_onyx", cat:"panel", brand:"Rich Solar", model:"Rich Solar MEGA 100 ONYX 100W 12V Monocrystalline (1 panel)", sku:"RS-M100B",
-    watts:100, panels:1, min_order:1, purchase:"single", cell_type:"Monocrystalline", warranty:"25-year output",
-    seller:"ShopSolar", price:87.99,
+  { id:"richsolar_100_onyx", cat:"panel", brand:"Rich Solar", model:"Rich Solar MEGA 100 2026 (N-Type TOPCon) 100W 12V (1 panel)", sku:"RS-M100-26",
+    watts:100, panels:1, min_order:1, purchase:"single", cell_type:"N-Type TOPCon", warranty:"25-year output",
+    seller:"ShopSolar", price:139.00,
     url:"https://shopsolarkits.com/products/100-watt-monocrystalline-solar-panel-high-efficiency-12v", affiliate_url:null,
-    stock:"in_stock", stock_label:"In stock", checked_at:"2026-12-20",
+    stock:"in_stock", stock_label:"In stock (checked Dec 28, 2026)", checked_at:"2026-12-28",
     reliability_tier:"strong", reliability_label:"Entry Single", auto_eligible:true,
-    reliability_note:"UL-certified 100W panel sold individually ($0.88/W) for tiny 12V cabins and sheds." },
+    reliability_note:"UL-certified 100W N-Type TOPCon panel sold individually ($1.39/W) for tiny 12V cabins and sheds. Replaces the unavailable MEGA 100 ONYX (RS-M100B) variant on the same ShopSolar listing." },
 
   { id:"ecoworthy_195_bifacial", cat:"panel", brand:"ECO-WORTHY", model:"ECO-WORTHY 195W N-Type Bifacial Solar Panel (1 panel)", sku:"GW-L02M195NTM-1",
     watts:195, panels:1, min_order:1, purchase:"single", cell_type:"N-Type 18BB Bifacial", warranty:"25-year output",
@@ -867,12 +867,12 @@ const CATALOG = [
     reliability_note:"True single-panel UL 61730 option ($1.20/W) with the same 25-yr output / 10-yr workmanship warranty as MEGA 200 ONYX and more watts per panel." },
 
   { id:"bougerv_200_shadepower", cat:"panel", brand:"BougeRV", model:"BougeRV 200W N-Type ShadePower Rigid Solar Panel (1 panel)", sku:"SP005-BK",
-    watts:200, panels:1, min_order:1, warranty:"10-yr workmanship / 30-yr output", seller:"BougeRV", price:219.99,
+    watts:200, panels:1, min_order:1, warranty:"10-yr workmanship / 30-yr output", seller:"BougeRV", price:209.99,
     url:"https://www.bougerv.com/products/200-watt-n-type-shade-power-rigid-solar-panel", affiliate_url:null,
-    stock:"in_stock", stock_label:"Available (sold individually)", checked_at:"2026-12-19",
+    stock:"in_stock", stock_label:"Available (sold individually)", checked_at:"2026-12-28",
     purchase:"Sold individually (comparison-only)",
     reliability_tier:"watch", reliability_label:"Comparison-only", auto_eligible:false,
-    reliability_note:"Comparison-only: true single panel ($1.10/W) with stated 10/30-yr warranty, but carries minor owner QC caveats (support sent replacements) and costs more per watt than Renogy 200W." },
+    reliability_note:"Comparison-only: true single panel ($1.05/W) with stated 10/30-yr warranty, but carries minor owner QC caveats (support sent replacements) and costs more per watt than Renogy 200W." },
 
   { id:"battleborn_230_single", cat:"panel", brand:"Battle Born", model:"Battle Born Elite 230W Rigid Solar Panel (1 panel)", sku:"BBPV-12-230",
     watts:230, panels:1, min_order:1, warranty:"10-yr product / 25-yr output", seller:"Battle Born Batteries", price:229.99,
@@ -1361,12 +1361,12 @@ function generatorSpecForTier(tier, band, inv, catalog){
   const cat = catalog || CATALOG;
   if (band === "micro") {
     const gen = byId(cat, tier === "budget" ? "wen_df280ix" : (tier === "mid" ? "generac_gp2500i_8251" : "honda_eu2200i"));
-    const extras = (inv && !inv.output_120v_only && inv.battery_voltage === 48) ? [byId(cat, "eg4_chargeverter_plus")] : [];
+    const extras = (inv && !inv.output_120v_only && inv.battery_voltage === 48) ? [byId(cat, "ruixu_charger100")] : [];
     return { gen, extras };
   }
   if (band === "light") {
     const gen = byId(cat, tier === "budget" ? "wen_df280ix" : (tier === "mid" ? "champion_201319" : "honda_eu2200i"));
-    const extras = (inv && inv.output_120v_only) ? [] : [byId(cat, "eg4_chargeverter_plus")];
+    const extras = (inv && inv.output_120v_only) ? [] : [byId(cat, "ruixu_charger100")];
     return { gen, extras };
   }
   if (band === "moderate") {
@@ -1394,7 +1394,7 @@ function estRechargeHours(gen, usableKwh){
 function generatorBandSummary(intake){
   const b = generatorBand(intake);
   const pick = b.band === "micro" ? "Budget: WEN DF280iX ($479.99); Mid-Range: Generac GP2500i ($649.00); Premium: Honda EU2200i ($1,199.00)"
-    : b.band === "light" ? "Budget: WEN DF280iX ($479.99); Mid-Range: Champion 201319 + Chargeverter; Premium: Honda EU2200i + Chargeverter"
+    : b.band === "light" ? "Budget: WEN DF280iX ($479.99); Mid-Range: Champion 201319 + RUiXU CHARGER100; Premium: Honda EU2200i + RUiXU CHARGER100"
     : b.band === "moderate" ? "Budget: Champion 201537 ($1,549); Mid-Range: DuroMax XP7000iH ($1,799); Premium: Kohler 14RCA ($4,999)"
     : b.band === "large" ? "Budget: DuroMax XP9500iH ($1,999); Mid-Range: DuroMax XP11000iH ($2,599); Premium: Kohler 14RCA ($4,999)"
     : "Budget: DuroMax XP11000iH ($2,599); Mid-Range: Generac 18kW ($5,599); Premium: Generac 22kW ($6,189)";
@@ -1693,7 +1693,7 @@ function panelAutoSummaryHtml(){
       ' panel' + (plan.panels === 1 ? '' : 's') + (plan.pallets ? ' (' + plan.pallets + ' pallet' + (plan.pallets === 1 ? '' : 's') + ' of ' + (it.panels || 36) + ')' : (mixed ? ' (' + mixText + ')' : ((it.panels || 1) > 1 ? ' (' + plan.qty + ' × ' + it.panels + '-pack)' : ''))) + ' = <strong>' + money(plan.total) + '</strong>, ' + (mixed ? 'pack price breaks ($120–$125/panel)' : esc((it.purchase || '').toLowerCase())) + ', from ' + esc(it.seller) + ' (' + (mixed ? 'ECO-WORTHY 195W single $130, 2-pack $250, 4-pack $480' : money(it.price) + ' per ' + per) + ', $' + plan.perWatt.toFixed(2) + '/W). ' +
       '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span> ' +
       'Browse all ' + allCount + ' ranked solar panels (lowest to highest price) below the tier totals.</div>' +
-    '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.27–$0.35/W on pallets (SolarSpace 580W $0.27/W, Regitec 415W $0.29/W, Seraphim 450W $0.35/W), $0.36–$0.54/W in 10–15 panel minimums (Seraphim 450W $0.36/W, CW Energy 450W $0.39/W, Aptos 460W $0.41/W, Hyundai 440W $0.52/W, Mission Solar 435W $0.54/W), and $0.84–$1.20/W for single panels and small packs (Renogy 200W $0.90/W, Renogy 320W 2-pack $0.94/W, Rich Solar 200W/250W $1.20/W). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>' +
+    '<div class="note usednew" style="margin-top:6px"><strong>Used vs new panels (rough $/W):</strong> used about $0.25/W (<a href="https://www.santansolar.com/product/used-canadian-300w-solar-panel/" target="_blank" rel="noopener noreferrer">SanTan Solar used Canadian 300W, $75.00 each, sold individually</a>; pallet of 25 $1,875.00) vs new about $0.26–$0.29/W on pallets (SolarSpace 580W $0.26/W, Regitec 415W $0.29/W, Seraphim 450W $0.29/W), $0.30–$0.54/W in 10–15 panel minimums (Seraphim 450W $0.30/W, CW Energy 450W $0.39/W, Aptos 460W $0.41/W, Hyundai 440W $0.52/W, Mission Solar 435W $0.54/W), and $0.84–$1.20/W for single panels and small packs (Renogy 200W $0.90/W, Renogy 320W 2-pack $0.94/W, Rich Solar 200W/250W $1.20/W). Cold-climate caveat: used panels usually carry no manufacturer warranty, so inspect them for microcracks, hail damage and worn connectors; they can still be fine for budget ground mounts.</div>' +
     '</details>' +
     '</div>';
 }
@@ -1876,7 +1876,8 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   const usable = nominal * USABLE_FRACTION;
 
   // Tier flags
-  if (inv.stock === "backorder") flags.push(inv.model + " is on backorder (ETA mid-January 2027). The EG4 18kPV (Mid-Range) is the available alternative.");
+  if (inv.id === "eg4_12000xp_v2" && inv.stock === "backorder") flags.push(inv.model + " is sold out / on backorder at Off Grid Source and Current Connected (checked Dec 28, 2026). The EG4 18kPV (Mid-Range) is the available alternative.");
+  if (inv.id === "eg4_6000xp" && inv.stock === "backorder") flags.push(inv.model + " is on backorder at Signature Solar — expected to ship in May (checked Dec 28, 2026).");
   if (inv.indoor_only) flags.push(inv.model + " is IP20 indoor-only; its full-load rating starts at 32°F, so keep it in a dry, conditioned room.");
   if (inv.custom) flags.push("Verify compatibility: confirm battery voltage, BMS comms, and kW/surge rating for " + inv.name + ". Price not included.");
   capabilityNotes(inv.custom ? null : inv, intake).forEach(n => flags.push(n));
@@ -1895,7 +1896,7 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   if (gen && (gen.id === "wen_df280ix" || gen.id === "generac_gp2500i_8251" || gen.id === "champion_201319" || gen.id === "honda_eu2200i") && inv.output_120v_only) {
     flags.push("Portable 120V inverter generator: run outdoors well away from living spaces.");
   } else if (gen && (gen.id === "wen_df280ix" || gen.id === "generac_gp2500i_8251" || gen.id === "champion_201319" || gen.id === "honda_eu2200i")) {
-    flags.push("120V portable generator paired with EG4 Chargeverter Plus ($941) to charge the 48V bank directly.");
+    flags.push("120V portable generator paired with RUiXU CHARGER100 ($539) to charge the 48V bank directly (temporary substitute while the EG4 Chargeverter Plus is sold out).");
   }
   if (gen && (gen.id === "champion_201537" || gen.id === "duromax_xp7000ih" || gen.id === "duromax_xp9500ih" || gen.id === "duromax_xp11000ih")) {
     flags.push("Portable 120/240V inverter generator: plan on a ventilated outdoor shelter and LP/gas fuel access.");
@@ -2065,7 +2066,7 @@ function evaluateSystem(intake, catalog){
     const gb = generatorBand(intake);
     warnings.push({ code:"GENERATOR_SIZED", text:"New generator sized across 4 load bands with battery-bank recharge step-up. " + generatorBandSummary(intake) + " Base bands: light <= 8 kWh/day (<= 2,000 W), moderate <= 25 kWh/day (<= 6,000 W), large <= 45 kWh/day (<= 10,000 W), heavy > 45 kWh/day; banks over 20 / 75 / 130 kWh nominal step up automatically." });
     if (gb.band === "light") {
-      warnings.push({ code:"LIGHT_GEN_120V", text:"Light-load generators (WEN DF280iX, Champion 201319, Honda EU2200i) are 120V-only. Budget's 120V EG4 3000EHV-48 accepts 120V directly; Mid-Range and Premium 240V split-phase inverters include the EG4 Chargeverter Plus ($941.00, 90–264 VAC, UL 1012) to charge the 48V battery bank directly." });
+      warnings.push({ code:"LIGHT_GEN_120V", text:"Light-load generators (WEN DF280iX, Champion 201319, Honda EU2200i) are 120V-only. Budget's 120V EG4 3000EHV-48 accepts 120V directly; Mid-Range and Premium 240V split-phase inverters include the RUiXU CHARGER100 ($539.00, 90–264 VAC) to charge the 48V battery bank directly — a temporary substitute while the EG4 Chargeverter Plus is sold out." });
       warnings.push({ code:"LIGHT_GEN_COLD", text:"Cold weather: small 20-lb propane cylinders can lose vapor pressure in deep cold, and recoil-start gasoline units need fresh stabilized fuel and cold-rated oil. Always run portable generators outdoors well away from living spaces." });
     } else if (gb.band === "moderate" || gb.band === "large") {
       warnings.push({ code:"PORTABLE_SHELTER_NOTE", text:"Budget & Mid-Range use 120/240V dual/tri-fuel portable inverter generators (Champion 201537 with StartLINK or DuroMax XP7000iH / XP9500iH / XP11000iH). Plan on a ventilated outdoor weather shelter, exhaust clearance, and LP/gas refueling." });
@@ -2083,7 +2084,7 @@ function evaluateSystem(intake, catalog){
   if (namedTier && namedTier.custom_inverter)
     warnings.push({ code:"VERIFY_COMPATIBILITY_CUSTOM_INVERTER", text:"Verify compatibility: \"" + res.query + "\" is not in the catalog. Confirm 48 V battery closed-loop BMS communications, kW and surge capacity before relying on it. Its price is not included, so the \"Your inverter\" tier total excludes it." });
   if (used.has("eg4_12000xp_v2") || (namedTier && namedTier.inverter === "eg4_12000xp_v2"))
-    warnings.push({ code:"BACKORDER_12000XP_V2", text:"EG4 12000XP V2 is on backorder at Off Grid Source, ETA mid-January 2027 (Ape Solar: sold out)." });
+    warnings.push({ code:"BACKORDER_12000XP_V2", text:"EG4 12000XP V2 is sold out / on backorder at Off Grid Source and Current Connected (checked Dec 28, 2026)." });
   warnings.push({ code:"FREIGHT_RURAL", text:"Shipping to rural areas: pallets, batteries, inverters and generators ship LTL freight. Request liftgate service when ordering if you have no forklift or tractor; residential delivery surcharges may be billed if not specified at checkout; rural addresses may add about 2 business days. Lithium batteries are Class 9 hazmat (UN3480), so confirm the carrier accepts UN3480 with liftgate. A 36-panel SolarSpace pallet is about 2,480 lb of panels; each EG4 WallMount is about 309 lb." });
   warnings.push({ code:"IDLE_DRAW", text:"Inverter idle draw is about 70–90 W, roughly 1.7–2.2 kWh/day (~2 kWh/day) before battery heater parasitic draw." });
   if (intake.climate_zone === "severe_cold")
