@@ -165,6 +165,24 @@
   .batt-meta{font-size:12.5px;color:var(--muted)}
   .batt-bank-est{font-size:12.5px;background:#111c33;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
   .batt-rel{font-size:12.5px;color:var(--muted);line-height:1.4}
+  /* Location (US & Canada ZIP / Postal Code) */
+  .locbar{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0 12px}
+  .locbar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .locbar-title{font-size:13.5px;font-weight:700;color:var(--text)}
+  .locbar-badge{font-size:11.5px;font-weight:700;color:var(--amber2);background:#1b2538;border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .locbar-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .locbar-row input[type="text"]{flex:1 1 160px;min-width:140px;max-width:240px;background:#0e172a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+  .locbar-row button{padding:7px 12px;font-size:13px;min-height:36px}
+  .locstatus{font-size:12.5px;margin-top:6px;line-height:1.4;color:var(--muted)}
+  .locstatus.ok{color:#86efac}
+  .locstatus.err{color:#fca5a5}
+  .locsummary{background:var(--panel2);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:10px;padding:11px 14px;margin-bottom:12px;font-size:13px;line-height:1.45}
+  .locsummary-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .locsummary-place{font-weight:800;font-size:14.5px;color:var(--amber2)}
+  .locsummary-src{font-size:11.5px;color:var(--muted)}
+  .locsummary-metrics{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0}
+  .locsummary-adj{color:var(--muted);font-size:12.5px;margin-top:4px}
+  @media (max-width:700px){ .locbar-row button{min-height:44px} .locbar-row input[type="text"]{min-height:44px;max-width:none} }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="60825616-c8fa-432a-b30e-7dcb7ed0a973" data-domains="offgridestimate.com" data-do-not-track="true"></script>
 </head>
@@ -200,6 +218,7 @@
       <label class="chk small"><input type="checkbox" id="stepMode" checked> Step through one question at a time</label>
       <button class="secondary" id="resetBtn" type="button">Reset to sample defaults</button>
     </div>
+    <div id="locationBarGuided"></div>
     <div id="questions"></div>
     <div class="stepnav" id="stepNav" hidden>
       <button class="secondary" id="prevBtn" type="button">← Previous</button>
@@ -210,6 +229,7 @@
 
   <!-- ============ RESULTS ============ -->
   <section aria-label="Results">
+    <div class="locsummary" id="locationSummary" hidden></div>
     <div class="sizing" id="sizing"></div>
     <div class="legalnotice" id="resultsNotice"><strong>Informational estimates only.</strong> Equipment totals exclude freight, tax, wire, breakers, foundations, permits, and labor. Confirm final design, pricing, and local code with a licensed electrician and your AHJ. <a href="terms.html">Terms of Use</a></div>
     <div class="callout" id="palletDisclaimer" style="border-left:5px solid #d97706"><strong>Panel buying tip (all tiers, especially Budget):</strong> It is often cheaper to buy a full pallet of solar panels, or a listing's minimum order, even if you don't install or wire all of them, because your inverter or charge controller's max PV input may not accept every panel in the purchase. Keep unused panels as spares or for future expansion, and never exceed your inverter or charge controller's max PV voltage or wattage. Each tier below lists how many panels are wired versus kept as spares.</div>
@@ -1209,7 +1229,9 @@ const DEFAULT_INTAKE = {
   generator_other_text: "",             // free text for "Have another generator"
   budget_range: "any",                  // under_28k | 28_31k | 31_35k | 35k_plus | any
   install_type: "high_quality_ground",  // economy_ground | high_quality_ground | pole_mount | roof_mount
-  roof_type: "shingle"                  // shingle | metal (used when install_type === "roof_mount")
+  roof_type: "shingle",                 // shingle | metal (used when install_type === "roof_mount")
+  zip_code: "",                         // optional US 5-digit ZIP or Canadian postal code (US & Canada only)
+  location: null                        // resolved { country, code, display_code, city, region, lat, lon, ann_psh, winter_ghi, design_psh, coldest_mean_f, coldest_ext_f, climate_zone, battery_factor, source }
 };
 let INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE);
 
@@ -1249,6 +1271,212 @@ const BUDGET_CAPS = { under_28k:28000, "28_31k":31000, "31_35k":35000, "35k_plus
 function byId(catalog, id){ const p = catalog.find(x => x.id === id); if(!p) throw new Error("Catalog item missing: " + id); return p; }
 function ceilUnits(n){ return Math.max(1, Math.ceil(n - 1e-9)); }
 function round1(n){ return Math.round(n * 10) / 10; }
+
+/* =====================================================================
+   LOCATION SOLAR RESOURCE & CLIMATE LOOKUP (US & CANADA ONLY)
+   Primary live source: Zippopotam.us (US/CA geocoding) + NASA POWER
+   30-yr Climatology API (ALLSKY_SFC_SW_DWN, T2M, T2M_MIN).
+   Immediate regional fallback table uses 2-letter US state & CA province
+   codes (US 3-digit ZIP prefixes and CA FSA first letters).
+   ===================================================================== */
+const US_ZIP3_RANGES = [
+  [5,5,"NY"],[10,27,"MA"],[28,29,"RI"],[30,38,"NH"],[39,49,"ME"],[50,59,"VT"],[60,69,"CT"],[70,89,"NJ"],
+  [100,149,"NY"],[150,196,"PA"],[197,199,"DE"],[200,200,"DC"],[201,201,"VA"],[202,205,"DC"],[206,219,"MD"],
+  [220,246,"VA"],[247,268,"WV"],[270,289,"NC"],[290,299,"SC"],[300,319,"GA"],[320,349,"FL"],[350,369,"AL"],
+  [370,385,"TN"],[386,397,"MS"],[398,399,"GA"],[400,427,"KY"],[430,459,"OH"],[460,479,"IN"],[480,499,"MI"],
+  [500,528,"IA"],[530,549,"WI"],[550,567,"MN"],[570,577,"SD"],[580,588,"ND"],[590,599,"MT"],[600,629,"IL"],
+  [630,658,"MO"],[660,679,"KS"],[680,693,"NE"],[700,714,"LA"],[716,729,"AR"],[730,731,"OK"],[733,733,"TX"],
+  [734,749,"OK"],[750,799,"TX"],[800,816,"CO"],[820,831,"WY"],[832,838,"ID"],[840,847,"UT"],[850,865,"AZ"],
+  [870,884,"NM"],[885,885,"TX"],[889,898,"NV"],[900,961,"CA"],[967,968,"HI"],[970,979,"OR"],[980,994,"WA"],
+  [995,999,"AK"]
+];
+// Regional baseline: [annGhi, winterGhi, coldestMeanF, coldestExtF, lat]
+const REGION_CLIMATE = {
+  // US states + DC
+  AL:[4.7,2.8,44,12,32.8], AK:[2.5,0.4,15,-22,61.2], AZ:[5.8,3.6,50,18,33.5], AR:[4.6,2.5,40,8,34.8],
+  CA:[5.3,3.0,49,24,36.7], CO:[5.0,2.7,27,-18,39.5], CT:[3.9,1.8,27,-8,41.6], DE:[4.2,2.1,34,2,39.1],
+  DC:[4.2,2.1,35,4,38.9], FL:[5.1,3.5,60,30,28.1], GA:[4.8,2.9,45,14,32.7], HI:[5.4,4.0,71,52,21.3],
+  ID:[4.4,1.8,24,-18,44.1], IL:[4.1,1.9,25,-16,40.1], IN:[4.1,1.8,27,-14,39.8], IA:[4.2,1.9,20,-22,42.0],
+  KS:[4.7,2.5,30,-12,38.5], KY:[4.3,2.1,33,-4,37.8], LA:[4.8,3.0,51,20,30.9], ME:[3.7,1.6,18,-20,44.8],
+  MD:[4.2,2.1,34,2,39.0], MA:[3.9,1.8,27,-10,42.3], MI:[3.7,1.4,22,-18,43.3], MN:[3.9,1.6,12,-30,45.6],
+  MS:[4.8,2.9,46,14,32.7], MO:[4.4,2.2,30,-12,38.5], MT:[4.1,1.8,19,-32,46.6], NE:[4.5,2.3,24,-20,41.5],
+  NV:[5.4,3.0,36,2,38.8], NH:[3.8,1.7,21,-18,43.4], NJ:[4.1,2.0,32,-2,40.2], NM:[5.6,3.5,36,0,34.5],
+  NY:[3.8,1.6,25,-14,42.7], NC:[4.6,2.7,41,10,35.6], ND:[4.0,1.6,10,-34,47.5], OH:[3.9,1.6,27,-12,40.4],
+  OK:[4.9,2.8,38,4,35.5], OR:[4.0,1.5,36,8,44.1], PA:[3.9,1.7,28,-10,40.9], RI:[3.9,1.8,29,-6,41.7],
+  SC:[4.8,2.9,45,15,33.8], SD:[4.3,2.0,17,-28,44.3], TN:[4.5,2.4,38,4,35.9], TX:[5.2,3.2,48,16,31.5],
+  UT:[5.1,2.6,27,-14,39.3], VT:[3.7,1.5,19,-22,44.0], VA:[4.4,2.3,36,4,37.5], WA:[3.6,1.3,37,10,47.4],
+  WV:[4.0,1.9,31,-6,38.6], WI:[3.9,1.6,17,-26,44.3], WY:[4.7,2.3,20,-28,43.0],
+  // Canadian provinces & territories
+  AB:[3.6,1.3,16,-32,52.0], BC:[3.4,1.1,34,6,49.3], MB:[3.6,1.3,2,-38,50.0], NB:[3.5,1.4,14,-24,46.0],
+  NL:[3.0,1.1,21,-14,47.6], NS:[3.4,1.4,22,-14,44.7], NT:[2.8,0.4,-16,-55,62.5], NU:[2.5,0.2,-24,-58,63.7],
+  ON:[3.7,1.5,22,-18,44.0], PE:[3.4,1.4,18,-18,46.2], QC:[3.5,1.4,15,-26,46.8], SK:[3.7,1.4,5,-38,52.1],
+  YT:[2.6,0.4,-4,-48,60.7]
+};
+const CA_FSA_PROVINCE = {
+  A:"NL", B:"NS", C:"PE", E:"NB", G:"QC", H:"QC", J:"QC", K:"ON", L:"ON", M:"ON", N:"ON", P:"ON",
+  R:"MB", S:"SK", T:"AB", V:"BC", X:"NT", Y:"YT"
+};
+const LOCATION_CACHE = {};
+let LOC_REQ_SEQ = 0;
+let LOC_UI = { state:"idle", message:"" };
+
+function usStateFromZip5(zip5){
+  const n = parseInt(zip5, 10);
+  if (isNaN(n) || n < 501 || n > 99950) return null;
+  const p3 = parseInt(zip5.slice(0, 3), 10);
+  for (let i = 0; i < US_ZIP3_RANGES.length; i++) {
+    const r = US_ZIP3_RANGES[i];
+    if (p3 >= r[0] && p3 <= r[1]) return r[2];
+  }
+  return null;
+}
+function parseNorthAmericaPostal(raw){
+  const s = String(raw || "").trim().toUpperCase();
+  if (!s) return { valid:false, empty:true };
+  const usM = /^(\d{5})(?:-\d{4})?$/.exec(s);
+  if (usM) {
+    const zip5 = usM[1];
+    const st = usStateFromZip5(zip5);
+    if (!st) return { valid:false, reason:"US & Canada only — '" + s + "' is not a valid US ZIP code." };
+    return { valid:true, country:"US", code:zip5, lookup:zip5, display:zip5, region:st };
+  }
+  const caFull = /^([ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z])[\s-]?(\d[ABCEGHJ-NPRSTV-Z]\d)$/.exec(s);
+  if (caFull) {
+    const fsa = caFull[1], ldu = caFull[2];
+    const prov = CA_FSA_PROVINCE[fsa[0]] || "ON";
+    return { valid:true, country:"CA", code:fsa + ldu, lookup:fsa, display:fsa + " " + ldu, region:prov };
+  }
+  const caFsa = /^([ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z])$/.exec(s);
+  if (caFsa) {
+    const fsa = caFsa[1];
+    const prov = CA_FSA_PROVINCE[fsa[0]] || "ON";
+    return { valid:true, country:"CA", code:fsa, lookup:fsa, display:fsa, region:prov };
+  }
+  return { valid:false, reason:"US & Canada only — enter a 5-digit US ZIP code (e.g., 85001) or Canadian postal code (e.g., T2P 1J9)." };
+}
+function computeLocationSizing(meta, annGhi, winterGhi, coldestMeanF, coldestExtF, lat, source){
+  const absLat = Math.abs(Number(lat) || 40);
+  // Off-grid arrays are tilted steeply for winter sun; convert horizontal winter GHI to practical tilted design PSH.
+  const tiltGain = 1 + Math.min(0.65, Math.max(0.10, (absLat - 20) * 0.014));
+  const winterTilted = winterGhi * tiltGain;
+  const rawDesign = 0.75 * winterTilted + 0.25 * annGhi;
+  const designPsh = round1(Math.max(1.5, Math.min(5.5, rawDesign)));
+  let climateZone = "mild";
+  if (coldestMeanF <= 23 || coldestExtF <= -15) climateZone = "severe_cold";
+  else if (coldestMeanF <= 42 || coldestExtF <= 15) climateZone = "cold";
+  let battFactor = 1.0;
+  if (climateZone === "severe_cold") battFactor = designPsh <= 2.2 ? 1.15 : 1.10;
+  else if (climateZone === "cold") battFactor = designPsh < 2.6 ? 1.10 : 1.05;
+  return {
+    country: meta.country,
+    code: meta.code,
+    display_code: meta.display,
+    city: meta.city || "",
+    region: meta.region || "",
+    lat: round1(absLat),
+    lon: meta.lon != null ? round1(Number(meta.lon)) : null,
+    ann_psh: round1(annGhi),
+    winter_ghi: round1(winterGhi),
+    design_psh: designPsh,
+    coldest_mean_f: Math.round(coldestMeanF),
+    coldest_ext_f: Math.round(coldestExtF),
+    climate_zone: climateZone,
+    battery_factor: battFactor,
+    source: source
+  };
+}
+function regionalFallbackLocation(parsed){
+  const r = REGION_CLIMATE[parsed.region] || [4.1, 1.8, 25, -15, 42.0];
+  return computeLocationSizing(
+    { country:parsed.country, code:parsed.code, display:parsed.display, city:"", region:parsed.region, lon:null },
+    r[0], r[1], r[2], r[3], r[4],
+    "Regional US/Canada solar & climate baseline"
+  );
+}
+function effectiveSunHours(intake){
+  const loc = intake && intake.location;
+  if (loc && Number(loc.design_psh) > 0) return Number(loc.design_psh);
+  return PANEL_SUN_HOURS;
+}
+function locationBatteryFactor(intake){
+  const loc = intake && intake.location;
+  if (loc && Number(loc.battery_factor) > 0) return Number(loc.battery_factor);
+  return 1.0;
+}
+async function fetchJsonWithTimeout(url, ms){
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+  try {
+    const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+    if (!res.ok) return { ok:false, status:res.status };
+    return { ok:true, status:res.status, data: await res.json() };
+  } catch (err) {
+    return { ok:false, status:0, error: String(err) };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+async function lookupLocation(raw){
+  const parsed = parseNorthAmericaPostal(raw);
+  if (!parsed.valid) return { ok:false, empty:!!parsed.empty, reason: parsed.reason || "" };
+  const cacheKey = parsed.country + ":" + parsed.lookup;
+  if (LOCATION_CACHE[cacheKey]) {
+    const cached = Object.assign({}, LOCATION_CACHE[cacheKey], { code:parsed.code, display_code:parsed.display });
+    return { ok:true, location:cached };
+  }
+  const zipUrl = "https://api.zippopotam.us/" + (parsed.country === "US" ? "us/" : "ca/") + encodeURIComponent(parsed.lookup);
+  const geo = await fetchJsonWithTimeout(zipUrl, 6000);
+  if (!geo.ok) {
+    if (geo.status === 404) {
+      return { ok:false, reason:"US & Canada only — '" + parsed.display + "' was not found in US or Canada postal records." };
+    }
+    const fb = regionalFallbackLocation(parsed);
+    return { ok:true, location:fb, fallback:true };
+  }
+  const d = geo.data || {};
+  const cAbbr = String(d["country abbreviation"] || "").toUpperCase();
+  if (cAbbr !== "US" && cAbbr !== "CA") {
+    return { ok:false, reason:"US & Canada only — postal code resolved outside the United States and Canada." };
+  }
+  const place = (d.places && d.places[0]) || {};
+  const lat = parseFloat(place.latitude);
+  const lon = parseFloat(place.longitude);
+  const city = String(place["place name"] || "").replace(/\s*\([^)]*\)\s*/g, "").trim();
+  const region = String(place["state abbreviation"] || parsed.region || "").toUpperCase();
+  if (!isFinite(lat) || !isFinite(lon)) {
+    const fb = regionalFallbackLocation(Object.assign({}, parsed, { region }));
+    fb.city = city;
+    return { ok:true, location:fb, fallback:true };
+  }
+  const nasaUrl = "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN,T2M,T2M_MIN&community=RE&longitude=" +
+    encodeURIComponent(lon.toFixed(3)) + "&latitude=" + encodeURIComponent(lat.toFixed(3)) + "&format=JSON";
+  const nasa = await fetchJsonWithTimeout(nasaUrl, 8500);
+  let loc;
+  if (nasa.ok && nasa.data && nasa.data.properties && nasa.data.properties.parameter && nasa.data.properties.parameter.ALLSKY_SFC_SW_DWN) {
+    const par = nasa.data.properties.parameter;
+    const sw = par.ALLSKY_SFC_SW_DWN;
+    const t2m = par.T2M || {};
+    const tmin = par.T2M_MIN || {};
+    const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    const annGhi = Number(sw.ANN) || 4.0;
+    const winterGhi = ((Number(sw.NOV)||0) + (Number(sw.DEC)||0) + (Number(sw.JAN)||0) + (Number(sw.FEB)||0)) / 4;
+    const meanVals = months.map(m => Number(t2m[m])).filter(v => isFinite(v) && v > -90);
+    const minVals = months.map(m => Number(tmin[m])).filter(v => isFinite(v) && v > -90);
+    const coldestMeanF = meanVals.length ? (Math.min.apply(null, meanVals) * 9 / 5 + 32) : 25;
+    const coldestExtF = minVals.length ? (Math.min.apply(null, minVals) * 9 / 5 + 32) : -15;
+    loc = computeLocationSizing(
+      { country:cAbbr, code:parsed.code, display:parsed.display, city, region, lon },
+      annGhi, winterGhi, coldestMeanF, coldestExtF, lat,
+      "NASA POWER climatology + Zippopotam.us"
+    );
+  } else {
+    const fb = regionalFallbackLocation(Object.assign({}, parsed, { region }));
+    fb.city = city; fb.lat = round1(Math.abs(lat)); fb.lon = round1(lon);
+    loc = fb;
+  }
+  LOCATION_CACHE[cacheKey] = loc;
+  return { ok:true, location:loc };
+}
 
 /* Battery choice: fully automatic and reliability-first (no manual battery picker; any stored
    battery_setup value is ignored). The same single best battery is used in all three tiers at every
@@ -1346,14 +1574,25 @@ function generatorBand(intake){
   const base = loadBand(intake);
   const kwh = sizingKwhFor(intake);
   const days = Number(intake.autonomy_days) || 3;
-  const nominalKwh = round1(kwh * days / USABLE_FRACTION);
+  const battFactor = locationBatteryFactor(intake);
+  const nominalKwh = round1(kwh * days * battFactor / USABLE_FRACTION);
   let band = base.band;
   let stepped = false;
+  let stepReason = null;
   if (band === "micro" && nominalKwh > 12) { band = "light"; stepped = true; }
   if (band === "light" && nominalKwh > 25) { band = "moderate"; stepped = true; }
   if (band === "moderate" && nominalKwh > 75) { band = "large"; stepped = true; }
   if (band === "large" && nominalKwh > 130) { band = "heavy"; stepped = true; }
-  const stepReason = stepped ? ("Stepped up for " + nominalKwh + " kWh battery bank recharge time") : null;
+  if (stepped) stepReason = "Stepped up for " + nominalKwh + " kWh battery bank recharge time";
+  const loc = intake && intake.location;
+  if (loc && Number(loc.design_psh) > 0 && Number(loc.design_psh) <= 2.0 && !stepped) {
+    const idx = GEN_BAND_ORDER.indexOf(band);
+    if (idx >= 0 && idx < GEN_BAND_ORDER.length - 1) {
+      band = GEN_BAND_ORDER[idx + 1];
+      stepped = true;
+      stepReason = "Stepped up for low winter solar resource (" + loc.design_psh + " peak sun hrs/day) — heavy winter generator duty";
+    }
+  }
   const basis = stepped ? (base.basis + "; " + stepReason.toLowerCase()) : base.basis;
   return { band, base_band: base.band, stepped, step_reason: stepReason, nominal_kwh: nominalKwh, basis };
 }
@@ -1596,7 +1835,7 @@ function mountAutoSummaryHtml(){
 // ---- Panel pool ranking & dynamic purchase quantity ---------------------------
 // Rough array sizing: daily kWh / 3 winter peak-sun hours / 0.80 system efficiency.
 const PANEL_SUN_HOURS = 3, PANEL_EFF = 0.80;
-function panelsNeeded(kwh, watts){ return Math.max(1, Math.ceil(kwh * 1000 / (PANEL_SUN_HOURS * PANEL_EFF * watts) - 1e-9)); }
+function panelsNeeded(kwh, watts, sunHours){ const psh = Number(sunHours) > 0 ? Number(sunHours) : PANEL_SUN_HOURS; return Math.max(1, Math.ceil(kwh * 1000 / (psh * PANEL_EFF * watts) - 1e-9)); }
 function panelLoadKwh(){
   return Number(INTAKE_STATE.winter_kwh_per_day) + (INTAKE_STATE.include_idle_draw ? IDLE_DRAW_KWH_PER_DAY : 0);
 }
@@ -1615,10 +1854,10 @@ function panelGroupLabel(p){
 function rankedPanels(catalog){
   return (catalog || CATALOG).filter(x => x.cat === "panel" && !x.catalog_mix_only).slice().sort((a, b) => a.price - b.price || panelPerWatt(a) - panelPerWatt(b));
 }
-function panelPurchaseForLoad(p, kwh){
+function panelPurchaseForLoad(p, kwh, sunHours){
   const panelsPerUnit = p.panels || 1;
   const minUnits = p.min_order || 1;
-  const need = panelsNeeded(kwh, p.watts);
+  const need = panelsNeeded(kwh, p.watts, sunHours);
   const qty = Math.max(minUnits, Math.ceil(need / panelsPerUnit));
   const panels = qty * panelsPerUnit;
   const pallets = panelsPerUnit >= 29 ? qty : 0;
@@ -1649,17 +1888,18 @@ function eco195Mix(need, catalog){
   return { parts, panels: best.panels, total: best.total };
 }
 function panelPlan(intake, catalog, kwh){
+  const psh = effectiveSunHours(intake);
   const eligible = rankedPanels(catalog).filter(x => x.auto_eligible);
   let best = null;
   for (const p of eligible) {
-    const buy = panelPurchaseForLoad(p, kwh);
+    const buy = panelPurchaseForLoad(p, kwh, psh);
     if (!best || buy.total < best.total - 0.01 || (Math.abs(buy.total - best.total) <= 0.01 && buy.perWatt < best.perWatt)) {
       best = buy;
     }
   }
   if (!best) {
     const fallback = byId(catalog || CATALOG, "renogy_200_single") || rankedPanels(catalog)[0];
-    best = panelPurchaseForLoad(fallback, kwh);
+    best = panelPurchaseForLoad(fallback, kwh, psh);
   }
   let parts = [{ item: best.item, qty: best.qty }];
   if (best.item.id === "ecoworthy_195_bifacial") {
@@ -1689,7 +1929,7 @@ function panelAutoSummaryHtml(){
     '<details class="whydetails panelwhydetails"><summary>Why This Panel</summary>' +
     '<div class="note panelmodel" style="margin-top:4px"><strong>Panel:</strong> ' + esc(it.model) + ' <span class="pill ' + relCls + '">' + esc(relLbl) + '</span> ' + pill + '</div>' +
     '<div class="note panelwhy"><strong>Why this panel:</strong> ' + esc(it.reliability_note || "") + (it.warranty ? ' Warranty: ' + esc(it.warranty) + '.' : '') + '</div>' +
-    '<div class="note panelinfo" style="margin-top:4px"><strong>Your array:</strong> about ' + plan.need + ' × ' + plan.watts + ' W panels (' + kwh.toFixed(1) + ' kWh/day ÷ 3 peak-sun hours ÷ 80% efficiency). <strong>How to buy:</strong> ' + plan.panels +
+    '<div class="note panelinfo" style="margin-top:4px"><strong>Your array:</strong> about ' + plan.need + ' × ' + plan.watts + ' W panels (' + kwh.toFixed(1) + ' kWh/day ÷ ' + effectiveSunHours(INTAKE_STATE) + ' peak-sun hours ÷ 80% efficiency). <strong>How to buy:</strong> ' + plan.panels +
       ' panel' + (plan.panels === 1 ? '' : 's') + (plan.pallets ? ' (' + plan.pallets + ' pallet' + (plan.pallets === 1 ? '' : 's') + ' of ' + (it.panels || 36) + ')' : (mixed ? ' (' + mixText + ')' : ((it.panels || 1) > 1 ? ' (' + plan.qty + ' × ' + it.panels + '-pack)' : ''))) + ' = <strong>' + money(plan.total) + '</strong>, ' + (mixed ? 'pack price breaks ($120–$125/panel)' : esc((it.purchase || '').toLowerCase())) + ', from ' + esc(it.seller) + ' (' + (mixed ? 'ECO-WORTHY 195W single $130, 2-pack $250, 4-pack $480' : money(it.price) + ' per ' + per) + ', $' + plan.perWatt.toFixed(2) + '/W). ' +
       '<span class="buylink"><a href="' + esc(it.affiliate_url || it.url) + '" target="_blank" rel="noopener noreferrer">Buy at ' + esc(it.seller) + ' ↗</a></span> ' +
       'Browse all ' + allCount + ' ranked solar panels (lowest to highest price) below the tier totals.</div>' +
@@ -1844,7 +2084,7 @@ function buildTier(tier, intake, catalog, derived, globalWarnings, overrideInv){
   const panelLines = (plan.parts || [{ item: panel, qty: plan.qty }]).map(pp => { const l = line(pp.item, pp.qty); l.purchase = pp.item.purchase; return l; });
   const pl = panelLines[0];
   pl.panel_count = plan.panels;
-  pl.panel_note = "Array estimate: " + plan.need + " × " + plan.watts + " W (" + derived.sizing_kwh_per_day + " kWh/day ÷ 3 peak-sun hours ÷ 80%). " +
+  pl.panel_note = "Array estimate: " + plan.need + " × " + plan.watts + " W (" + derived.sizing_kwh_per_day + " kWh/day ÷ " + effectiveSunHours(intake) + " peak-sun hours ÷ 80%). " +
     (plan.panels > plan.need ? "Buys " + plan.panels + " panels (" + money(plan.total) + ") because of the listing's minimum order or pack/pallet size." : "");
   panelLines.forEach(l => lines.push(l));
   let pvFit = null;
@@ -2005,14 +2245,20 @@ function evaluateSystem(intake, catalog){
   const idle = intake.include_idle_draw ? IDLE_DRAW_KWH_PER_DAY : 0;
   const sizingKwh = Number(intake.winter_kwh_per_day) + idle;
   const days = Number(intake.autonomy_days);
+  const loc = intake.location || null;
+  const designPsh = effectiveSunHours(intake);
+  const battFactor = locationBatteryFactor(intake);
   const derived = {
     usable_fraction: USABLE_FRACTION,
     idle_draw_included_kwh: idle,
     sizing_kwh_per_day: round1(sizingKwh),
     autonomy_energy_kwh: round1(sizingKwh * days),
-    nominal_battery_kwh_target: round1(sizingKwh * days / USABLE_FRACTION),
+    nominal_battery_kwh_target: round1(sizingKwh * days * battFactor / USABLE_FRACTION),
     benchmark_sizing_kwh: sizingKwh * days,
-    heated_battery_required: true,   // automatic battery is the heated EG4 WallMount AllWeather
+    design_psh: designPsh,
+    battery_factor: battFactor,
+    location: loc,
+    heated_battery_required: intake.climate_zone !== "mild",
     prices_checked: PRICES_CHECKED,
     generator_band: intake.generator === "new_generator" ? generatorBand(intake) : null
   };
@@ -2096,6 +2342,8 @@ function evaluateSystem(intake, catalog){
   }
   if (normalizeInstallType(intake.install_type) === "roof_mount")
     warnings.push({ code:"ROOF_SNOW", text:"Roof mount: snow-covered panels produce nothing. Check roof structural snow load and safe winter snow removal." });
+  if (loc && Number(loc.design_psh) <= 2.2 && intake.generator === "none")
+    warnings.push({ code:"LOW_WINTER_SUN_NO_GEN", text:"Low winter solar resource (" + loc.design_psh + " peak sun hrs/day in " + (loc.city ? loc.city + ", " : "") + loc.region + "): year-round off-grid operation without a backup generator carries high winter outage risk." });
 
   return {
     intake: Object.assign({}, intake),
@@ -2352,15 +2600,117 @@ function isGuidedQ6Option(el){
   return !!(el && el.matches && el.matches('#questions input[type="radio"][name="install_type"]')) && MODE === "guided";
 }
 
+function locationBarHtml(suffix){
+  const val = INTAKE_STATE.zip_code || "";
+  const hasLoc = !!INTAKE_STATE.location;
+  const statusCls = LOC_UI.state === "ok" ? " ok" : (LOC_UI.state === "err" ? " err" : "");
+  const statusRole = LOC_UI.state === "err" ? ' role="alert"' : ' role="status"';
+  const defaultMsg = "Optional. Adjusts solar array, battery cold-climate reserve, and generator guidance for your local sun & winter climate. United States & Canada only.";
+  return '<div class="locbar" data-locbar="1">' +
+    '<div class="locbar-head"><label class="locbar-title" for="zipInput' + suffix + '">Location ZIP / Postal Code</label><span class="locbar-badge">US &amp; Canada only</span></div>' +
+    '<div class="locbar-row">' +
+      '<input type="text" id="zipInput' + suffix + '" data-zipinput="1" maxlength="12" autocomplete="postal-code" placeholder="e.g., 85001, 59715, or T2P 1J9" value="' + esc(val) + '">' +
+      '<button type="button" data-zipapply="1">Apply location</button>' +
+      (hasLoc || val ? '<button type="button" class="secondary" data-zipclear="1">Clear</button>' : '') +
+    '</div>' +
+    '<div class="locstatus' + statusCls + '"' + statusRole + '>' + esc(LOC_UI.message || defaultMsg) + '</div>' +
+  '</div>';
+}
+function renderLocationBars(){
+  const g = $("locationBarGuided");
+  if (g) g.innerHTML = locationBarHtml("");
+  const d = $("locationBarDescribe");
+  if (d) d.innerHTML = locationBarHtml("D");
+}
+function renderLocationSummary(r){
+  const box = $("locationSummary");
+  if (!box) return;
+  const loc = r && r.derived && r.derived.location;
+  if (!loc) { box.hidden = true; box.innerHTML = ""; return; }
+  const place = (loc.city ? loc.city + ", " : "") + loc.region + " · " + loc.display_code + " (" + loc.country + ")";
+  const climLabel = loc.climate_zone === "severe_cold" ? "Severe cold" : (loc.climate_zone === "cold" ? "Cold" : "Mild");
+  const battNote = loc.battery_factor > 1
+    ? ("+" + Math.round((loc.battery_factor - 1) * 100) + "% cold-climate/winter battery reserve (self-heated or conditioned-space LiFePO4 recommended)")
+    : "no cold-climate battery derating needed (unheated Grade A LiFePO4 packs viable)";
+  const genNote = loc.design_psh <= 2.0
+    ? "low winter sun steps up generator backup band for winter recharge duty"
+    : (loc.design_psh <= 2.5
+      ? "multi-day winter overcast stretches increase backup generator run hours"
+      : (loc.design_psh >= 4.2 ? "strong year-round sun reduces backup generator run hours" : "standard seasonal generator backup duty"));
+  box.hidden = false;
+  box.innerHTML =
+    '<div class="locsummary-head">' +
+      '<span class="locsummary-place">Location sizing active: ' + esc(place) + '</span>' +
+      '<span class="locsummary-src">Source: ' + esc(loc.source) + ' (US &amp; Canada only)</span>' +
+    '</div>' +
+    '<div class="locsummary-metrics">' +
+      '<span><strong>Solar resource:</strong> ' + esc(loc.design_psh) + ' design peak sun hrs/day (annual avg ' + esc(loc.ann_psh) + ' · winter horiz ' + esc(loc.winter_ghi) + ' kWh/m²/day)</span>' +
+      '<span><strong>Climate:</strong> ' + esc(climLabel) + ' (coldest month avg ' + esc(loc.coldest_mean_f) + '°F, extreme ' + esc(loc.coldest_ext_f) + '°F)</span>' +
+    '</div>' +
+    '<div class="locsummary-adj"><strong>Sizing adjustments:</strong> Solar array sized to ' + esc(loc.design_psh) + ' PSH (vs. 3.0 default); ' + esc(battNote) + '; ' + esc(genNote) + '.</div>';
+}
+async function applyLocationCode(raw){
+  const trimmed = String(raw || "").trim();
+  const reqId = ++LOC_REQ_SEQ;
+  if (!trimmed) {
+    clearLocation();
+    return { ok:true, cleared:true };
+  }
+  INTAKE_STATE.zip_code = trimmed.toUpperCase();
+  const parsed = parseNorthAmericaPostal(trimmed);
+  if (!parsed.valid) {
+    INTAKE_STATE.location = null;
+    LOC_UI = { state:"err", message: parsed.reason };
+    renderLocationBars(); renderResults();
+    return { ok:false, reason: parsed.reason };
+  }
+  // Apply regional baseline immediately while fetching exact NASA POWER climatology
+  const immediate = regionalFallbackLocation(parsed);
+  INTAKE_STATE.zip_code = parsed.display;
+  INTAKE_STATE.location = immediate;
+  INTAKE_STATE.climate_zone = immediate.climate_zone;
+  LOC_UI = { state:"loading", message:"Looking up local solar & climate data for " + parsed.display + " (" + parsed.country + ")…" };
+  renderLocationBars(); renderQuestions(); renderDescribe(); renderResults();
+
+  const res = await lookupLocation(trimmed);
+  if (reqId !== LOC_REQ_SEQ) return { ok:false, stale:true };
+  if (!res.ok) {
+    INTAKE_STATE.location = null;
+    LOC_UI = { state:"err", message: res.reason };
+    renderLocationBars(); renderQuestions(); renderDescribe(); renderResults();
+    return res;
+  }
+  const loc = res.location;
+  INTAKE_STATE.zip_code = loc.display_code;
+  INTAKE_STATE.location = loc;
+  INTAKE_STATE.climate_zone = loc.climate_zone;
+  const place = (loc.city ? loc.city + ", " : "") + loc.region;
+  LOC_UI = { state:"ok", message:"Applied " + place + " (" + loc.display_code + "): " + loc.design_psh + " design peak sun hrs/day, " + loc.climate_zone.replace("_", " ") + " climate." };
+  renderLocationBars(); renderQuestions(); renderDescribe(); renderResults();
+  return res;
+}
+function clearLocation(){
+  LOC_REQ_SEQ++;
+  INTAKE_STATE.zip_code = "";
+  INTAKE_STATE.location = null;
+  INTAKE_STATE.climate_zone = DEFAULT_INTAKE.climate_zone;
+  LOC_UI = { state:"idle", message:"" };
+  renderLocationBars(); renderQuestions(); renderDescribe(); renderResults();
+}
+
 function renderResults(){
   INTAKE_STATE.peak_load_w = describePeakW();
   const r = evaluateSystem(INTAKE_STATE, CATALOG);
   LAST_RESULT = r;
   const d = r.derived;
+  renderLocationSummary(r);
+  const battSub = d.battery_factor > 1
+    ? ("daily × days × " + d.battery_factor.toFixed(2) + " cold reserve ÷ 0.8")
+    : "daily × days ÷ 0.8 usable";
   $("sizing").innerHTML = [
-    ["Sizing load", d.sizing_kwh_per_day + " kWh/day", d.idle_draw_included_kwh ? "includes +2 kWh/day idle draw" : "household load only"],
+    ["Sizing load", d.sizing_kwh_per_day + " kWh/day", d.idle_draw_included_kwh ? "includes +2 kWh/day idle draw" : (d.location ? (d.design_psh + " design peak sun hrs/day") : "household load only")],
     ["Autonomy", INTAKE_STATE.autonomy_days + " days", round1(d.autonomy_energy_kwh) + " kWh stored energy"],
-    ["Nominal battery target", d.nominal_battery_kwh_target + " kWh", "daily × days ÷ 0.8 usable"],
+    ["Nominal battery target", d.nominal_battery_kwh_target + " kWh", battSub],
     ["Best match", r.best_tier === "named" ? r.named_tier.label : TIER_LABEL[r.best_tier], r.best_reasons[0] || ""]
   ].map(([k,v,s]) => '<div class="metric"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div><div class="small">' + esc(s) + '</div></div>').join("");
 
@@ -2476,7 +2826,7 @@ function renderPanelCatalog(r){
   listEl.innerHTML = shown.map(p => {
     const rank = all.indexOf(p) + 1;
     const isAuto = p.id === autoId;
-    const buy = panelPurchaseForLoad(p, kwh);
+    const buy = panelPurchaseForLoad(p, kwh, effectiveSunHours(INTAKE_STATE));
     const grp = panelGroup(p);
     const grpLbl = panelGroupLabel(p);
     const relCls = batteryReliabilityClass(p.reliability_tier);
@@ -2689,7 +3039,7 @@ document.addEventListener("click", e => {
 // developer JSON drawer. AFFILIATES, CATALOG (with affiliate_url), PRICES_CHECKED and
 // evaluateSystem() stay intact in this source for when affiliate links are populated.
 
-function rerender(){ INTAKE_STATE.peak_load_w = describePeakW(); renderQuestions(); renderResults(); renderDescribe(); applyMode(); }
+function rerender(){ INTAKE_STATE.peak_load_w = describePeakW(); renderLocationBars(); renderQuestions(); renderResults(); renderDescribe(); applyMode(); }
 
 const GENERATOR_OPTIONS = [
   ["new_generator","Add a new backup generator","Auto-sized by load band and tier (small portable inverter up to home standby)."],
@@ -2757,7 +3107,8 @@ function renderDescribe(){
     '<td class="num loadkwh" data-lk="' + i + '">' + (Math.round(loadKwh(l) * 100) / 100).toFixed(2) + '</td>' +
     '<td><button type="button" class="rm" data-rm="' + i + '" aria-label="Remove">✕</button></td></tr>').join("");
   const h = DESCRIBE.hints;
-  host.innerHTML = '<div class="q"><div class="qlabel"><span>Describe your loads in plain English</span></div>' +
+  host.innerHTML = '<div id="locationBarDescribe">' + locationBarHtml("D") + '</div>' +
+    '<div class="q"><div class="qlabel"><span>Describe your loads in plain English</span></div>' +
     '<textarea class="loadtext" id="loadText" placeholder="e.g., well pump, fridge, LED lights, a 1500W space heater, occasional power tools, in sub-zero winters">' + esc(DESCRIBE.text) + '</textarea>' +
     '<div class="toolbar" style="margin-top:8px"><button type="button" id="parseBtn">Parse loads</button>' +
     LOAD_EXAMPLES.map((x, i) => '<button type="button" class="secondary" data-example="' + i + '">Example ' + (i + 1) + '</button>').join("") + '</div>' +
@@ -2844,8 +3195,19 @@ function updateChips(){
   document.querySelectorAll(".chip").forEach(c => c.classList.toggle("sel", normInv(c.dataset.inv) === cur));
 }
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target && e.target.dataset && e.target.dataset.zipinput) {
+    e.preventDefault();
+    applyLocationCode(e.target.value);
+  }
+});
 document.addEventListener("input", (e) => {
   const el = e.target;
+  if (el.dataset && el.dataset.zipinput) {
+    INTAKE_STATE.zip_code = el.value;
+    document.querySelectorAll("[data-zipinput]").forEach(other => { if (other !== el) other.value = el.value; });
+    return;
+  }
   if (el.id === "kwhNum" || el.id === "kwhRange") {
     if (el.id === "kwhNum" && el.value.trim() === "") return;   // mid-edit blank: corrected on change/blur
     const v = parseFloat(el.value);
@@ -2931,7 +3293,9 @@ document.addEventListener("click", (e) => {
   if (b.id === "tabGuided" && MODE !== "guided") { MODE = "guided"; stepMode = true; $("stepMode").checked = true; stepIndex = 0; INTAKE_STATE.winter_kwh_per_day = GUIDED_KWH; rerender(); }
   if (b.id === "tabDescribe" && MODE !== "describe") { MODE = "describe"; if (DESCRIBE.applied) INTAKE_STATE.winter_kwh_per_day = describeSizingKwh(); rerender(); }
   if (b.id === "parseBtn") applyParsed();
-  if (b.id === "tryWorkedExample") { MODE = "describe"; DESCRIBE.text = WORKED_EXAMPLE_TEXT; const ta = $("loadText"); if (ta) ta.value = DESCRIBE.text; applyParsed(); rerender(); const dp = $("describePanel"); if (dp) dp.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  if (b.dataset.zipapply) { const bar = b.closest("[data-locbar]"); const inp = bar && bar.querySelector("[data-zipinput]"); applyLocationCode(inp ? inp.value : INTAKE_STATE.zip_code); return; }
+  if (b.dataset.zipclear) { clearLocation(); return; }
+  if (b.id === "tryWorkedExample") { LOC_REQ_SEQ++; INTAKE_STATE.zip_code = ""; INTAKE_STATE.location = null; INTAKE_STATE.climate_zone = DEFAULT_INTAKE.climate_zone; LOC_UI = { state:"idle", message:"" }; MODE = "describe"; DESCRIBE.text = WORKED_EXAMPLE_TEXT; const ta = $("loadText"); if (ta) ta.value = DESCRIBE.text; applyParsed(); rerender(); const dp = $("describePanel"); if (dp) dp.scrollIntoView({ behavior: "smooth", block: "start" }); }
   if (b.dataset.example !== undefined) { DESCRIBE.text = LOAD_EXAMPLES[+b.dataset.example]; const ta = $("loadText"); if (ta) ta.value = DESCRIBE.text; applyParsed(); }
   if (b.id === "addLoadBtn") {
     const wasEmpty = !DESCRIBE.loads.length;
@@ -2959,7 +3323,7 @@ document.addEventListener("click", (e) => {
     }
     renderDescribe(); refreshLoadTotals();
   }
-  if (b.id === "resetBtn") { INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE); GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day; DESCRIBE.text = ""; DESCRIBE.loads = []; DESCRIBE.hints = null; DESCRIBE.applied = true; DESCRIBE.notice = ""; DESCRIBE.sample = true; DESCRIBE_HELD_KWH = null; DESCRIBE.loads = sampleLoads(); MODE = "guided"; stepMode = true; $("stepMode").checked = true; stepIndex = 0; rerender(); }
+  if (b.id === "resetBtn") { LOC_REQ_SEQ++; LOC_UI = { state:"idle", message:"" }; INTAKE_STATE = Object.assign({}, DEFAULT_INTAKE); GUIDED_KWH = DEFAULT_INTAKE.winter_kwh_per_day; DESCRIBE.text = ""; DESCRIBE.loads = []; DESCRIBE.hints = null; DESCRIBE.applied = true; DESCRIBE.notice = ""; DESCRIBE.sample = true; DESCRIBE_HELD_KWH = null; DESCRIBE.loads = sampleLoads(); MODE = "guided"; stepMode = true; $("stepMode").checked = true; stepIndex = 0; rerender(); }
   if (b.id === "prevBtn") { stepIndex = Math.max(0, stepIndex - 1); renderQuestions(); }
   if (b.id === "nextBtn") {
     if (stepMode && stepIndex === QUESTIONS.length - 1) { if (MODE === "guided") scrollToBudgetBreakdown(); }
@@ -3015,7 +3379,7 @@ function renderReliabilityAlternatives(r){
     '<div class="note" style="margin-top:6px"><strong>Current load (' + kwh.toFixed(1) + ' kWh/day):</strong> Auto-selected panel is <strong>' + esc(plan.item.model) + '</strong> (' + plan.panels + ' panels, ' + money(plan.total) + ') and auto-selected battery is <strong>' + esc(batt.model) + '</strong>. All ' + rankedPanels(CATALOG).length + ' solar panels, ' + rankedBatteries(CATALOG).length + ' LiFePO4 batteries, ' + rankedGenerators(CATALOG).length + ' backup generators &amp; 48V chargers, and ' + rankedMounts(CATALOG).length + ' solar mounts are browsable in the ranked lists above.</div>';
 }
 
-window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, rankedBatteries, rankedPanels, rankedGenerators, rankedMounts, chooseBattery, panelPlan, generatorBand, mountPlan, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
+window.OffGridFinder = { CATALOG, DEFAULT_INTAKE, evaluateSystem, resolveInverter, parseLoadDescription, APPLIANCE_LIBRARY, DESCRIBE, rankedBatteries, rankedPanels, rankedGenerators, rankedMounts, chooseBattery, panelPlan, generatorBand, mountPlan, parseNorthAmericaPostal, lookupLocation, applyLocationCode, clearLocation, effectiveSunHours, locationBatteryFactor, getMode: () => MODE, getState: () => INTAKE_STATE, getResult: () => LAST_RESULT };
 </script>
 </body>
 </html>
